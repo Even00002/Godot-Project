@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://p5o7pxsbgcap"]
+
+[ext_resource type="Texture2D" uid="uid://0rwfvgdqde5v" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
+radius = 27.0
+height = 74.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
+radius = 23.0
+
+[sub_resource type="Animation" id="Animation_0v0fi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-22, -18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_5j26u"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, -18), Vector2(-22, -17), Vector2(-22, -18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -20), Vector2(20, -18), Vector2(20, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_xh0c1"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-24, -16), Vector2(-22, -21), Vector2(-24, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -21), Vector2(22, -17), Vector2(20, -21)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xh0c1"]
+_data = {
+&"RESET": SubResource("Animation_0v0fi"),
+&"idle": SubResource("Animation_5j26u"),
+&"walk": SubResource("Animation_xh0c1")
+}
+
+[node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920]
+
+[node name="Visual" type="Node2D" parent="." unique_id=602736813]
+position = Vector2(1, 1)
+
+[node name="CharSprite" type="Sprite2D" parent="Visual" unique_id=2025966034]
+z_index = 1
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("1_hfmsd")
+
+[node name="DamageOverlay" type="Sprite2D" parent="Visual" unique_id=304084771]
+z_index = 2
+
+[node name="LFist" type="Sprite2D" parent="Visual" unique_id=228567312]
+position = Vector2(-22, -18)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_0v0fi")
+offset = Vector2(385, 350)
+
+[node name="RFist" type="Sprite2D" parent="Visual" unique_id=1090899107]
+position = Vector2(20, -20)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_0v0fi")
+offset = Vector2(385, 350)
+
+[node name="SpellPoint" type="Node2D" parent="." unique_id=434695716]
+position = Vector2(0, -36)
+
+[node name="MeleeCollider" type="CollisionShape2D" parent="." unique_id=1534990805]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_xhqnf")
+debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1334762934]
+z_index = 2
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_xhqnf")
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=790096374]
+libraries/ = SubResource("AnimationLibrary_xh0c1")
