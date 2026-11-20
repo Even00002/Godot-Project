@@ -1,0 +1,143 @@
+# Titre: Player
+# Auteur: Kayros Steelhand (Louan Baconnier)
+
+extends CharacterBody2D
+
+
+# Defines resources and scenes slots
+@export var upgradeList: Array[Upgrade]
+
+@export_group("Spells")
+@export var projectileBase: PackedScene
+@export var spellList: Array[Projectile]
+var current_spell = 0
+
+# Defines variables
+@export var movement_speed = 100.0
+@export var melee_damage = 10.0
+@export var currentLevel = 0
+
+@export_group("Mana")
+@export var max_mana = 100.0
+@export var mana_regen = 5.0
+var current_mana = 100.0
+
+@export_group("Health")
+@export var max_health = 100.0
+var current_health = 100.0
+
+
+
+# Defines scene paths
+@onready var animNode = $Anim
+@onready var meleeZone = $MeleeArea
+@onready var spellSpawn = $SpellPoint
+@onready var bloodOverlay = $Visual/DamageOverlay
+@onready var meleeCooldown = $MeleeCooldown
+@onready var spellCooldown = $SpellCooldown
+
+
+# Defines buff related variables
+
+
+
+# Defines utils local variables
+var xp_to_next_level: int = 10
+
+var can_cast_spell: bool = true
+var can_melee: bool = true
+
+
+func _ready() -> void:
+	pass
+
+
+func _physics_process(_delta: float) -> void:
+	var direction_x := Input.get_axis("move_west", "move_east")
+	if direction_x:
+		velocity.x = direction_x * movement_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, movement_speed)
+	move_and_slide()
+	
+	var direction_y := Input.get_axis("move_north", "move_south")
+	if direction_y:
+		velocity.y = direction_y * movement_speed
+	else:
+		velocity.y = move_toward(velocity.y, 0, movement_speed)
+	
+	look_at(get_global_mouse_position())
+	anims()
+	_inputs()
+
+
+func _inputs():
+	if Input.is_action_just_pressed("melee_attack"):
+		if can_melee:
+			punch()
+	
+	if Input.is_action_just_pressed("next_spell"):
+		if not current_spell >= int(len(spellList) - 1):
+			current_spell += 1
+		else:
+			current_spell = 0
+		print(current_spell)
+	
+	if Input.is_action_just_pressed("previous_spell"):
+		if not current_spell <= 0:
+			current_spell -= 1
+		else:
+			current_spell = 2
+		print(current_spell)
+	
+	if Input.is_action_just_pressed("spell_attack"):
+		if can_cast_spell:
+			cast_projectile(spellList[current_spell])
+
+
+func anims(): # Animation handling.
+	if not Input.is_action_pressed("move_east") and not Input.is_action_pressed("move_west") and not Input.is_action_pressed("move_north") and not Input.is_action_pressed("move_south") and not Input.is_action_pressed("melee_attack"):
+		animNode.play("idle")
+	else:
+		if Input.is_action_pressed("melee_attack"):
+			animNode.play("punch")
+		else:
+			animNode.play("walk")
+
+
+func punch(): # Melee attack.
+	meleeCooldown.start()
+	can_melee = false
+	
+	var targets = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
+	var dists: Array[int]
+	for target in targets:
+		var dist = (target.global_position - global_position) # Get the distance between the player and the enemy.
+		dists.append(dist)
+	
+	var idx = dists.find(dists.min())
+	var target_hit = targets[idx]
+	
+	if target_hit != null and target_hit.is_in_group("Enemies"):
+		target_hit.apply_damage(melee_damage) # Apply the damage to the nearest target.
+
+
+func cast_projectile(spell):
+	if current_mana >= spell.projectileCost: # Verify mana cost.
+		current_mana -= spell.projectileCost
+		spellCooldown.start()
+		can_cast_spell = false
+		
+		var proj = projectileBase.instantiate() # Instantiate a new projectile scene with the current loaded spell.
+		proj.spellType = spell
+		get_tree().get_root().add_child(proj)
+		proj.global_transform = global_transform
+		proj.global_position = spellSpawn
+
+
+func _on_melee_cooldown_end() -> void:
+	can_melee = true
+
+
+func _on_spell_cooldown_end() -> void:
+	can_cast_spell = true

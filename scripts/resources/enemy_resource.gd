@@ -1,3 +1,6 @@
+# Titre: Ressource Enemy
+# Auteur: Kayros Steelhand (Louan Baconnier)
+
 class_name Enemy
 extends Resource
 

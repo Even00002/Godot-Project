@@ -1,3 +1,6 @@
+# Titre: Wave
+# Auteur: Kayros Steelhand (Louan Baconnier)
+
 class_name Wave
 extends Resource
 

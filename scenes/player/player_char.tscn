@@ -1,7 +1,23 @@
 [gd_scene format=3 uid="uid://p5o7pxsbgcap"]
 
+[ext_resource type="Script" uid="uid://b8rvwfoa0fsd1" path="res://scripts/player/player.gd" id="1_5j26u"]
 [ext_resource type="Texture2D" uid="uid://0rwfvgdqde5v" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
 [ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
+[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="3_nio48"]
+
+[sub_resource type="Resource" id="Resource_5j26u"]
+script = ExtResource("2_xh0c1")
+projectileSprite = ExtResource("3_nio48")
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_xh0c1"]
+script = ExtResource("2_xh0c1")
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_nio48"]
+script = ExtResource("2_xh0c1")
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
 radius = 27.0
@@ -66,6 +82,34 @@ tracks/1/keys = {
 "values": [Vector2(20, -20), Vector2(20, -18), Vector2(20, -20)]
 }
 
+[sub_resource type="Animation" id="Animation_nio48"]
+resource_name = "punch"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/RFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 0.13333334, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -20), Vector2(15, -38), Vector2(20, -20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/LFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, -18), Vector2(-23, -16), Vector2(-16, -39), Vector2(-22, -18)]
+}
+
 [sub_resource type="Animation" id="Animation_xh0c1"]
 resource_name = "walk"
 loop_mode = 1
@@ -98,13 +142,17 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_0v0fi"),
 &"idle": SubResource("Animation_5j26u"),
+&"punch": SubResource("Animation_nio48"),
 &"walk": SubResource("Animation_xh0c1")
 }
 
 [node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920]
+script = ExtResource("1_5j26u")
+spellList = Array[ExtResource("2_xh0c1")]([SubResource("Resource_5j26u"), SubResource("Resource_xh0c1"), SubResource("Resource_nio48")])
 
 [node name="Visual" type="Node2D" parent="." unique_id=602736813]
-position = Vector2(1, 1)
+position = Vector2(0, 1)
+rotation = 1.5707964
 
 [node name="CharSprite" type="Sprite2D" parent="Visual" unique_id=2025966034]
 z_index = 1
@@ -126,18 +174,34 @@ scale = Vector2(0.025, 0.025)
 texture = ExtResource("2_0v0fi")
 offset = Vector2(385, 350)
 
-[node name="SpellPoint" type="Node2D" parent="." unique_id=434695716]
-position = Vector2(0, -36)
+[node name="MeleeArea" type="Area2D" parent="." unique_id=422299645]
+rotation = 1.5707964
 
-[node name="MeleeCollider" type="CollisionShape2D" parent="." unique_id=1534990805]
+[node name="MeleeCollider" type="CollisionShape2D" parent="MeleeArea" unique_id=1534990805]
 position = Vector2(0, -15)
 shape = SubResource("CapsuleShape2D_xhqnf")
 debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
 
+[node name="SpellPoint" type="Node2D" parent="." unique_id=434695716]
+position = Vector2(44, 0)
+rotation = 1.5707964
+
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=1334762934]
 z_index = 2
-position = Vector2(0, -1)
+position = Vector2(3, 0)
+rotation = 1.5707964
 shape = SubResource("CircleShape2D_xhqnf")
+
+[node name="MeleeCooldown" type="Timer" parent="." unique_id=1929353590]
+wait_time = 0.2
+one_shot = true
+
+[node name="SpellCooldown" type="Timer" parent="." unique_id=423715672]
+wait_time = 0.25
+one_shot = true
 
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=790096374]
 libraries/ = SubResource("AnimationLibrary_xh0c1")
+
+[connection signal="timeout" from="MeleeCooldown" to="." method="_on_melee_cooldown_end"]
+[connection signal="timeout" from="SpellCooldown" to="." method="_on_spell_cooldown_end"]
