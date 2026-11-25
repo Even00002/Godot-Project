@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://j8smfkcrm0jc"]
+
+[ext_resource type="Script" uid="uid://dmutekniaax20" path="res://scripts/ui/ui.gd" id="1_u7n8c"]
+
+[node name="UI" type="Control" unique_id=76501718]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_u7n8c")
+
+[node name="Bars" type="VBoxContainer" parent="." unique_id=1472771379]
+layout_mode = 1
+offset_right = 361.0
+offset_bottom = 653.0
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Bars" unique_id=374013361]
+layout_mode = 2
+value = 100.0
+
+[node name="ManaBar" type="ProgressBar" parent="Bars" unique_id=1563490608]
+layout_mode = 2
+value = 100.0
