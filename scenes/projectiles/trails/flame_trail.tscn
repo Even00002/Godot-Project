@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bs7i1grqqtwlb"]
+
+[ext_resource type="Script" uid="uid://dvr8lexdmbo8h" path="res://scripts/trail_particles.gd" id="1_qbc5y"]
+
+[sub_resource type="Curve" id="Curve_qbc5y"]
+_limits = [0.0, 5.0, 0.0, 5.0]
+_data = [Vector2(0, 1.8539329), 0.0, 0.0, 0, 0, Vector2(4.4414897, 0.5056181), -1.0561796, -1.0561796, 0, 0, Vector2(5, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_yefv3"]
+offsets = PackedFloat32Array(0, 0.16049382, 0.37654322, 1)
+colors = PackedColorArray(1, 0.7176471, 0, 1, 1, 0.84705883, 0, 0.8509804, 0.42352942, 0.42352942, 0.42352942, 0.93333334, 0.40392157, 0.40392157, 0.40392157, 0.2)
+
+[node name="FlameTrail" type="CPUParticles2D" unique_id=1739630765]
+emitting = false
+amount = 64
+randomness = 0.25
+emission_shape = 1
+emission_sphere_radius = 4.0
+spread = 180.0
+gravity = Vector2(0, 0)
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_qbc5y")
+color_ramp = SubResource("Gradient_yefv3")
+script = ExtResource("1_qbc5y")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

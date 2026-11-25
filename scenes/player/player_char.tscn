@@ -3,21 +3,10 @@
 [ext_resource type="Script" uid="uid://b8rvwfoa0fsd1" path="res://scripts/player/player.gd" id="1_5j26u"]
 [ext_resource type="Texture2D" uid="uid://0rwfvgdqde5v" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
 [ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
+[ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="2_nio48"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
-[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="3_nio48"]
-
-[sub_resource type="Resource" id="Resource_5j26u"]
-script = ExtResource("2_xh0c1")
-projectileSprite = ExtResource("3_nio48")
-metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
-
-[sub_resource type="Resource" id="Resource_xh0c1"]
-script = ExtResource("2_xh0c1")
-metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
-
-[sub_resource type="Resource" id="Resource_nio48"]
-script = ExtResource("2_xh0c1")
-metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+[ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="4_xao2d"]
+[ext_resource type="Resource" uid="uid://c5rvrk1vrtl7i" path="res://resources/projectiles/lightning_bolt.tres" id="5_5epw5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
 radius = 27.0
@@ -146,9 +135,10 @@ _data = {
 &"walk": SubResource("Animation_xh0c1")
 }
 
-[node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920]
+[node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920 groups=["Player"]]
 script = ExtResource("1_5j26u")
-spellList = Array[ExtResource("2_xh0c1")]([SubResource("Resource_5j26u"), SubResource("Resource_xh0c1"), SubResource("Resource_nio48")])
+projectileBase = ExtResource("2_nio48")
+spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5")])
 
 [node name="Visual" type="Node2D" parent="." unique_id=602736813]
 position = Vector2(0, 1)
