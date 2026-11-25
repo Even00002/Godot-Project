@@ -1,0 +1,35 @@
+basic:
+
+- + PV
+- + max mana
+- + mana regen
+- + damages
+- + resistance
+- + speed
+- ++ PV - another stat
+- ++ max mana - another stat
+- ++ mana regen - another stat
+- ++ damages - another stat
+- ++ resistance - another stat
+- ++ speed - another stat
+- + in 2 random stats
+
+
+spells:
+
+	snowball:
+
+	- + AOE of damage and effect
+	- + power of burn
+	- + power of stat debuff from burn
+	- + duration of burnt
+	- + 
+	- 
+
+	fireball:
+
+	- + AOE of damage and effect
+	- + power of slowness
+	- + duration of slowness
+	- ground zone of slowness deals damage (taking it ultiple times makes it do more damage)
+	- + area of ground slow zone

@@ -1,0 +1,30 @@
+fireball:
+
+- slow projectile
+- does an explosion on contact dealing damage based on the distance of the explosion
+- deals low burning damage overtime and reducing damage (or defense) for small ammount
+(-) remove slow effect from snowball and do a bit more damage to them
+ 
+
+snowball:
+
+- very slow
+- does low AOE damages
+- give slow effect for some times to mobs hit
+- creates a slowing zone for a bit
+(-) removes burning effect
+
+
+lightning ball:
+
+- fast projectile
+- bounces between enemies while reducing it's damage each bounce
+- has a small chance to stun a mob for a bit
+(-) enemies with metal receives more damage from it
+
+
+zombies projectile (to choose):
+- does singular damage
+- gives a poison effect dealing damage overtime
++ slows player
++ reduce mana regen / removes a bit of mana
