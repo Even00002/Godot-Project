@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2rf3w40qml8r"]
+
+[ext_resource type="Script" uid="uid://nt0rke10yfll" path="res://scripts/projectile.gd" id="1_ufvbt"]
+[ext_resource type="Texture2D" uid="uid://e06emign14g6" path="res://assets/textures/projectiles/fireball.png" id="2_h8evq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
+radius = 11.18034
+
+[node name="Projectile" type="Area2D" unique_id=1669328030]
+script = ExtResource("1_ufvbt")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=798488643]
+rotation = 1.56894
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_h8evq")
+offset = Vector2(-19.46, 457.165)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1094781474]
+shape = SubResource("CircleShape2D_xhqnf")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1823029582]
+
+[connection signal="body_entered" from="." to="." method="_on_body_hit"]

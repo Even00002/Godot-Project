@@ -11,4 +11,5 @@ extends Resource
 @export var projectileCost: float = 5 ## The projectile's price in mana.
 @export_group("Has Trail", "trail")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var trailEnable: bool ## Do the projectile leave a trail of particle behind?
-@export var trailParticles: ParticleProcessMaterial ## Replace later, what does the particles look like.
+@export var trailParticles: PackedScene ## Replace later, what does the particles look like.
+"script"

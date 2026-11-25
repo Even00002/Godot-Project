@@ -122,6 +122,7 @@ func punch(): # Melee attack.
 		target_hit.apply_damage(melee_damage) # Apply the damage to the nearest target.
 
 
+# Ranged attack.
 func cast_projectile(spell):
 	if current_mana >= spell.projectileCost: # Verify mana cost.
 		current_mana -= spell.projectileCost
@@ -129,10 +130,11 @@ func cast_projectile(spell):
 		can_cast_spell = false
 		
 		var proj = projectileBase.instantiate() # Instantiate a new projectile scene with the current loaded spell.
-		proj.spellType = spell
+		proj.Spell = spell
 		get_tree().get_root().add_child(proj)
 		proj.global_transform = global_transform
-		proj.global_position = spellSpawn
+		proj.global_position = spellSpawn.global_position
+
 
 
 func _on_melee_cooldown_end() -> void:
