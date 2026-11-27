@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://t7q8ihnbak5b"]
+
+[ext_resource type="Script" uid="uid://cv5eqg627gqeu" path="res://scripts/enemies/enemy.gd" id="1_6xk8f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_853w4"]
+radius = 23.021729
+
+[node name="Enemy" type="CharacterBody2D" unique_id=472572405 groups=["Enemies"]]
+script = ExtResource("1_6xk8f")
+
+[node name="Visual" type="Node2D" parent="." unique_id=2127343044]
+rotation = 1.5707964
+scale = Vector2(0.025, 0.025)
+
+[node name="Sprite" type="Sprite2D" parent="Visual" unique_id=1998280857]
+offset = Vector2(-43.75, -42.475)
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=1719484981]
+shape = SubResource("CircleShape2D_c6smh")
+
+[node name="AttackZone" type="Area2D" parent="." unique_id=1831879111]
+
+[node name="Col" type="CollisionShape2D" parent="AttackZone" unique_id=1134926135]
+shape = SubResource("CircleShape2D_853w4")
+debug_color = Color(0.95565194, 0, 0.08148154, 0.41960785)
