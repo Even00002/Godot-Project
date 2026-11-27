@@ -87,7 +87,7 @@ func _inputs():
 		if not current_spell <= 0:
 			current_spell -= 1
 		else:
-			current_spell = 2
+			current_spell = int(len(spellList) - 1)
 		print(current_spell)
 	
 	if Input.is_action_just_pressed("spell_attack"):

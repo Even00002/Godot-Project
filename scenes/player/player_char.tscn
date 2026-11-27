@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://p5o7pxsbgcap"]
 
 [ext_resource type="Script" uid="uid://b8rvwfoa0fsd1" path="res://scripts/player/player.gd" id="1_5j26u"]
-[ext_resource type="Texture2D" uid="uid://cnw5u7iiy6jwf" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
-[ext_resource type="Texture2D" uid="uid://ce6qbu3bribad" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
+[ext_resource type="Texture2D" uid="uid://0rwfvgdqde5v" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
 [ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="2_nio48"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
 [ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="4_xao2d"]
