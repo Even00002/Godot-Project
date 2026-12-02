@@ -18,6 +18,7 @@ extends CharacterBody2D
 
 var current_health: int
 
+var speed_factor: float = 1.0 # 0.5 = 50% speed, 0.25 = 25%, etc... Applied to movement when under status effects.
 
 func _ready() -> void:
 	reload_sprite()
@@ -44,7 +45,7 @@ func _physics_process(_delta: float) -> void:
 	
 	var next_pos: Vector2 = navAgent.get_next_path_position()
 	var direction: Vector2 = global_position.direction_to(next_pos)
-	velocity = direction * enemyRes.enemySpeed
+	velocity = direction * enemyRes.enemySpeed * speed_factor
 	move_and_slide()
 
 

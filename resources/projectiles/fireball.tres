@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_6xbuf")
 projectileSprite = ExtResource("1_x2knq")
+projectileDamage = 20
 trailEnable = true
 trailParticles = ExtResource("3_xnm23")
 metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"

@@ -7,6 +7,5 @@
 script = ExtResource("1_c7rmh")
 projectileSprite = ExtResource("1_ft2u6")
 projectileSpeed = 800
-projectileDamage = 15
 projectileCost = 2.5
 metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
