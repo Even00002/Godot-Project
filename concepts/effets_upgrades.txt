@@ -1,35 +1,93 @@
 basic:
 
 - + PV
+- + better healing
 - + max mana
 - + mana regen
 - + damages
 - + resistance
 - + speed
+- + spell cooldown speed
+- + crit chances
+- + crit power
 - ++ PV - another stat
+- ++ better healing - another stat
 - ++ max mana - another stat
 - ++ mana regen - another stat
 - ++ damages - another stat
 - ++ resistance - another stat
 - ++ speed - another stat
+- ++ spell cooldown speed - another stat
+- ++crit chances - another stat
+- ++crit power - another stat
 - + in 2 random stats
 
 
 spells:
 
-	snowball:
+	fireball:
 
 	- + AOE of damage and effect
 	- + power of burn
 	- + power of stat debuff from burn
 	- + duration of burnt
-	- + 
-	- 
+	- make so all of the burn damage all come in one singular damage instance (makes the debuff less efficient and for less long) 
 
-	fireball:
+	snowball:
 
 	- + AOE of damage and effect
 	- + power of slowness
 	- + duration of slowness
 	- ground zone of slowness deals damage (taking it ultiple times makes it do more damage)
 	- + area of ground slow zone
+
+	lightningball:
+
+	- + amount of ennemies max per chains
+	- + less damage reduction for long hit chains
+	- + add a chain but lose 25% damage on lightning ball
+	- + chance for stun
+	- + duration of stun
+
+
+
+level ups:
+	
+	- +1 rerollable upgrade per level up
+	- + slight chance of doubling level up upgrades you take (max +20%) (can't be doubled)
+	- + add another option when leveling up (max 5) (can't be doubled)
+
+
+ennemies:
+
+	- more ennemies spawns but they have sligthly less hp (and give less xp)
+	- less ennemies spawns but they have sligthly more hp (and give more xp)
+
+
+player:
+
+	- gain hp when killing a mob (but reduce efficiency of passive healing)
+	- basically thorns
+	- slight chance to reflect ennemy projectiles
+	- gain stat up when immobile
+	- gain stat while in danger (under 20% health)
+
+
+
+special (rarer):
+
+	- all stats +
+	- all spells shoots 3 balls that does 33% less damage and costs 20% more mana
+	- lose a crap ton of max hp, danger starts at 50% hp, gain a crap ton of damage
+	- lose a ton of speed, gain a ton of defense and thorns 
+
+
+
+unique (spell... extremely rare can't be taken multiple times)
+
+- fireball --> nuke: even slower projectile, huge AOE zone, very long burnt effect, lots of damage 
+- snowball --> snowboulder: very large and slow, has a bit of piercing (5-8 ennemies) huge AOE, frost effect goes to near immobility, frost zone is big and stay longer
+- lightningball --> lightning storm: high stun chance with longer stun, longer chains, chains has a chance to divide into 2 chains
+
+
+
