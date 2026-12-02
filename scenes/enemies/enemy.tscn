@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t7q8ihnbak5b"]
 
 [ext_resource type="Script" uid="uid://cv5eqg627gqeu" path="res://scripts/enemies/enemy.gd" id="1_6xk8f"]
+[ext_resource type="PackedScene" uid="uid://dyw4ajco11rwh" path="res://scenes/ui/damage_indicator.tscn" id="2_8e3ao"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
 radius = 13.0
@@ -10,6 +11,7 @@ radius = 23.021729
 
 [node name="Enemy" type="CharacterBody2D" unique_id=472572405 groups=["Enemies"]]
 script = ExtResource("1_6xk8f")
+damageIndicator = ExtResource("2_8e3ao")
 
 [node name="Visual" type="Node2D" parent="." unique_id=2127343044]
 rotation = 1.5707964

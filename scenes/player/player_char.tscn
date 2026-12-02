@@ -139,6 +139,7 @@ _data = {
 script = ExtResource("1_5j26u")
 projectileBase = ExtResource("2_nio48")
 spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5")])
+mana_regen = 2.0
 
 [node name="Visual" type="Node2D" parent="." unique_id=602736813]
 position = Vector2(0, 1)
@@ -190,8 +191,13 @@ one_shot = true
 wait_time = 0.25
 one_shot = true
 
+[node name="ManaRegen" type="Timer" parent="." unique_id=754441306]
+wait_time = 2.0
+autostart = true
+
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=790096374]
 libraries/ = SubResource("AnimationLibrary_xh0c1")
 
 [connection signal="timeout" from="MeleeCooldown" to="." method="_on_melee_cooldown_end"]
 [connection signal="timeout" from="SpellCooldown" to="." method="_on_spell_cooldown_end"]
+[connection signal="timeout" from="ManaRegen" to="." method="_on_mana_regen_tick"]

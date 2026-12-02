@@ -2,9 +2,35 @@
 
 [ext_resource type="PackedScene" uid="uid://p5o7pxsbgcap" path="res://scenes/player/player_char.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://j8smfkcrm0jc" path="res://scenes/ui/ui.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
+[ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
+
+[sub_resource type="Resource" id="Resource_5epw5"]
+script = ExtResource("5_o6xl0")
+enemyName = "blabla"
+enemySpeed = 100
+enemySprite = ExtResource("3_tefeu")
+metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xhqnf"]
+vertices = PackedVector2Array(544.9531, 320, -590.9531, 320, -588.03906, -305, 542.03906, -305.9922)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(552, -316, 555, 330, -601, 330, -598, -315)])
 
 [node name="Main" type="Node2D" unique_id=2063202636]
 
 [node name="PlayerChar" parent="." unique_id=1648677920 instance=ExtResource("1_0wfyh")]
+position = Vector2(93, 93)
+
+[node name="Enemy" parent="." unique_id=472572405 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(717, 258)
+enemyRes = SubResource("Resource_5epw5")
+player = NodePath("../PlayerChar")
+
+[node name="Nav" type="NavigationRegion2D" parent="." unique_id=1121991363]
+position = Vector2(599, 318)
+navigation_polygon = SubResource("NavigationPolygon_xhqnf")
 
 [node name="UI" parent="." unique_id=76501718 instance=ExtResource("2_sugp2")]
+z_index = 5

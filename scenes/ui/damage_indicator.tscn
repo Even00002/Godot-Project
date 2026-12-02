@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dyw4ajco11rwh"]
+
+[ext_resource type="Script" uid="uid://crb24m2jqx4hw" path="res://scripts/ui/damage_indicator.gd" id="1_rqk2v"]
+
+[node name="DamageIndicator" type="Label" unique_id=877084479]
+z_index = 5
+offset_right = 193.0
+offset_bottom = 23.0
+uppercase = true
+script = ExtResource("1_rqk2v")
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=1961416755]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="DespawnTimer" to="." method="_despawn"]

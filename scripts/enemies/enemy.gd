@@ -3,21 +3,38 @@
 
 extends CharacterBody2D
 
+
 @onready var sprite = $Visual/Sprite
 @onready var attackZone = $AttackZone
 
 
 @export var enemyRes: Enemy
 
+@export var damageIndicator: PackedScene
+
 @export var player: Node2D
 
 @onready var navAgent: NavigationAgent2D = $Nav
 
+var current_health: int
+
+
+func _ready() -> void:
+	reload_sprite()
+	current_health = enemyRes.enemyHealth
+
 
 func _physics_process(_delta: float) -> void:
+	# Health Check
+	if current_health <= 0:
+		die()
+	
+	
+	# Navigation AI
 	if not player:
 		return
 	
+	look_at(player.global_position)
 	navAgent.target_position = player.global_position
 	
 	if navAgent.is_navigation_finished():
@@ -32,4 +49,21 @@ func _physics_process(_delta: float) -> void:
 
 
 func reload_sprite():
-	pass
+	sprite.set_texture(enemyRes.enemySprite)
+
+
+func show_damage(amount):
+	var dmg_display = damageIndicator.instantiate()
+	get_parent().add_child(dmg_display)
+	dmg_display.global_position = global_position
+	dmg_display.display_nb = amount
+	dmg_display.reload_display()
+
+
+func damage(amount):
+	current_health -= amount
+	show_damage(amount)
+
+
+func die():
+	queue_free()

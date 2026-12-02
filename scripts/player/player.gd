@@ -119,7 +119,7 @@ func punch(): # Melee attack.
 	var target_hit = targets[idx]
 	
 	if target_hit != null and target_hit.is_in_group("Enemies"):
-		target_hit.apply_damage(melee_damage) # Apply the damage to the nearest target.
+		target_hit.damage(melee_damage) # Apply the damage to the nearest target.
 
 
 # Ranged attack.
@@ -143,3 +143,10 @@ func _on_melee_cooldown_end() -> void:
 
 func _on_spell_cooldown_end() -> void:
 	can_cast_spell = true
+
+
+func _on_mana_regen_tick() -> void:
+	if current_mana + mana_regen <= max_mana:
+		current_mana += mana_regen
+	else:
+		current_mana = max_mana
