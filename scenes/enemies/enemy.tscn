@@ -26,3 +26,6 @@ shape = SubResource("CircleShape2D_c6smh")
 [node name="Col" type="CollisionShape2D" parent="AttackZone" unique_id=1134926135]
 shape = SubResource("CircleShape2D_853w4")
 debug_color = Color(0.95565194, 0, 0.08148154, 0.41960785)
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=1118067935]
+debug_enabled = true
