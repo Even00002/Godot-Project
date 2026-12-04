@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bnuw763uy1b5k"]
+
+[ext_resource type="Script" uid="uid://blrttci2lggmu" path="res://scripts/ui/game_over.gd" id="1_60xr3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c6smh"]
+font_size = 50
+
+[node name="GameOver" type="Control" unique_id=1029917164]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_60xr3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1319985150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=593827332]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_c6smh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGame" type="Button" parent="VBoxContainer" unique_id=104994359]
+layout_mode = 2
+text = "NEW GAME"
+
+[node name="BackToMenu" type="Button" parent="VBoxContainer" unique_id=1677901293]
+layout_mode = 2
+text = "MENU"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=321475575]
+layout_mode = 2
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

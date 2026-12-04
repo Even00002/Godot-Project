@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
 [node name="Main" type="Node2D" unique_id=2063202636]
 
 [node name="PlayerChar" parent="." unique_id=1648677920 instance=ExtResource("1_0wfyh")]
-position = Vector2(93, 93)
+position = Vector2(393, 291)
 
 [node name="Nav" type="NavigationRegion2D" parent="." unique_id=1121991363]
 position = Vector2(599, 318)
@@ -144,3 +144,8 @@ player = NodePath("../PlayerChar")
 
 [node name="UI" parent="." unique_id=76501718 instance=ExtResource("2_sugp2")]
 z_index = 5
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+grow_vertical = 0
