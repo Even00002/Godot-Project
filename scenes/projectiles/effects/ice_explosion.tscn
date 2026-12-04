@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://cbbnwlk5dr3re"]
 
 [ext_resource type="Script" uid="uid://bihjg1f5nv7vt" path="res://scripts/ice_explosion.gd" id="1_7plhe"]
+[ext_resource type="Script" uid="uid://dv6hh5gkdy8gb" path="res://scripts/resources/subresources/slowed_effect.gd" id="2_k3jui"]
+
+[sub_resource type="Resource" id="Resource_wp0x6"]
+script = ExtResource("2_k3jui")
+eff_duration = 2.5
+eff_value = 0.5
+metadata/_custom_type_script = "uid://dv6hh5gkdy8gb"
 
 [sub_resource type="Curve" id="Curve_xhqnf"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.712766, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -9,10 +16,13 @@ point_count = 3
 [sub_resource type="CircleShape2D" id="CircleShape2D_6ny5x"]
 radius = 56.008926
 
-[node name="IceExplosion" type="Area2D" unique_id=142366337]
+[node name="IceExplosion" type="Node2D" unique_id=1659714138]
 script = ExtResource("1_7plhe")
+effect = SubResource("Resource_wp0x6")
 
-[node name="Particles" type="CPUParticles2D" parent="." unique_id=417983114]
+[node name="IceExplosion" type="Area2D" parent="." unique_id=142366337]
+
+[node name="Particles" type="CPUParticles2D" parent="IceExplosion" unique_id=417983114]
 emitting = false
 amount = 100
 one_shot = true
@@ -30,5 +40,7 @@ scale_amount_max = 15.0
 scale_amount_curve = SubResource("Curve_xhqnf")
 color = Color(0.7529412, 1, 1, 1)
 
-[node name="Col" type="CollisionShape2D" parent="." unique_id=910540681]
+[node name="Col" type="CollisionShape2D" parent="IceExplosion" unique_id=910540681]
 shape = SubResource("CircleShape2D_6ny5x")
+
+[connection signal="finished" from="IceExplosion/Particles" to="." method="_on_particles_finished"]

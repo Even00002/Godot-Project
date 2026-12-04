@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Projectile" format=3 uid="uid://b0gq2gdkcdw64"]
+
+[ext_resource type="PackedScene" uid="uid://cbbnwlk5dr3re" path="res://scenes/projectiles/effects/ice_explosion.tscn" id="1_ckkdr"]
+[ext_resource type="Texture2D" uid="uid://du7p3usqq5jlh" path="res://assets/textures/projectiles/iceball.png" id="1_dlexq"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="1_r48kr"]
+
+[resource]
+script = ExtResource("1_r48kr")
+projectileSprite = ExtResource("1_dlexq")
+projectileSpeed = 300
+projectileDamage = 15
+projectileEffect = ExtResource("1_ckkdr")
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"

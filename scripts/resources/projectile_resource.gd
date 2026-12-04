@@ -13,3 +13,4 @@ extends Resource
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var trailEnable: bool ## Do the projectile leave a trail of particle behind?
 @export var trailParticles: PackedScene ## Replace later, what does the particles look like.
 "script"
+@export var projectileEffect: PackedScene
