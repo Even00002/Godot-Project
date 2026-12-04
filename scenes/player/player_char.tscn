@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
 [ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="4_xao2d"]
 [ext_resource type="Resource" uid="uid://c5rvrk1vrtl7i" path="res://resources/projectiles/lightning_bolt.tres" id="5_5epw5"]
+[ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="6_isiq3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
 radius = 27.0
@@ -138,7 +139,7 @@ _data = {
 [node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920 groups=["Player"]]
 script = ExtResource("1_5j26u")
 projectileBase = ExtResource("2_nio48")
-spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5")])
+spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5"), ExtResource("6_isiq3")])
 mana_regen = 2.0
 
 [node name="Visual" type="Node2D" parent="." unique_id=602736813]

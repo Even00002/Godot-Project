@@ -22,6 +22,21 @@ func _process(delta: float) -> void:
 	position += transform.x * Spell.projectileSpeed * delta
 
 
+func proj_impact():
+	if Spell.projectileEffect != null:
+		var impact = Spell.projectileEffect.instantiate()
+		get_parent().add_child(impact)
+		impact.global_position = global_position
+		impact.explode()
+		queue_free()
+
+
+# Add a trail of particle behind the projectile.
+func add_trail(trail):
+	add_child(trail)
+	trail.global_position = global_position
+
+
 func _on_body_hit(body: Node2D) -> void:
 	if enemySpell:
 		if body.is_in_group("Player"):
@@ -29,10 +44,4 @@ func _on_body_hit(body: Node2D) -> void:
 	else:
 		if body.is_in_group("Enemies"):
 			body.damage(Spell.projectileDamage)
-	queue_free()
-
-
-# Add a trail of particle behind the projectile.
-func add_trail(trail):
-	add_child(trail)
-	trail.global_position = global_position
+	call_deferred("proj_impact")
