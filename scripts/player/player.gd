@@ -93,6 +93,9 @@ func _inputs():
 	if Input.is_action_just_pressed("spell_attack"):
 		if can_cast_spell:
 			cast_projectile(spellList[current_spell])
+	
+	#if Input.is_action_just_pressed("pause"):
+		#PauseManager.request_pause(&"pause_menu")
 
 
 func anims(): # Animation handling.

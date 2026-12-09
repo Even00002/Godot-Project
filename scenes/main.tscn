@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xhqnf"]
 vertices = PackedVector2Array(544.9531, 320, -590.9531, 320, -588.03906, -305, 542.03906, -305.9922)
@@ -141,6 +142,8 @@ player = NodePath("../PlayerChar")
 position = Vector2(1051, 292)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
+
+[node name="PauseMenu" parent="." unique_id=912030602 instance=ExtResource("6_tefeu")]
 
 [node name="UI" parent="." unique_id=76501718 instance=ExtResource("2_sugp2")]
 z_index = 5
