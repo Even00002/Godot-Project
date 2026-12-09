@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cbcwsa0lbpr4v"]
+
+[ext_resource type="Script" uid="uid://cxn7tti34gglg" path="res://scripts/ui/upgrade_menu.gd" id="1_211cs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xhqnf"]
+font_size = 32
+
+[node name="UpgradeMenu" type="CanvasLayer" unique_id=746171473]
+script = ExtResource("1_211cs")
+
+[node name="Rim" type="ColorRect" parent="." unique_id=834838384]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49803922, 0.49803922, 0.49803922, 0.59607846)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1763260256]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1596759194]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=429426931]
+layout_mode = 2
+text = "LEVEL UP!"
+label_settings = SubResource("LabelSettings_xhqnf")
+horizontal_alignment = 1
+
+[node name="Choices" type="HBoxContainer" parent="Center/VBox" unique_id=395254835]
+layout_mode = 2
+alignment = 1
+
+[node name="Choice1" type="Button" parent="Center/VBox/Choices" unique_id=33249747]
+layout_mode = 2
+
+[node name="Choice2" type="Button" parent="Center/VBox/Choices" unique_id=2012851947]
+layout_mode = 2
+
+[node name="Choice3" type="Button" parent="Center/VBox/Choices" unique_id=89094019]
+layout_mode = 2

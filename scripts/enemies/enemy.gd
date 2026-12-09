@@ -67,4 +67,5 @@ func damage(amount):
 
 
 func die():
+	player.add_xp(enemyRes.enemyXp)
 	queue_free()

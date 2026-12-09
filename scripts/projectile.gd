@@ -44,4 +44,5 @@ func _on_body_hit(body: Node2D) -> void:
 	else:
 		if body.is_in_group("Enemies"):
 			body.damage(Spell.projectileDamage)
+			queue_free()
 	call_deferred("proj_impact")

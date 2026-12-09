@@ -15,7 +15,6 @@ var current_spell = 0
 # Defines variables
 @export var movement_speed = 100.0
 @export var melee_damage = 10.0
-@export var currentLevel = 0
 
 @export_group("Mana")
 @export var max_mana = 100.0
@@ -25,8 +24,6 @@ var current_mana = 100.0
 @export_group("Health")
 @export var max_health = 100.0
 var current_health = 100.0
-
-
 
 # Defines scene paths
 @onready var animNode = $Anim
@@ -42,6 +39,8 @@ var current_health = 100.0
 
 
 # Defines utils local variables
+var current_level: int = 0
+var xp: int = 0
 var xp_to_next_level: int = 10
 
 var can_cast_spell: bool = true
@@ -93,9 +92,6 @@ func _inputs():
 	if Input.is_action_just_pressed("spell_attack"):
 		if can_cast_spell:
 			cast_projectile(spellList[current_spell])
-	
-	#if Input.is_action_just_pressed("pause"):
-		#PauseManager.request_pause(&"pause_menu")
 
 
 func anims(): # Animation handling.
@@ -107,6 +103,13 @@ func anims(): # Animation handling.
 		else:
 			animNode.play("walk")
 
+
+func add_xp(quantity):
+	xp += quantity
+	var remainder = xp_to_next_level - xp
+	
+	if not remainder > 0:
+		level_up(remainder)
 
 func punch(): # Melee attack.
 	meleeCooldown.start()
@@ -124,6 +127,13 @@ func punch(): # Melee attack.
 	if target_hit != null and target_hit.is_in_group("Enemies"):
 		target_hit.damage(melee_damage) # Apply the damage to the nearest target.
 
+
+# Handles player levels
+func level_up(xp_left):
+	current_level += 1
+	xp = xp_left
+	xp_to_next_level = 10 + (current_level * 2)
+	print("LEVEL UP")
 
 # Ranged attack.
 func cast_projectile(spell):

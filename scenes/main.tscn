@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xhqnf"]
 vertices = PackedVector2Array(544.9531, 320, -590.9531, 320, -588.03906, -305, 542.03906, -305.9922)
@@ -15,6 +16,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(552, -316, 555, 330, -6
 [sub_resource type="Resource" id="Resource_5epw5"]
 script = ExtResource("5_o6xl0")
 enemyName = "blabla"
+enemyXp = 5
 enemySpeed = 100
 enemySprite = ExtResource("3_tefeu")
 metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
@@ -29,117 +31,27 @@ position = Vector2(599, 318)
 navigation_polygon = SubResource("NavigationPolygon_xhqnf")
 
 [node name="Enemy" parent="." unique_id=472572405 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(590, 177)
+enemyRes = SubResource("Resource_5epw5")
+player = NodePath("../PlayerChar")
+
+[node name="Enemy2" parent="." unique_id=152581894 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(714, 334)
+enemyRes = SubResource("Resource_5epw5")
+player = NodePath("../PlayerChar")
+
+[node name="Enemy3" parent="." unique_id=2080204308 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(830, 255)
+enemyRes = SubResource("Resource_5epw5")
+player = NodePath("../PlayerChar")
+
+[node name="Enemy4" parent="." unique_id=2008758162 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
 position = Vector2(717, 258)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
 
-[node name="Enemy2" parent="." unique_id=1999807743 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(464, 418)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy3" parent="." unique_id=1512535255 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(298, 462)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy4" parent="." unique_id=1327964048 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(211, 471)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy5" parent="." unique_id=1333562079 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(428, 103)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy6" parent="." unique_id=1795889492 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(687, 150)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy7" parent="." unique_id=1275898350 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(939, 322)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy8" parent="." unique_id=1531974446 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(873, 454)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy9" parent="." unique_id=711240376 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(720, 454)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy10" parent="." unique_id=791522686 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(465, 494)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy11" parent="." unique_id=92265782 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(604, 506)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy12" parent="." unique_id=1202886473 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(81, 542)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy13" parent="." unique_id=443662240 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(398, 521)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy14" parent="." unique_id=84995036 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(837, 195)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy15" parent="." unique_id=799128374 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(955, 156)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy16" parent="." unique_id=554729456 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(908, 109)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy17" parent="." unique_id=842977832 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(556, 85)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy18" parent="." unique_id=456823277 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(730, 31)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy19" parent="." unique_id=165131124 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(796, 155)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy20" parent="." unique_id=288928780 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(1019, 547)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy21" parent="." unique_id=605150723 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(1000, 343)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy22" parent="." unique_id=2013300596 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(1051, 292)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy23" parent="." unique_id=343745168 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(1051, 292)
+[node name="Enemy5" parent="." unique_id=665500059 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(777, 429)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
 
@@ -152,3 +64,5 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 grow_vertical = 0
+
+[node name="UpgradeMenu" parent="." unique_id=746171473 instance=ExtResource("7_o6xl0")]
