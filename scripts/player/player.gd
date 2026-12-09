@@ -110,7 +110,7 @@ func punch(): # Melee attack.
 	can_melee = false
 	
 	var targets = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
-	var dists: Array[int]
+	var dists: Array[Vector2]
 	for target in targets:
 		var dist = (target.global_position - global_position) # Get the distance between the player and the enemy.
 		dists.append(dist)
