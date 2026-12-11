@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="UpgradePool" format=3 uid="uid://b7gndxs5yfxyx"]
+
+[ext_resource type="Script" uid="uid://h60w248e8mxv" path="res://scripts/resources/upgrade_pool_resource.gd" id="1_jo372"]
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="2_3r7sj"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="3_ine15"]
+[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="4_84my4"]
+
+[sub_resource type="Resource" id="Resource_tipki"]
+script = ExtResource("3_ine15")
+targetStat = 4
+modOperator = 3
+modValue = 2.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="Resource" id="Resource_ine15"]
+script = ExtResource("2_3r7sj")
+upgradeName = "test"
+upgradeDescription = "debug"
+upgradeIcon = ExtResource("4_84my4")
+upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_tipki")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
+
+[sub_resource type="Resource" id="Resource_018va"]
+script = ExtResource("3_ine15")
+targetStat = 5
+modOperator = 3
+modValue = 2.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="Resource" id="Resource_84my4"]
+script = ExtResource("2_3r7sj")
+upgradeName = "hjhj"
+upgradeDescription = "hjhjgjgjgfhdg"
+upgradeIcon = ExtResource("4_84my4")
+upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_018va")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
+
+[sub_resource type="Resource" id="Resource_bnbn4"]
+script = ExtResource("3_ine15")
+modValue = 10.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="Resource" id="Resource_41hnm"]
+script = ExtResource("2_3r7sj")
+upgradeName = "asdsaddadsad"
+upgradeDescription = "sdddadasd"
+upgradeRarity = 1
+upgradeIcon = ExtResource("4_84my4")
+upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_bnbn4")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
+
+[resource]
+script = ExtResource("1_jo372")
+upgrades = Array[ExtResource("2_3r7sj")]([SubResource("Resource_ine15"), SubResource("Resource_84my4"), SubResource("Resource_41hnm")])
+metadata/_custom_type_script = "uid://h60w248e8mxv"

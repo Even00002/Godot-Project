@@ -3,9 +3,10 @@
 
 extends CharacterBody2D
 
-
 # Defines resources and scenes slots
-@export var upgradeList: Array[Upgrade]
+@export var upgrade_pool: UpgradePool ## The list of all possible upgrades.
+@export var upgradeList: Array[Upgrade] ## The currently unlocked upgrades.
+var taken_upgrades: Dictionary = {} ## The currently equipped upgrades, by integers.
 
 @export_group("Spells")
 @export var projectileBase: PackedScene
@@ -32,6 +33,8 @@ var current_health = 100.0
 @onready var bloodOverlay = $Visual/DamageOverlay
 @onready var meleeCooldown = $MeleeCooldown
 @onready var spellCooldown = $SpellCooldown
+
+@onready var upgrade_menu = get_parent().get_node("UpgradeMenu")
 
 
 # Defines buff related variables
@@ -111,6 +114,19 @@ func add_xp(quantity):
 	if not remainder > 0:
 		level_up(remainder)
 
+
+func add_modif(stat, value, ope):
+	print("DEBUG: Modifier ", ope, " to ", stat, " with value ", value)
+	if ope == 0:
+		stat += value
+	if ope == 1:
+		stat -= value
+	if ope == 2:
+		stat /= value
+	if ope == 3:
+		stat *= value
+
+
 func punch(): # Melee attack.
 	meleeCooldown.start()
 	can_melee = false
@@ -134,6 +150,16 @@ func level_up(xp_left):
 	xp = xp_left
 	xp_to_next_level = 10 + (current_level * 2)
 	print("LEVEL UP")
+	
+	var choices := upgrade_pool.roll(3, taken_upgrades)
+	upgrade_menu.open(choices)
+	
+	PauseManager.request_pause(&"upgrade")
+
+
+func select_random_upgrade():
+	pass
+
 
 # Ranged attack.
 func cast_projectile(spell):
@@ -149,7 +175,6 @@ func cast_projectile(spell):
 		proj.global_position = spellSpawn.global_position
 
 
-
 func _on_melee_cooldown_end() -> void:
 	can_melee = true
 
@@ -163,3 +188,7 @@ func _on_mana_regen_tick() -> void:
 		current_mana += mana_regen
 	else:
 		current_mana = max_mana
+
+
+func _on_upgrade_chosen(upgrade: Upgrade) -> void:
+	upgrade._apply_modifiers(self)

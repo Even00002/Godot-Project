@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://p5o7pxsbgcap" path="res://scenes/player/player_char.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://j8smfkcrm0jc" path="res://scenes/ui/ui.tscn" id="2_sugp2"]
+[ext_resource type="Resource" uid="uid://b7gndxs5yfxyx" path="res://resources/global/upgrade_pool.tres" id="2_tipki"]
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
@@ -25,6 +26,7 @@ metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
 
 [node name="PlayerChar" parent="." unique_id=1648677920 instance=ExtResource("1_0wfyh")]
 position = Vector2(393, 291)
+upgrade_pool = ExtResource("2_tipki")
 
 [node name="Nav" type="NavigationRegion2D" parent="." unique_id=1121991363]
 position = Vector2(599, 318)
@@ -55,8 +57,6 @@ position = Vector2(777, 429)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
 
-[node name="PauseMenu" parent="." unique_id=912030602 instance=ExtResource("6_tefeu")]
-
 [node name="UI" parent="." unique_id=76501718 instance=ExtResource("2_sugp2")]
 z_index = 5
 anchors_preset = 7
@@ -65,4 +65,8 @@ anchor_top = 1.0
 anchor_right = 0.5
 grow_vertical = 0
 
+[node name="PauseMenu" parent="." unique_id=912030602 instance=ExtResource("6_tefeu")]
+
 [node name="UpgradeMenu" parent="." unique_id=746171473 instance=ExtResource("7_o6xl0")]
+
+[connection signal="upgrade_chosen" from="UpgradeMenu" to="PlayerChar" method="_on_upgrade_chosen"]

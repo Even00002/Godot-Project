@@ -1,0 +1,57 @@
+# Titre: Upgrade Pool
+# Auteur: Majoritairement ClaudeAI, mais basé sur le script de Kayros Steelhand (Louan Baconnier)
+
+class_name UpgradePool
+extends Resource
+
+@export var upgrades: Array[Upgrade] ## Every upgrade that can be offered.
+## Draw weight per rarity, indexed like Upgrade.Rarity (COMMON, UNCOMMON, RARE, EPIC, UNIQUE).
+@export var rarityWeights: Array[float] = [60.0, 25.0, 10.0, 4.0, 1.0]
+
+
+# taken: Dictionary { Upgrade -> nombre de fois prise }
+func roll(count: int, taken: Dictionary) -> Array[Upgrade]:
+	var result: Array[Upgrade] = []
+	var available := _get_available(taken)
+	
+	for i in count:
+		var by_rarity := _group_by_rarity(available)
+		if by_rarity.is_empty():
+			break
+		var rarity := _pick_rarity(by_rarity)
+		var upgrade: Upgrade = by_rarity[rarity].pick_random()
+		result.append(upgrade)
+		available.erase(upgrade) # Pas de doublon dans ce tirage.
+	
+	return result
+
+
+func _get_available(taken: Dictionary) -> Array[Upgrade]:
+	var list: Array[Upgrade] = []
+	for upgrade in upgrades:
+		var times: int = taken.get(upgrade, 0)
+		if upgrade.maxStacks == 0 or times < upgrade.maxStacks:
+			list.append(upgrade)
+	return list
+
+
+func _group_by_rarity(list: Array[Upgrade]) -> Dictionary:
+	var groups := {}
+	for upgrade in list:
+		if not groups.has(upgrade.upgradeRarity):
+			groups[upgrade.upgradeRarity] = []
+		groups[upgrade.upgradeRarity].append(upgrade)
+	return groups
+
+
+func _pick_rarity(by_rarity: Dictionary) -> int:
+	var total := 0.0
+	for rarity in by_rarity:
+		total += rarityWeights[rarity]
+	
+	var roll := randf() * total
+	for rarity in by_rarity:
+		roll -= rarityWeights[rarity]
+		if roll <= 0.0:
+			return rarity
+	return by_rarity.keys()[0] # Sécurité contre les erreurs d'arrondi.
