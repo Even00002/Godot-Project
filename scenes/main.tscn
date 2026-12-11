@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://b7gndxs5yfxyx" path="res://resources/global/upgrade_pool.tres" id="2_tipki"]
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="4_85g3d"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
@@ -14,11 +15,18 @@ vertices = PackedVector2Array(544.9531, 320, -590.9531, 320, -588.03906, -305, 5
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(552, -316, 555, 330, -601, 330, -598, -315)])
 
+[sub_resource type="Resource" id="Resource_tipki"]
+script = ExtResource("4_85g3d")
+attackMelee = true
+attackDelay = 1.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
 [sub_resource type="Resource" id="Resource_5epw5"]
 script = ExtResource("5_o6xl0")
 enemyName = "blabla"
 enemyXp = 5
 enemySpeed = 100
+enemyAttack = SubResource("Resource_tipki")
 enemySprite = ExtResource("3_tefeu")
 metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
 
@@ -37,33 +45,10 @@ position = Vector2(590, 177)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
 
-[node name="Enemy2" parent="." unique_id=152581894 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(714, 334)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
+[node name="UI" type="CanvasLayer" parent="." unique_id=1101685788]
 
-[node name="Enemy3" parent="." unique_id=2080204308 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(830, 255)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy4" parent="." unique_id=2008758162 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(717, 258)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy5" parent="." unique_id=665500059 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(777, 429)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="UI" parent="." unique_id=76501718 instance=ExtResource("2_sugp2")]
+[node name="UI" parent="UI" unique_id=76501718 instance=ExtResource("2_sugp2")]
 z_index = 5
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-grow_vertical = 0
 
 [node name="PauseMenu" parent="." unique_id=912030602 instance=ExtResource("6_tefeu")]
 

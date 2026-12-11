@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Projet-JVJAAT"
-run/main_scene="uid://r8mdcc1xjaaf"
+run/main_scene="uid://mryfmo6kq3hr"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 

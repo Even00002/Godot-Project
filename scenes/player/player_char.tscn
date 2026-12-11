@@ -10,8 +10,8 @@
 [ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="6_isiq3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
-radius = 27.0
-height = 74.0
+radius = 25.999998
+height = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
 radius = 23.0
@@ -170,7 +170,7 @@ offset = Vector2(385, 350)
 rotation = 1.5707964
 
 [node name="MeleeCollider" type="CollisionShape2D" parent="MeleeArea" unique_id=1534990805]
-position = Vector2(0, -15)
+position = Vector2(0, -22)
 shape = SubResource("CapsuleShape2D_xhqnf")
 debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
 
@@ -192,13 +192,18 @@ one_shot = true
 wait_time = 0.25
 one_shot = true
 
-[node name="ManaRegen" type="Timer" parent="." unique_id=754441306]
+[node name="Regen" type="Timer" parent="." unique_id=754441306]
 wait_time = 2.0
 autostart = true
+
+[node name="Invulnerability" type="Timer" parent="." unique_id=1248652604]
+wait_time = 0.1
+one_shot = true
 
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=790096374]
 libraries/ = SubResource("AnimationLibrary_xh0c1")
 
 [connection signal="timeout" from="MeleeCooldown" to="." method="_on_melee_cooldown_end"]
 [connection signal="timeout" from="SpellCooldown" to="." method="_on_spell_cooldown_end"]
-[connection signal="timeout" from="ManaRegen" to="." method="_on_mana_regen_tick"]
+[connection signal="timeout" from="Regen" to="." method="_on_mana_regen_tick"]
+[connection signal="timeout" from="Invulnerability" to="." method="_on_invulnerability_timeout"]

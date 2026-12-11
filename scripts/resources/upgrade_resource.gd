@@ -4,7 +4,7 @@
 class_name Upgrade
 extends Resource
 
-enum Rarity { COMMON, UNCOMMON, RARE, EPIC, UNIQUE }
+enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
 @export var upgradeName: String ## The upgrade's name.
 @export_multiline var upgradeDescription: String ## What the upgrade does.

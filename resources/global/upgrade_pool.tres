@@ -14,8 +14,8 @@ metadata/_custom_type_script = "uid://bugoictskvgmj"
 
 [sub_resource type="Resource" id="Resource_ine15"]
 script = ExtResource("2_3r7sj")
-upgradeName = "test"
-upgradeDescription = "debug"
+upgradeName = "test 0"
+upgradeDescription = "movement speed * 2"
 upgradeIcon = ExtResource("4_84my4")
 upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_tipki")])
 metadata/_custom_type_script = "uid://busq3meisu4q2"
@@ -23,30 +23,46 @@ metadata/_custom_type_script = "uid://busq3meisu4q2"
 [sub_resource type="Resource" id="Resource_018va"]
 script = ExtResource("3_ine15")
 targetStat = 5
-modOperator = 3
-modValue = 2.0
+modValue = 5.0
 metadata/_custom_type_script = "uid://bugoictskvgmj"
 
 [sub_resource type="Resource" id="Resource_84my4"]
 script = ExtResource("2_3r7sj")
-upgradeName = "hjhj"
-upgradeDescription = "hjhjgjgjgfhdg"
+upgradeName = "test 1"
+upgradeDescription = "melee damage + 5"
 upgradeIcon = ExtResource("4_84my4")
 upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_018va")])
 metadata/_custom_type_script = "uid://busq3meisu4q2"
 
 [sub_resource type="Resource" id="Resource_bnbn4"]
 script = ExtResource("3_ine15")
+targetStat = 2
+modValue = 100.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="Resource" id="Resource_rwgbi"]
+script = ExtResource("3_ine15")
+targetStat = 4
+modOperator = 1
 modValue = 10.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="Resource" id="Resource_dvmlt"]
+script = ExtResource("3_ine15")
+targetStat = 5
+modOperator = 2
+modValue = 2.0
 metadata/_custom_type_script = "uid://bugoictskvgmj"
 
 [sub_resource type="Resource" id="Resource_41hnm"]
 script = ExtResource("2_3r7sj")
-upgradeName = "asdsaddadsad"
-upgradeDescription = "sdddadasd"
+upgradeName = "test 2"
+upgradeDescription = "Max Mana + 100
+Movement - 10
+Melee Damage / 2"
 upgradeRarity = 1
 upgradeIcon = ExtResource("4_84my4")
-upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_bnbn4")])
+upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_bnbn4"), SubResource("Resource_rwgbi"), SubResource("Resource_dvmlt")])
 metadata/_custom_type_script = "uid://busq3meisu4q2"
 
 [resource]

@@ -24,6 +24,7 @@ var current_mana = 100.0
 
 @export_group("Health")
 @export var max_health = 100.0
+@export var health_regen = 1.0
 var current_health = 100.0
 
 # Defines scene paths
@@ -33,6 +34,7 @@ var current_health = 100.0
 @onready var bloodOverlay = $Visual/DamageOverlay
 @onready var meleeCooldown = $MeleeCooldown
 @onready var spellCooldown = $SpellCooldown
+@onready var hurtCooldown = $Invulnerability
 
 @onready var upgrade_menu = get_parent().get_node("UpgradeMenu")
 
@@ -48,6 +50,7 @@ var xp_to_next_level: int = 10
 
 var can_cast_spell: bool = true
 var can_melee: bool = true
+var can_be_hurt: bool = true
 
 
 func _ready() -> void:
@@ -115,33 +118,41 @@ func add_xp(quantity):
 		level_up(remainder)
 
 
-func add_modif(stat, value, ope):
+func add_modif(stat: String, ope: int, value: float):
 	print("DEBUG: Modifier ", ope, " to ", stat, " with value ", value)
 	if ope == 0:
-		stat += value
+		set(stat, get(stat) + value)
 	if ope == 1:
-		stat -= value
+		set(stat, get(stat) - value)
 	if ope == 2:
-		stat /= value
+		set(stat, get(stat) / value)
 	if ope == 3:
-		stat *= value
+		set(stat, get(stat) * value)
 
 
 func punch(): # Melee attack.
 	meleeCooldown.start()
 	can_melee = false
 	
-	var targets = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
+	var detected = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
+	var targets = []
+	
+	for detection in detected:
+		if detection.is_in_group("Enemies"):
+			targets.append(detection)
+	
 	var dists: Array[Vector2]
 	for target in targets:
 		var dist = (target.global_position - global_position) # Get the distance between the player and the enemy.
 		dists.append(dist)
 	
-	var idx = dists.find(dists.min())
-	var target_hit = targets[idx]
+	if not targets.is_empty():
+		var idx = dists.find(dists.min())
+		var target_hit = targets[idx]
 	
-	if target_hit != null and target_hit.is_in_group("Enemies"):
-		target_hit.damage(melee_damage) # Apply the damage to the nearest target.
+		if target_hit != null:
+			target_hit.damage(melee_damage) # Apply the damage to the nearest target.
+		print(target_hit)
 
 
 # Handles player levels
@@ -155,6 +166,14 @@ func level_up(xp_left):
 	upgrade_menu.open(choices)
 	
 	PauseManager.request_pause(&"upgrade")
+
+
+func damage(amount: int):
+	current_health -= amount
+	if current_health < 0:
+		pass
+	can_be_hurt = false
+	hurtCooldown.start()
 
 
 func select_random_upgrade():
@@ -188,7 +207,21 @@ func _on_mana_regen_tick() -> void:
 		current_mana += mana_regen
 	else:
 		current_mana = max_mana
+	
+	if current_health + health_regen <= max_health:
+		current_health += health_regen
+	else:
+		current_health = max_health
 
 
 func _on_upgrade_chosen(upgrade: Upgrade) -> void:
-	upgrade._apply_modifiers(self)
+	for effect in upgrade.upgradeEffects:
+		add_modif(
+			effect.PLAYERSTATS.keys()[effect.targetStat],
+			effect.modOperator,
+			effect.modValue
+			)
+
+
+func _on_invulnerability_timeout() -> void:
+	can_be_hurt = true
