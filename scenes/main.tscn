@@ -40,7 +40,12 @@ upgrade_pool = ExtResource("2_tipki")
 position = Vector2(599, 318)
 navigation_polygon = SubResource("NavigationPolygon_xhqnf")
 
-[node name="Enemy" parent="." unique_id=472572405 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+[node name="Enemy2" parent="." unique_id=472572405 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
+position = Vector2(793, 244)
+enemyRes = SubResource("Resource_5epw5")
+player = NodePath("../PlayerChar")
+
+[node name="Enemy" parent="." unique_id=722703485 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
 position = Vector2(590, 177)
 enemyRes = SubResource("Resource_5epw5")
 player = NodePath("../PlayerChar")
