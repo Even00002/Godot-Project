@@ -15,6 +15,4 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 @export var upgradeEffects: Array[Modifier] ## The basic effect of the upgrade.
 ## Leave empty if your effect is determined by a function. Then, write it in a subclass.
 
-func _apply_modifiers(target):
-	for effect in upgradeEffects:
-		target.add_modif(effect.targetStat, effect.modOperator, effect.modValue)
+@export var isAdvanced: bool = false

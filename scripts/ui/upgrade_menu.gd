@@ -5,13 +5,14 @@ extends CanvasLayer
 
 signal upgrade_chosen(upgrade: Upgrade)
 
+const CARD_SIZE := Vector2(220, 337) ## Même ratio que la texture rognée (1365 × 2088).
+const CARD_SPACING := 20
+const SCREEN_MARGIN := 0.9 ## Part de la largeur de l'écran utilisable.
 const REASON := &"upgrade"
 
-@onready var buttons: Array[Button] = [
-	$Center/VBox/Choices/Choice1,
-	$Center/VBox/Choices/Choice2,
-	$Center/VBox/Choices/Choice3,
-]
+@export var card_scene: PackedScene ## scenes/ui/upgrade_card.tscn
+
+@onready var choices_container: HBoxContainer = $Center/VBox/Choices
 
 var _choices: Array[Upgrade] = []
 
@@ -19,26 +20,44 @@ var _choices: Array[Upgrade] = []
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # Doit tourner pendant la pause.
 	hide()
-	for i in buttons.size():
-		buttons[i].pressed.connect(_on_choice_pressed.bind(i))
 
 
-# Affiche le menu avec les upgrades proposées (3 max).
+# Affiche le menu avec autant de boutons que d'upgrades proposées.
 func open(choices: Array[Upgrade]) -> void:
 	_choices = choices
+	_clear_buttons()
 	
-	for i in buttons.size():
-		if i < choices.size():
-			var upgrade := choices[i]
-			buttons[i].text = "%s\n\n%s" % [upgrade.upgradeName, upgrade.upgradeDescription]
-			buttons[i].icon = upgrade.upgradeIcon
-			buttons[i].show()
-		else:
-			buttons[i].hide() # Moins de 3 choix disponibles.
+	choices_container.add_theme_constant_override("separation", CARD_SPACING)
+	var card_size := _compute_card_size(choices.size())
+	for i in choices.size():
+		_add_card(choices[i], i, card_size)
 	
 	show()
 	PauseManager.request_pause(REASON)
-	buttons[0].grab_focus() # Permet aussi de choisir au clavier/manette.
+	if choices_container.get_child_count() > 0:
+		(choices_container.get_child(0) as Button).grab_focus() # Clavier/manette.
+
+
+func _clear_buttons() -> void:
+	for child in choices_container.get_children():
+		choices_container.remove_child(child) # Retiré tout de suite pour ne pas fausser le layout.
+		child.queue_free()
+
+
+func _add_card(upgrade: Upgrade, index: int, card_size: Vector2) -> void:
+	var card: UpgradeCard = card_scene.instantiate()
+	card.custom_minimum_size = card_size
+	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER # Hauteur = minimum, pas étirée.
+	choices_container.add_child(card)
+	card.setup(upgrade, card_size.x / CARD_SIZE.x)
+	card.pressed.connect(_on_choice_pressed.bind(index))
+
+
+func _compute_card_size(count: int) -> Vector2:
+	var available := get_viewport().get_visible_rect().size.x * SCREEN_MARGIN
+	var total_spacing := CARD_SPACING * (count - 1)
+	var width := minf(CARD_SIZE.x, (available - total_spacing) / count)
+	return Vector2(width, width * CARD_SIZE.y / CARD_SIZE.x) # Garde le ratio.
 
 
 func close() -> void:

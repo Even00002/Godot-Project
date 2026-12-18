@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OverthinkerUpgrade" format=3 uid="uid://ibd0mudng5rt"]
+
+[ext_resource type="Script" uid="uid://dpcsb4t7kmcaa" path="res://scripts/resources/subresources/advanced upgrades/overthinker_upg.gd" id="1_d5loq"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_d2dsm"]
+[ext_resource type="Texture2D" uid="uid://bg4xh7uxqfwk8" path="res://assets/textures/ui/card_arts/levelup_card.png" id="3_d2dsm"]
+
+[resource]
+script = ExtResource("1_d5loq")
+upgradeName = "Overthinker"
+upgradeDescription = "You have one more upgrade choice when leveling up."
+upgradeRarity = 1
+upgradeIcon = ExtResource("3_d2dsm")
+maxStacks = 2
+isAdvanced = true
+metadata/_custom_type_script = "uid://dpcsb4t7kmcaa"

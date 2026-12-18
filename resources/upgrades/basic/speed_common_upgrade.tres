@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bsw1ifutuvjk6"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1_i8yo4"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_u1m7c"]
+[ext_resource type="Texture2D" uid="uid://co6oicegfvjai" path="res://assets/textures/ui/card_arts/common_card.png" id="3_u1m7c"]
+
+[sub_resource type="Resource" id="Resource_u1m7c"]
+script = ExtResource("2_u1m7c")
+targetStat = 4
+modOperator = 3
+modValue = 1.15
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[resource]
+script = ExtResource("1_i8yo4")
+upgradeName = "Fast Walker"
+upgradeDescription = "I hate slow walkers...
++ 15% Speed"
+upgradeIcon = ExtResource("3_u1m7c")
+maxStacks = 3
+upgradeEffects = Array[ExtResource("2_u1m7c")]([SubResource("Resource_u1m7c")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
