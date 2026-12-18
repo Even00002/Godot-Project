@@ -22,14 +22,17 @@ alignment = 1
 
 [node name="NewGame" type="Button" parent="VBoxContainer" unique_id=557228977]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "NEW GAME"
 
 [node name="Option" type="Button" parent="VBoxContainer" unique_id=1608716631]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "OPTIONS"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=23887376]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "QUIT"
 
 [connection signal="pressed" from="VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]

@@ -9,7 +9,8 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 @export var upgradeName: String ## The upgrade's name.
 @export_multiline var upgradeDescription: String ## What the upgrade does.
 @export var upgradeRarity: Rarity = Rarity.COMMON ## Used later to weight the random draw.
-@export var upgradeIcon: Texture ## Optional icon.
+@export var upgradeIcon: Texture ## The texture frame.
+@export var upgradeStyle: LabelSettings ## The texture's text settings. To avoid having white text on a white background.
 @export var maxStacks: int = 0 ## If the upgrade can be stacked multiple times or not. (0 is unlimited)
 
 @export var upgradeEffects: Array[Modifier] ## The basic effect of the upgrade.

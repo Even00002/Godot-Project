@@ -41,6 +41,8 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	name_label.text = upgrade.upgradeName
 	desc_label.text = upgrade.upgradeDescription
 	frame.texture = upgrade.upgradeIcon
+	name_label.label_settings = upgrade.upgradeStyle
+	desc_label.label_settings = upgrade.upgradeStyle
 	
 	# La police suit la taille de la carte.
 	for label: Label in [name_label, desc_label]:
@@ -50,8 +52,3 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	var rarity := int(upgrade.upgradeRarity)
 	if rarity < rarity_frames.size() and rarity_frames[rarity] != null:
 		frame.texture = rarity_frames[rarity]
-	
-	await get_tree().process_frame # Attendre le calcul du layout.
-	print("carte : ", size,
-		" | NameLabel : parent=", name_label.get_parent().name, " taille=", name_label.size,
-		" | DescLabel : parent=", desc_label.get_parent().name, " taille=", desc_label.size)

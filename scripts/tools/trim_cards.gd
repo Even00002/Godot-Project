@@ -1,8 +1,5 @@
 # Titre: Trim Cards
 # Auteur: ClaudeAI
-# Raison: Raphaël je t'en supplie, trim tes textures,
-# je galère à utiliser des énormes textures de 2400px/2400px
-# avec une énorme bordure transparente...
 
 @tool
 extends EditorScript
@@ -10,7 +7,7 @@ extends EditorScript
 const FOLDER := "res://assets/textures/ui/card_arts/" ## Dossier des cartes (à adapter).
 ## true : toutes les images sont rognées avec le MÊME rectangle (elles restent alignées).
 ## false : chaque image est rognée séparément (tailles finales potentiellement différentes).
-const SAME_CROP_FOR_ALL := true
+const SAME_CROP_FOR_ALL := false
 
 
 func _run() -> void:
