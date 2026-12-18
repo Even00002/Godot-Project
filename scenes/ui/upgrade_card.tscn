@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bcyi8sjbjdfka" path="res://scripts/ui/upgrade_card.gd" id="1_jq2e7"]
 
 [node name="UpgradeCard" type="Button" unique_id=795727569]
-custom_minimum_size = Vector2(204, 204)
+custom_minimum_size = Vector2(220, 337)
+custom_maximum_size = Vector2(220, 337)
 offset_left = -148.0
 offset_top = -129.0
 offset_right = 146.0
@@ -19,7 +20,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 5
 
 [node name="Icon" type="TextureRect" parent="." unique_id=1570395997]
 layout_mode = 1

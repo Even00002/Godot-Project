@@ -1,6 +1,12 @@
 class_name UpgradeCard
 extends Button
 
+
+const NAME_RECT := Rect2(0.12, 0.0, 0.76, 0.093)
+const ICON_RECT := Rect2(0.15, 0.27, 0.70, 0.22)
+const DESC_RECT := Rect2(0.073, 0.505, 0.85, 0.447)
+
+
 ## Un cadre par rareté, dans l'ordre de Upgrade.Rarity. Optionnel.
 @export var rarity_frames: Array[Texture2D]
 
@@ -10,11 +16,31 @@ extends Button
 @onready var desc_label: Label = $DescLabel
 
 
+
+func _ready() -> void:
+	_place(name_label, NAME_RECT)
+	_place(icon_rect, ICON_RECT)
+	_place(desc_label, DESC_RECT)
+
+
+func _place(node: Control, rect: Rect2) -> void:
+	node.anchor_left = rect.position.x
+	node.anchor_top = rect.position.y
+	node.anchor_right = rect.end.x
+	node.anchor_bottom = rect.end.y
+	node.offset_left = 0
+	node.offset_top = 0
+	node.offset_right = 0
+	node.offset_bottom = 0
+	node.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	node.grow_vertical = Control.GROW_DIRECTION_BOTH
+
+
 # À appeler une fois la carte ajoutée à l'arbre (les @onready doivent être prêts).
 func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	name_label.text = upgrade.upgradeName
 	desc_label.text = upgrade.upgradeDescription
-	icon_rect.texture = upgrade.upgradeIcon
+	frame.texture = upgrade.upgradeIcon
 	
 	# La police suit la taille de la carte.
 	for label: Label in [name_label, desc_label]:
@@ -24,3 +50,8 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	var rarity := int(upgrade.upgradeRarity)
 	if rarity < rarity_frames.size() and rarity_frames[rarity] != null:
 		frame.texture = rarity_frames[rarity]
+	
+	await get_tree().process_frame # Attendre le calcul du layout.
+	print("carte : ", size,
+		" | NameLabel : parent=", name_label.get_parent().name, " taille=", name_label.size,
+		" | DescLabel : parent=", desc_label.get_parent().name, " taille=", desc_label.size)
