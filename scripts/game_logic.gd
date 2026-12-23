@@ -1,14 +1,10 @@
 extends Node2D
 
-
 @export var packed_enemy: PackedScene
-
 @export var player_node: Node
 @export var nav_node: Node
 
-
 @export var waves: Array[Wave]
-
 @export var current_wave: Array[Enemy]
 @export var wave_id: int
 @export var current_wave_idx: int = 0
@@ -17,53 +13,53 @@ extends Node2D
 @onready var enemy_manager = $Enemies
 @onready var wave_delay = $WaveDelay
 
-
 var wave_on_cooldown: bool = true
-
+var is_spawning: bool = false
 
 func _ready() -> void:
 	current_wave_idx = 0
 	load_wave()
 	wave_delay.start()
 
-
 func _process(_delta: float) -> void:
-	spawner.progress_ratio += 1
-	load_wave()
+	spawner.progress += 10
 	
-	
-	if wave_on_cooldown:
-		if len(enemy_manager.get_children()) == 0:
+	if not wave_on_cooldown and not is_spawning and enemy_manager.get_child_count() == 0:
+		wave_on_cooldown = true
+		load_wave()
+		if current_wave.size() > 0:
 			wave_delay.start()
-	else:
-		spawn_enemies()
 
-
-func load_wave():
-	if not current_wave_idx >= (len(waves) + 1):
-		if wave_id != waves[current_wave_idx].waveID:
-			for mob in waves[current_wave_idx].waveEnemies:
-				for i in mob.enemyAmount:
-					current_wave.append(mob.enemyType)
-			wave_id = waves[current_wave_idx].waveID
-			current_wave_idx += 1
+func load_wave() -> void:
+	current_wave.clear()
+	
+	if current_wave_idx < waves.size():
+		var wave_data = waves[current_wave_idx]
+		for mob in wave_data.waveEnemies:
+			for i in mob.enemyAmount:
+				current_wave.append(mob.enemyType)
+		wave_id = wave_data.waveID
+		current_wave_idx += 1
 	else:
 		win()
 
-
-func spawn_enemies():
-	print(current_wave)
+func spawn_enemies() -> void:
+	is_spawning = true
+	print("Spawning wave: ", current_wave)
+	
 	for listed_enemy in current_wave:
 		var enemy = packed_enemy.instantiate()
-		enemy_manager.add_child(enemy)
 		enemy.enemyRes = listed_enemy
-		enemy.global_position = spawner.position
-		await get_tree().create_timer(randf_range(.75, 2)).timeout
+		enemy_manager.add_child(enemy)
+		enemy.player = player_node
+		enemy.global_position = spawner.global_position
+		await get_tree().create_timer(randf_range(0.75, 2.0)).timeout
+		
+	is_spawning = false
 
-
-func win():
+func win() -> void:
 	print("WON!")
-
+	set_process(false)
 
 func _on_wave_delay_timeout() -> void:
 	print("WAVE TIMER FINISHED")

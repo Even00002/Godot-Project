@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="5_choun"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="11_ya4ey"]
 
 [sub_resource type="Resource" id="Resource_eb6dy"]
 script = ExtResource("4_trceg")
@@ -17,7 +18,7 @@ enemyType = ExtResource("5_choun")
 enemyAmount = 5
 metadata/_custom_type_script = "uid://cphjw7v820jv7"
 
-[sub_resource type="Resource" id="Resource_ya4ey"]
+[sub_resource type="Resource" id="Resource_choun"]
 script = ExtResource("3_eb6dy")
 waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_eb6dy")])
 metadata/_custom_type_script = "uid://d034yai68ox78"
@@ -28,16 +29,16 @@ enemyType = ExtResource("5_choun")
 enemyAmount = 10
 metadata/_custom_type_script = "uid://cphjw7v820jv7"
 
-[sub_resource type="Resource" id="Resource_choun"]
+[sub_resource type="Resource" id="Resource_ya4ey"]
 script = ExtResource("3_eb6dy")
 waveID = 1
 waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_trceg")])
 metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xhqnf"]
-vertices = PackedVector2Array(565.96094, 340, -610, 340, -610, -326, 563.03906, -326)
+vertices = PackedVector2Array(628.8828, 402.0625, -657.97656, 410.9297, -657.0078, -378.07813, 620.1094, -388.90625)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(573, -336, 576, 350, -620, 350, -620, -336)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(630, -399, 639, 412, -668, 421, -667, -388)])
 
 [sub_resource type="Curve2D" id="Curve2D_choun"]
 _data = {
@@ -50,7 +51,7 @@ script = ExtResource("1_choun")
 packed_enemy = ExtResource("3_tbgi4")
 player_node = NodePath("PlayerChar")
 nav_node = NodePath("Nav")
-waves = Array[ExtResource("3_eb6dy")]([SubResource("Resource_ya4ey"), SubResource("Resource_choun")])
+waves = Array[ExtResource("3_eb6dy")]([SubResource("Resource_choun"), SubResource("Resource_ya4ey")])
 
 [node name="Enemies" type="Node2D" parent="." unique_id=451870147]
 
@@ -77,6 +78,9 @@ curve = SubResource("Curve2D_choun")
 [node name="Spawner" type="PathFollow2D" parent="SpawnPath" unique_id=1994782699]
 position = Vector2(0, 3)
 rotation = -0.002592907
+
+[node name="Sprite" type="Sprite2D" parent="SpawnPath/Spawner" unique_id=1776507728]
+texture = ExtResource("11_ya4ey")
 
 [node name="WaveDelay" type="Timer" parent="." unique_id=988353730]
 one_shot = true

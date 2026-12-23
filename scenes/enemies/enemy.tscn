@@ -15,10 +15,9 @@ damageIndicator = ExtResource("2_8e3ao")
 
 [node name="Visual" type="Node2D" parent="." unique_id=2127343044]
 rotation = 1.5707964
-scale = Vector2(0.025, 0.025)
+scale = Vector2(0.1, 0.1)
 
 [node name="Sprite" type="Sprite2D" parent="Visual" unique_id=1998280857]
-offset = Vector2(-43.75, -42.475)
 
 [node name="Col" type="CollisionShape2D" parent="." unique_id=1719484981]
 shape = SubResource("CircleShape2D_c6smh")
@@ -30,7 +29,6 @@ shape = SubResource("CircleShape2D_853w4")
 debug_color = Color(0.95565194, 0, 0.08148154, 0.41960785)
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=1118067935]
-debug_enabled = true
 
 [node name="AttackSpeed" type="Timer" parent="." unique_id=1173962617]
 wait_time = 1.5

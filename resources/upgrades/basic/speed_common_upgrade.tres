@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1_i8yo4"]
 [ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_u1m7c"]
-[ext_resource type="Texture2D" uid="uid://dp2h71dtar2qs" path="res://assets/textures/ui/card_arts/common_card.png" id="3_u1m7c"]
+[ext_resource type="Texture2D" uid="uid://co6oicegfvjai" path="res://assets/textures/ui/card_arts/common_card.png" id="3_u1m7c"]
 
 [sub_resource type="Resource" id="Resource_u1m7c"]
 script = ExtResource("2_u1m7c")

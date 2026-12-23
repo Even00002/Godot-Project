@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="2_3r7sj"]
 [ext_resource type="Resource" uid="uid://ibd0mudng5rt" path="res://resources/upgrades/advanced/overthinker_upgrade.tres" id="3_ine15"]
 [ext_resource type="Resource" uid="uid://bsw1ifutuvjk6" path="res://resources/upgrades/basic/speed_common_upgrade.tres" id="4_84my4"]
+[ext_resource type="Resource" uid="uid://32vvpeamwaqe" path="res://resources/upgrades/basic/heal_common_upgrade.tres" id="5_bnbn4"]
+[ext_resource type="Resource" uid="uid://tftrvj53i6qd" path="res://resources/upgrades/basic/max_hp_common_upgrade.tres" id="6_018va"]
+[ext_resource type="Resource" uid="uid://dbeuxwffbuvvj" path="res://resources/upgrades/basic/strenght_common_upgrade.tres" id="7_rwgbi"]
 
 [resource]
 script = ExtResource("1_jo372")
-upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4")])
+upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi")])
 metadata/_custom_type_script = "uid://h60w248e8mxv"
