@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dbeuxwffbuvvj"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1_70odr"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_oety3"]
+[ext_resource type="Texture2D" uid="uid://dp2h71dtar2qs" path="res://assets/textures/ui/card_arts/common_card.png" id="3_mf8bb"]
+
+[sub_resource type="Resource" id="Resource_u1m7c"]
+script = ExtResource("2_oety3")
+targetStat = 5
+modOperator = 3
+modValue = 1.15
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[sub_resource type="LabelSettings" id="LabelSettings_u1m7c"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1_70odr")
+upgradeName = "Become Stronger"
+upgradeDescription = "+ 10% Damage"
+upgradeIcon = ExtResource("3_mf8bb")
+upgradeStyle = SubResource("LabelSettings_u1m7c")
+upgradeEffects = Array[ExtResource("2_oety3")]([SubResource("Resource_u1m7c")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
