@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://j8smfkcrm0jc"]
 
 [ext_resource type="Script" uid="uid://dmutekniaax20" path="res://scripts/ui/ui.gd" id="1_u7n8c"]
+[ext_resource type="Texture2D" uid="uid://c81h4sgtr0ruj" path="res://assets/textures/ui/Vie_Mana_Under.png" id="2_g5kmx"]
+[ext_resource type="Texture2D" uid="uid://c53sx2lj216fc" path="res://assets/textures/ui/Exp_Under.png" id="2_pfayw"]
+[ext_resource type="Texture2D" uid="uid://y1dsico08pd0" path="res://assets/textures/ui/Vie_Progress.png" id="3_0dwhk"]
+[ext_resource type="Texture2D" uid="uid://bygtwmnm5j3go" path="res://assets/textures/ui/Exp_Progress.png" id="3_7vp6q"]
+[ext_resource type="Texture2D" uid="uid://c6ioo7uhevkdp" path="res://assets/textures/ui/Mana_Progress.png" id="4_pfayw"]
 
 [node name="UI" type="Control" unique_id=76501718]
 layout_mode = 3
@@ -18,30 +23,31 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -27.0
+offset_top = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="XpBar" type="TextureProgressBar" parent="BottomBar" unique_id=1390884622]
+[node name="XpBar" type="TextureProgressBar" parent="BottomBar" unique_id=2039186798]
 layout_mode = 2
+texture_under = ExtResource("2_pfayw")
+texture_progress = ExtResource("3_7vp6q")
 
 [node name="Bars" type="VBoxContainer" parent="." unique_id=1472771379]
 layout_mode = 1
-offset_right = 361.0
-offset_bottom = 653.0
+anchors_preset = -1
+offset_right = 500.0
+offset_bottom = 531.0
 mouse_filter = 2
 
-[node name="HealthBar" type="ProgressBar" parent="Bars" unique_id=374013361]
-modulate = Color(1, 0.34384984, 0.30317235, 1)
-self_modulate = Color(1, 0.100000024, 0, 1)
+[node name="HealthBar" type="TextureProgressBar" parent="Bars" unique_id=1723218488]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 value = 100.0
+texture_under = ExtResource("2_g5kmx")
+texture_progress = ExtResource("3_0dwhk")
 
-[node name="ManaBar" type="ProgressBar" parent="Bars" unique_id=1563490608]
-modulate = Color(3.85046e-06, 0.85899824, 0.80956733, 1)
+[node name="ManaBar" type="TextureProgressBar" parent="Bars" unique_id=2016583638]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 value = 100.0
+texture_under = ExtResource("2_g5kmx")
+texture_progress = ExtResource("4_pfayw")
