@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://rvxghscmaqm2"]
+
+[ext_resource type="Script" uid="uid://bcyi8sjbjdfka" path="res://scripts/ui/upgrade_card.gd" id="1_jq2e7"]
+
+[node name="UpgradeCard" type="Button" unique_id=795727569]
+custom_minimum_size = Vector2(220, 337)
+custom_maximum_size = Vector2(220, 337)
+offset_left = -148.0
+offset_top = -129.0
+offset_right = 146.0
+offset_bottom = 165.0
+flat = true
+script = ExtResource("1_jq2e7")
+
+[node name="Frame" type="TextureRect" parent="." unique_id=650676620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1570395997]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -60.0
+offset_right = 69.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="." unique_id=1104468784]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 87.0
+offset_top = 20.0
+offset_right = -84.0
+offset_bottom = 43.0
+grow_horizontal = 2
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="." unique_id=783304606]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 79.0
+offset_top = -149.0
+offset_right = -78.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+autowrap_mode = 2

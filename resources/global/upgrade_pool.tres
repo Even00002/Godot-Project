@@ -2,70 +2,10 @@
 
 [ext_resource type="Script" uid="uid://h60w248e8mxv" path="res://scripts/resources/upgrade_pool_resource.gd" id="1_jo372"]
 [ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="2_3r7sj"]
-[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="3_ine15"]
-[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="4_84my4"]
-
-[sub_resource type="Resource" id="Resource_tipki"]
-script = ExtResource("3_ine15")
-targetStat = 4
-modOperator = 3
-modValue = 2.0
-metadata/_custom_type_script = "uid://bugoictskvgmj"
-
-[sub_resource type="Resource" id="Resource_ine15"]
-script = ExtResource("2_3r7sj")
-upgradeName = "test 0"
-upgradeDescription = "movement speed * 2"
-upgradeIcon = ExtResource("4_84my4")
-upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_tipki")])
-metadata/_custom_type_script = "uid://busq3meisu4q2"
-
-[sub_resource type="Resource" id="Resource_018va"]
-script = ExtResource("3_ine15")
-targetStat = 5
-modValue = 5.0
-metadata/_custom_type_script = "uid://bugoictskvgmj"
-
-[sub_resource type="Resource" id="Resource_84my4"]
-script = ExtResource("2_3r7sj")
-upgradeName = "test 1"
-upgradeDescription = "melee damage + 5"
-upgradeIcon = ExtResource("4_84my4")
-upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_018va")])
-metadata/_custom_type_script = "uid://busq3meisu4q2"
-
-[sub_resource type="Resource" id="Resource_bnbn4"]
-script = ExtResource("3_ine15")
-targetStat = 2
-modValue = 100.0
-metadata/_custom_type_script = "uid://bugoictskvgmj"
-
-[sub_resource type="Resource" id="Resource_rwgbi"]
-script = ExtResource("3_ine15")
-targetStat = 4
-modOperator = 1
-modValue = 10.0
-metadata/_custom_type_script = "uid://bugoictskvgmj"
-
-[sub_resource type="Resource" id="Resource_dvmlt"]
-script = ExtResource("3_ine15")
-targetStat = 5
-modOperator = 2
-modValue = 2.0
-metadata/_custom_type_script = "uid://bugoictskvgmj"
-
-[sub_resource type="Resource" id="Resource_41hnm"]
-script = ExtResource("2_3r7sj")
-upgradeName = "test 2"
-upgradeDescription = "Max Mana + 100
-Movement - 10
-Melee Damage / 2"
-upgradeRarity = 1
-upgradeIcon = ExtResource("4_84my4")
-upgradeEffects = Array[ExtResource("3_ine15")]([SubResource("Resource_bnbn4"), SubResource("Resource_rwgbi"), SubResource("Resource_dvmlt")])
-metadata/_custom_type_script = "uid://busq3meisu4q2"
+[ext_resource type="Resource" uid="uid://ibd0mudng5rt" path="res://resources/upgrades/advanced/overthinker_upgrade.tres" id="3_ine15"]
+[ext_resource type="Resource" uid="uid://bsw1ifutuvjk6" path="res://resources/upgrades/basic/speed_common_upgrade.tres" id="4_84my4"]
 
 [resource]
 script = ExtResource("1_jo372")
-upgrades = Array[ExtResource("2_3r7sj")]([SubResource("Resource_ine15"), SubResource("Resource_84my4"), SubResource("Resource_41hnm")])
+upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4")])
 metadata/_custom_type_script = "uid://h60w248e8mxv"

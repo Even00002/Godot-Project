@@ -33,9 +33,15 @@ offset_bottom = 653.0
 mouse_filter = 2
 
 [node name="HealthBar" type="ProgressBar" parent="Bars" unique_id=374013361]
+modulate = Color(1, 0.34384984, 0.30317235, 1)
+self_modulate = Color(1, 0.100000024, 0, 1)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 value = 100.0
 
 [node name="ManaBar" type="ProgressBar" parent="Bars" unique_id=1563490608]
+modulate = Color(3.85046e-06, 0.85899824, 0.80956733, 1)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 value = 100.0

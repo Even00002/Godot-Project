@@ -88,6 +88,3 @@ unique (spell... extremely rare can't be taken multiple times)
 - fireball --> nuke: even slower projectile, huge AOE zone, very long burnt effect, lots of damage 
 - snowball --> snowboulder: very large and slow, has a bit of piercing (5-8 ennemies) huge AOE, frost effect goes to near immobility, frost zone is big and stay longer
 - lightningball --> lightning storm: high stun chance with longer stun, longer chains, chains has a chance to divide into 2 chains
-
-
-

@@ -17,6 +17,9 @@ var current_spell = 0
 @export var movement_speed = 100.0
 @export var melee_damage = 10.0
 
+@export_group("Upgrades")
+@export_range(1, 5) var upgrade_choice_count: int = 3 ## Number of upgrades offered on level up (max 5).
+
 @export_group("Mana")
 @export var max_mana = 100.0
 @export var mana_regen = 5.0
@@ -162,10 +165,11 @@ func level_up(xp_left):
 	xp_to_next_level = 10 + (current_level * 2)
 	print("LEVEL UP")
 	
-	var choices := upgrade_pool.roll(3, taken_upgrades)
+	var choices := upgrade_pool.roll(upgrade_choice_count, taken_upgrades)
 	upgrade_menu.open(choices)
 	
 	PauseManager.request_pause(&"upgrade")
+
 
 
 func damage(amount: int):
@@ -221,6 +225,8 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			effect.modOperator,
 			effect.modValue
 			)
+	if upgrade.isAdvanced:
+		upgrade._apply_effect(self)
 
 
 func _on_invulnerability_timeout() -> void:
