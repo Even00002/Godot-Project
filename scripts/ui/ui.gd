@@ -7,7 +7,11 @@ extends Control
 @onready var MBar = $Bars/ManaBar
 @onready var XBar = $BottomBar/XpBar
 
-@onready var player = get_parent().get_parent().get_child(0)
+@onready var WaveLabel = $Header/WaveLabel
+@onready var EnemiesLabel = $Header/EnemiesLabel
+
+@onready var main = get_parent().get_parent()
+@onready var player = main.player_node
 
 
 func _ready() -> void:
@@ -17,9 +21,15 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	update_bar()
+	update_labels()
 
 
 func update_bar(): 
 	HBar.value = player.current_health
 	MBar.value = player.current_mana
 	XBar.value = player.xp
+
+
+func update_labels():
+	WaveLabel.text = str(main.current_wave_idx)
+	EnemiesLabel.text = str(str(len(main.enemy_manager.get_children()), " / ", str(len(main.current_wave))))

@@ -4,32 +4,40 @@
 [ext_resource type="Script" uid="uid://bba2a7vedrboo" path="res://scripts/game_logic.gd" id="1_choun"]
 [ext_resource type="PackedScene" uid="uid://j8smfkcrm0jc" path="res://scenes/ui/ui.tscn" id="2_sugp2"]
 [ext_resource type="Resource" uid="uid://b7gndxs5yfxyx" path="res://resources/global/upgrade_pool.tres" id="2_tipki"]
+[ext_resource type="Script" uid="uid://d034yai68ox78" path="res://scripts/resources/wave_resource.gd" id="3_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://bnojd0vfft2ul" path="res://assets/textures/enemies/Assets_Zombie_V2.0.0.png" id="3_tefeu"]
-[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="4_85g3d"]
-[ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="5_o6xl0"]
+[ext_resource type="Script" uid="uid://cphjw7v820jv7" path="res://scripts/resources/wave_enemies_resource.gd" id="4_trceg"]
+[ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="5_choun"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
+
+[sub_resource type="Resource" id="Resource_eb6dy"]
+script = ExtResource("4_trceg")
+enemyType = ExtResource("5_choun")
+enemyAmount = 5
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_ya4ey"]
+script = ExtResource("3_eb6dy")
+waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_eb6dy")])
+metadata/_custom_type_script = "uid://d034yai68ox78"
+
+[sub_resource type="Resource" id="Resource_trceg"]
+script = ExtResource("4_trceg")
+enemyType = ExtResource("5_choun")
+enemyAmount = 10
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_choun"]
+script = ExtResource("3_eb6dy")
+waveID = 1
+waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_trceg")])
+metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xhqnf"]
 vertices = PackedVector2Array(565.96094, 340, -610, 340, -610, -326, 563.03906, -326)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(573, -336, 576, 350, -620, 350, -620, -336)])
-
-[sub_resource type="Resource" id="Resource_tipki"]
-script = ExtResource("4_85g3d")
-attackMelee = true
-attackDelay = 1.0
-metadata/_custom_type_script = "uid://bsbcujxt1fs12"
-
-[sub_resource type="Resource" id="Resource_5epw5"]
-script = ExtResource("5_o6xl0")
-enemyName = "blabla"
-enemyXp = 5
-enemySpeed = 100
-enemyAttack = SubResource("Resource_tipki")
-enemySprite = ExtResource("3_tefeu")
-metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"
 
 [sub_resource type="Curve2D" id="Curve2D_choun"]
 _data = {
@@ -42,6 +50,9 @@ script = ExtResource("1_choun")
 packed_enemy = ExtResource("3_tbgi4")
 player_node = NodePath("PlayerChar")
 nav_node = NodePath("Nav")
+waves = Array[ExtResource("3_eb6dy")]([SubResource("Resource_ya4ey"), SubResource("Resource_choun")])
+
+[node name="Enemies" type="Node2D" parent="." unique_id=451870147]
 
 [node name="PlayerChar" parent="." unique_id=1648677920 instance=ExtResource("1_0wfyh")]
 position = Vector2(393, 291)
@@ -50,16 +61,6 @@ upgrade_pool = ExtResource("2_tipki")
 [node name="Nav" type="NavigationRegion2D" parent="." unique_id=1121991363]
 position = Vector2(599, 318)
 navigation_polygon = SubResource("NavigationPolygon_xhqnf")
-
-[node name="Enemy2" parent="." unique_id=472572405 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(793, 244)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
-
-[node name="Enemy" parent="." unique_id=722703485 node_paths=PackedStringArray("player") instance=ExtResource("3_tbgi4")]
-position = Vector2(590, 177)
-enemyRes = SubResource("Resource_5epw5")
-player = NodePath("../PlayerChar")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1101685788]
 
@@ -77,4 +78,8 @@ curve = SubResource("Curve2D_choun")
 position = Vector2(0, 3)
 rotation = -0.002592907
 
+[node name="WaveDelay" type="Timer" parent="." unique_id=988353730]
+one_shot = true
+
 [connection signal="upgrade_chosen" from="UpgradeMenu" to="PlayerChar" method="_on_upgrade_chosen"]
+[connection signal="timeout" from="WaveDelay" to="." method="_on_wave_delay_timeout"]
