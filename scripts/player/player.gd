@@ -118,7 +118,7 @@ func add_xp(quantity):
 	var remainder = xp_to_next_level - xp
 	
 	if not remainder > 0:
-		level_up(remainder)
+		level_up(-remainder)
 
 
 func add_modif(stat: String, ope: int, value: float):

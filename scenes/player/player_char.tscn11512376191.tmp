@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://p5o7pxsbgcap"]
+
+[ext_resource type="Script" uid="uid://b8rvwfoa0fsd1" path="res://scripts/player/player.gd" id="1_5j26u"]
+[ext_resource type="Texture2D" uid="uid://0rwfvgdqde5v" path="res://assets/textures/player/player_body.png" id="1_hfmsd"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
+[ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="2_nio48"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
+[ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="4_xao2d"]
+[ext_resource type="Resource" uid="uid://c5rvrk1vrtl7i" path="res://resources/projectiles/lightning_bolt.tres" id="5_5epw5"]
+[ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="6_isiq3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
+radius = 25.999998
+height = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
+radius = 23.0
+
+[sub_resource type="Animation" id="Animation_0v0fi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-22, -18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_5j26u"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, -18), Vector2(-22, -17), Vector2(-22, -18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -20), Vector2(20, -18), Vector2(20, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_nio48"]
+resource_name = "punch"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/RFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 0.13333334, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -20), Vector2(15, -38), Vector2(20, -20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/LFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, -18), Vector2(-23, -16), Vector2(-16, -39), Vector2(-22, -18)]
+}
+
+[sub_resource type="Animation" id="Animation_xh0c1"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-24, -16), Vector2(-22, -21), Vector2(-24, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -21), Vector2(22, -17), Vector2(20, -21)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xh0c1"]
+_data = {
+&"RESET": SubResource("Animation_0v0fi"),
+&"idle": SubResource("Animation_5j26u"),
+&"punch": SubResource("Animation_nio48"),
+&"walk": SubResource("Animation_xh0c1")
+}
+
+[node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920 groups=["Player"]]
+script = ExtResource("1_5j26u")
+projectileBase = ExtResource("2_nio48")
+spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5"), ExtResource("6_isiq3")])
+mana_regen = 2.0
+
+[node name="Visual" type="Node2D" parent="." unique_id=602736813]
+position = Vector2(0, 1)
+rotation = 1.5707964
+
+[node name="CharSprite" type="Sprite2D" parent="Visual" unique_id=2025966034]
+z_index = 1
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("1_hfmsd")
+
+[node name="DamageOverlay" type="Sprite2D" parent="Visual" unique_id=304084771]
+z_index = 2
+
+[node name="LFist" type="Sprite2D" parent="Visual" unique_id=228567312]
+position = Vector2(-22, -18)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_0v0fi")
+offset = Vector2(385, 350)
+
+[node name="RFist" type="Sprite2D" parent="Visual" unique_id=1090899107]
+position = Vector2(20, -20)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_0v0fi")
+offset = Vector2(385, 350)
+
+[node name="MeleeArea" type="Area2D" parent="." unique_id=422299645]
+rotation = 1.5707964
+
+[node name="MeleeCollider" type="CollisionShape2D" parent="MeleeArea" unique_id=1534990805]
+position = Vector2(0, -22)
+shape = SubResource("CapsuleShape2D_xhqnf")
+debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
+
+[node name="SpellPoint" type="Node2D" parent="." unique_id=434695716]
+position = Vector2(44, 0)
+rotation = 1.5707964
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1334762934]
+z_index = 2
+position = Vector2(3, 0)
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_xhqnf")
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=1998804239]
+zoom = Vector2(0.75, 0.75)
+limit_left = 0
+limit_top = 0
+limit_right = 2100
+limit_bottom = 1150
+limit_smoothed = true
+
+[node name="MeleeCooldown" type="Timer" parent="." unique_id=1929353590]
+wait_time = 0.2
+one_shot = true
+
+[node name="SpellCooldown" type="Timer" parent="." unique_id=423715672]
+wait_time = 0.25
+one_shot = true
+
+[node name="Regen" type="Timer" parent="." unique_id=754441306]
+wait_time = 2.0
+autostart = true
+
+[node name="Invulnerability" type="Timer" parent="." unique_id=1248652604]
+wait_time = 0.1
+one_shot = true
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=790096374]
+libraries/ = SubResource("AnimationLibrary_xh0c1")
+
+[connection signal="timeout" from="MeleeCooldown" to="." method="_on_melee_cooldown_end"]
+[connection signal="timeout" from="SpellCooldown" to="." method="_on_spell_cooldown_end"]
+[connection signal="timeout" from="Regen" to="." method="_on_mana_regen_tick"]
+[connection signal="timeout" from="Invulnerability" to="." method="_on_invulnerability_timeout"]

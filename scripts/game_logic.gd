@@ -1,13 +1,19 @@
 extends Node2D
 
+const MAX_WAVE_SIZE := 200
+const BOSS_HEALTH := 8.0
+const BOSS_DAMAGE := 2.0
+const BOSS_XP := 8.0
+const BOSS_SCALE := 1.8
+
 @export var packed_enemy: PackedScene
 @export var player_node: Node
 @export var nav_node: Node
 
-@export var level_scene: PackedScene
+@export var level_scene: PackedScene ## Utilisé si main.tscn est lancée directement.
 
 @export var gamemode: GameMode
-@export var waves: Array[Wave]
+@export var waves: Array[Wave] ## Utilisé si aucun mode n'est choisi.
 @export var current_wave: Array[Enemy]
 @export var wave_id: int
 @export var current_wave_idx: int = 0
@@ -21,52 +27,149 @@ var spawner
 var wave_on_cooldown: bool = true
 var is_spawning: bool = false
 
+var _tier_points: int = 0
+
 func _ready() -> void:
+	apply_session()
 	build_level()
 	current_wave_idx = 0
-	load_wave()
-	wave_delay.start()
+	if load_wave():
+		wave_delay.start()
 
 func _process(_delta: float) -> void:
 	spawner.progress += 10
 	
 	if not wave_on_cooldown and not is_spawning and enemy_manager.get_child_count() == 0:
 		wave_on_cooldown = true
-		load_wave()
-		if current_wave.size() > 0:
+		if load_wave():
 			wave_delay.start()
 
-func load_wave() -> void:
+
+func apply_session() -> void:
+	if GameSession.level:
+		level_scene = GameSession.level
+	if GameSession.mode:
+		gamemode = GameSession.mode
+	if gamemode == null:
+		gamemode = GameMode.new() # Valeurs neutres.
+		gamemode.waves = waves
+	
+	wave_delay.wait_time = gamemode.waveWait
+	
+	player_node.max_health *= gamemode.playerHealthMultiplier
+	player_node.current_health = player_node.max_health
+	player_node.mana_regen *= gamemode.playerManaRegenMultiplier
+	player_node.upgrade_choice_count = gamemode.upgradeChoices
+
+
+## Prépare la vague suivante. Renvoie false s'il n'y en a plus.
+func load_wave() -> bool:
 	current_wave.clear()
 	
-	if current_wave_idx < waves.size():
-		var wave_data = waves[current_wave_idx]
-		for mob in wave_data.waveEnemies:
-			for i in mob.enemyAmount:
-				current_wave.append(mob.enemyType)
-		wave_id = wave_data.waveID
-		current_wave_idx += 1
-	else:
+	var number := current_wave_idx + 1
+	var last := gamemode.endless_winWave if gamemode.endless_enable else gamemode.waves.size()
+	if last >= 0 and number > last:
 		win()
+		return false
+	
+	if gamemode.endless_enable:
+		_build_endless_wave(number)
+		wave_id = number
+	else:
+		var wave_data := gamemode.waves[current_wave_idx]
+		for mob in wave_data.waveEnemies:
+			for i in roundi(mob.enemyAmount * gamemode.enemyAmountMultiplier):
+				current_wave.append(_make_enemy(mob.enemyType, number))
+		wave_id = wave_data.waveID
+	
+	if _is_boss_wave(number):
+		_add_boss(number)
+	
+	current_wave_idx = number
+	return true
+
+
+func _build_endless_wave(number: int) -> void:
+	var pool := gamemode.endless_enemyPool
+	if pool.is_empty():
+		push_error("endless_enemyPool est vide.")
+		return
+	
+	if gamemode.endless_useTierInstead:
+		# Le budget grandit à chaque vague. Un ennemi coûte son tier.
+		var low := mini(gamemode.endless_tierIncreaseMin, gamemode.endless_tierIncreaseMax)
+		var high := maxi(gamemode.endless_tierIncreaseMin, gamemode.endless_tierIncreaseMax)
+		_tier_points += randi_range(low, high)
+		var budget := roundi((gamemode.endless_baseAmount + _tier_points) * gamemode.enemyAmountMultiplier)
+		while budget > 0 and current_wave.size() < MAX_WAVE_SIZE:
+			var affordable := pool.filter(func(e: Enemy): return maxi(e.enemyTier, 1) <= budget)
+			if affordable.is_empty():
+				break
+			var picked: Enemy = affordable.pick_random()
+			budget -= maxi(picked.enemyTier, 1)
+			current_wave.append(_make_enemy(picked, number))
+	else:
+		var amount := gamemode.endless_baseAmount * pow(1.0 + gamemode.endless_enemyIncrease, number - 1)
+		for i in mini(roundi(amount * gamemode.enemyAmountMultiplier), MAX_WAVE_SIZE):
+			current_wave.append(_make_enemy(pool.pick_random(), number))
+
+
+## Copie l'ennemi pour appliquer la difficulté sans modifier le fichier .tres.
+func _make_enemy(source: Enemy, number: int) -> Enemy:
+	var res: Enemy = source.duplicate()
+	var health := res.enemyHealth * gamemode.enemyHealthMultiplier
+	if gamemode.endless_enable:
+		health *= 1.0 + gamemode.endless_healthIncrease * (number - 1)
+	res.enemyHealth = maxi(1, roundi(health))
+	res.enemySpeed = roundi(res.enemySpeed * gamemode.enemySpeedMultiplier)
+	res.enemyXp = roundi(res.enemyXp * gamemode.xpMultiplier)
+	res.enemyAttack = res.enemyAttack.duplicate()
+	res.enemyAttack.meleeDamage = roundi(res.enemyAttack.meleeDamage * gamemode.enemyDamageMultiplier)
+	return res
+
+
+func _is_boss_wave(number: int) -> bool:
+	if gamemode.endless_enable:
+		return gamemode.endless_bossWaves > 0 and number % gamemode.endless_bossWaves == 0
+	return number in gamemode.bossWaves
+
+
+func _add_boss(number: int) -> void:
+	var pool := gamemode.endless_bossPool
+	if pool.is_empty():
+		pool = gamemode.endless_enemyPool
+	if pool.is_empty():
+		return
+	var boss := _make_enemy(pool.pick_random(), number)
+	# Sans boss dédié, on renforce un ennemi normal.
+	if gamemode.endless_bossPool.is_empty():
+		boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
+		boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
+		boss.enemyXp = roundi(boss.enemyXp * BOSS_XP)
+	boss.set_meta(&"is_boss", true)
+	current_wave.append(boss)
 
 
 func build_level():
 	var level = level_scene.instantiate()
 	level_manager.add_child(level)
-	spawner = $Level/Level/SpawnPath/Spawner
+	spawner = level.get_node("SpawnPath/Spawner")
 
 
 func spawn_enemies() -> void:
 	is_spawning = true
-	print("Spawning wave: ", current_wave)
+	print("Spawning wave: ", current_wave_idx, " (", current_wave.size(), " enemies)")
 	
 	for listed_enemy in current_wave:
 		var enemy = packed_enemy.instantiate()
 		enemy.enemyRes = listed_enemy
 		enemy_manager.add_child(enemy)
+		if listed_enemy.has_meta(&"is_boss"):
+			enemy.get_node("Visual").scale *= BOSS_SCALE
 		enemy.player = player_node
 		enemy.global_position = spawner.global_position
-		await get_tree().create_timer(randf_range(0.75, 2.0)).timeout
+		var delay := randf_range(0.75, 2.0) * gamemode.spawnIntervalMultiplier
+		await get_tree().create_timer(delay, false).timeout # false : respecte la pause.
 		
 	is_spawning = false
 

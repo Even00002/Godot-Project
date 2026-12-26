@@ -25,6 +25,10 @@ func _process(_delta: float) -> void:
 
 
 func update_bar(): 
+	# Les maximums changent avec le mode de jeu et les upgrades.
+	HBar.max_value = player.max_health
+	MBar.max_value = player.max_mana
+	XBar.max_value = player.xp_to_next_level
 	HBar.value = player.current_health
 	MBar.value = player.current_mana
 	XBar.value = player.xp
