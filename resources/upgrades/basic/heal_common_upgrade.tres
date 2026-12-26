@@ -6,8 +6,9 @@
 
 [sub_resource type="Resource" id="Resource_u1m7c"]
 script = ExtResource("2_01phg")
+targetStat = 1
 modOperator = 3
-modValue = 1.05
+modValue = 1.1
 metadata/_custom_type_script = "uid://bugoictskvgmj"
 
 [sub_resource type="LabelSettings" id="LabelSettings_u1m7c"]
@@ -15,8 +16,8 @@ font_color = Color(0, 0, 0, 1)
 
 [resource]
 script = ExtResource("1_1t51u")
-upgradeName = "Last Longer"
-upgradeDescription = "+ 5% max hp"
+upgradeName = "Metabolism"
+upgradeDescription = "+ 10% Health Regen"
 upgradeIcon = ExtResource("3_3l222")
 upgradeStyle = SubResource("LabelSettings_u1m7c")
 upgradeEffects = Array[ExtResource("2_01phg")]([SubResource("Resource_u1m7c")])

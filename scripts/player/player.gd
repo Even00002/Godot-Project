@@ -17,6 +17,16 @@ var current_spell = 0
 @export var movement_speed = 100.0
 @export var melee_damage = 10.0
 
+@export_group("Dash")
+@export var max_dash: int = 3
+@export var dash_reload: float = 5.0
+@export var dash_speed: float = 1000.0
+@export var dash_duration: float = 0.15
+var current_dash: int = 3
+var is_dashing: bool = false
+var _dash_dir: Vector2 = Vector2.ZERO
+var _dash_timer: float = 0.0
+
 @export_group("Upgrades")
 @export_range(1, 5) var upgrade_choice_count: int = 3 ## Number of upgrades offered on level up (max 5).
 
@@ -30,6 +40,10 @@ var current_mana = 100.0
 @export var health_regen = 1.0
 var current_health = 100.0
 
+@export_group("Weapons")
+@export var weapon: Weapon
+@export var hand_sprite: Texture
+
 # Defines scene paths
 @onready var animNode = $Anim
 @onready var meleeZone = $MeleeArea
@@ -38,12 +52,13 @@ var current_health = 100.0
 @onready var meleeCooldown = $MeleeCooldown
 @onready var spellCooldown = $SpellCooldown
 @onready var hurtCooldown = $Invulnerability
+@onready var dashReloadTimer = $DashReload
+
+@onready var playerSfx = $PlayerSound
+@onready var spellSfx = $SpellSound
+@onready var weaponSfx = $WeaponSound
 
 @onready var upgrade_menu = get_parent().get_node("UpgradeMenu")
-
-
-# Defines buff related variables
-
 
 
 # Defines utils local variables
@@ -54,34 +69,54 @@ var xp_to_next_level: int = 10
 var can_cast_spell: bool = true
 var can_melee: bool = true
 var can_be_hurt: bool = true
+var is_attacking: bool = false # <--- AJOUT : suit l'état de l'animation d'attaque
 
 
 func _ready() -> void:
-	pass
+	set_weapon()
+	current_dash = max_dash
+	dashReloadTimer.wait_time = dash_reload
+	animNode.animation_finished.connect(_on_anim_finished)
 
 
-func _physics_process(_delta: float) -> void:
-	var direction_x := Input.get_axis("move_west", "move_east")
-	if direction_x:
-		velocity.x = direction_x * movement_speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, movement_speed)
-	move_and_slide()
+func _physics_process(delta: float) -> void:
+	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
 	
-	var direction_y := Input.get_axis("move_north", "move_south")
-	if direction_y:
-		velocity.y = direction_y * movement_speed
+	if is_dashing:
+		_dash_timer -= delta
+		velocity = _dash_dir * dash_speed
+		if _dash_timer <= 0.0:
+			is_dashing = false
+			# Only restore vulnerability if not currently in hurtCooldown
+			if hurtCooldown.is_stopped():
+				can_be_hurt = true
 	else:
-		velocity.y = move_toward(velocity.y, 0, movement_speed)
+		if direction.x:
+			velocity.x = direction.x * movement_speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, movement_speed)
+			
+		if direction.y:
+			velocity.y = direction.y * movement_speed
+		else:
+			velocity.y = move_toward(velocity.y, 0, movement_speed)
+	
+	move_and_slide()
 	
 	look_at(get_global_mouse_position())
 	anims()
-	_inputs()
+	_inputs(direction)
 
 
-func _inputs():
+func _inputs(move_dir: Vector2) -> void:
+	if Input.is_action_just_pressed("dash"):
+		if current_dash > 0 and not is_dashing:
+			start_dash(move_dir)
+
 	if Input.is_action_just_pressed("melee_attack"):
 		if can_melee:
+			weaponSfx.stream = weapon.soundMiss[randi_range(0, (len(weapon.soundMiss) - 1))]
+			weaponSfx.play()
 			punch()
 	
 	if Input.is_action_just_pressed("next_spell"):
@@ -103,14 +138,45 @@ func _inputs():
 			cast_projectile(spellList[current_spell])
 
 
+func start_dash(move_dir: Vector2) -> void:
+	current_dash -= 1
+	is_dashing = true
+	_dash_timer = dash_duration
+	can_be_hurt = false
+	
+	# Dash in movement direction, or toward mouse if standing still
+	if move_dir != Vector2.ZERO:
+		_dash_dir = move_dir.normalized()
+	else:
+		_dash_dir = (get_global_mouse_position() - global_position).normalized()
+	
+	# Start reload timer if not already running
+	if dashReloadTimer.is_stopped():
+		dashReloadTimer.start(dash_reload)
+
+
+func set_weapon():
+	if weapon.weaponLSprite != null:
+		$Visual/LFist.set_texture(weapon.weaponLSprite)
+	else:
+		$Visual/LFist.set_texture(hand_sprite)
+	if weapon.weaponRSprite != null:
+		$Visual/RFist.set_texture(weapon.weaponRSprite)
+	else:
+		$Visual/RFist.set_texture(hand_sprite)
+	meleeCooldown.set_wait_time(weapon.attackSpeed)
+	meleeZone.get_child(0).set_shape(weapon.damageZone)
+	meleeZone.get_child(0).position = weapon.zoneOffset
+
+
 func anims(): # Animation handling.
-	if not Input.is_action_pressed("move_east") and not Input.is_action_pressed("move_west") and not Input.is_action_pressed("move_north") and not Input.is_action_pressed("move_south") and not Input.is_action_pressed("melee_attack"):
+	if is_attacking:
+		return
+		
+	if not Input.is_action_pressed("move_east") and not Input.is_action_pressed("move_west") and not Input.is_action_pressed("move_north") and not Input.is_action_pressed("move_south"):
 		animNode.play("idle")
 	else:
-		if Input.is_action_pressed("melee_attack"):
-			animNode.play("punch")
-		else:
-			animNode.play("walk")
+		animNode.play("walk")
 
 
 func add_xp(quantity):
@@ -137,6 +203,10 @@ func punch(): # Melee attack.
 	meleeCooldown.start()
 	can_melee = false
 	
+	# <--- AJOUT : lance l'animation d'attaque et verrouille l'état
+	is_attacking = true
+	animNode.play(weapon.weaponAnim)
+	
 	var detected = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
 	var targets = []
 	
@@ -154,8 +224,17 @@ func punch(): # Melee attack.
 		var target_hit = targets[idx]
 	
 		if target_hit != null:
-			target_hit.damage(melee_damage) # Apply the damage to the nearest target.
+			target_hit.damage(melee_damage + weapon.damageBonus) # Apply the damage to the nearest target.
+			weaponSfx.stream = weapon.soundHit[randi_range(0, (len(weapon.soundHit) - 1))]
+			weaponSfx.play()
 		print(target_hit)
+
+
+# <--- AJOUT : déverrouille les animations une fois l'attaque terminée
+# Note : si $Anim est un AnimatedSprite2D, retire "anim_name: StringName" des paramètres
+func _on_anim_finished(anim_name: StringName = &"") -> void:
+	if anim_name == weapon.weaponAnim or anim_name == &"":
+		is_attacking = false
 
 
 # Handles player levels
@@ -171,8 +250,9 @@ func level_up(xp_left):
 	PauseManager.request_pause(&"upgrade")
 
 
-
 func damage(amount: int):
+	if not can_be_hurt:
+		return
 	current_health -= amount
 	if current_health < 0:
 		pass
@@ -227,7 +307,24 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			)
 	if upgrade.isAdvanced:
 		upgrade._apply_effect(self)
+	
+	# Sync reload timer if dash_reload or max_dash was modified by an upgrade
+	dashReloadTimer.wait_time = dash_reload
+	if current_dash < max_dash and dashReloadTimer.is_stopped():
+		dashReloadTimer.start(dash_reload)
 
 
 func _on_invulnerability_timeout() -> void:
-	can_be_hurt = true
+	if not is_dashing:
+		can_be_hurt = true
+
+
+func _on_dash_reload_timeout() -> void:
+	if current_dash < max_dash:
+		current_dash += 1
+	
+	# Keep reloading until charges are full
+	if current_dash < max_dash:
+		dashReloadTimer.start(dash_reload)
+	else:
+		dashReloadTimer.stop()

@@ -4,17 +4,23 @@
 class_name Enemy
 extends Resource
 
+enum AI_types {
+	RUSH,
+	KEEP_RANGE
+}
+
 @export var enemyName: String ## The enemy name.
 @export_range(1, 5) var enemyTier: int
 @export var enemyXp: int ## The amount of xp dropped by the enemy.
-
 
 @export_category("Stats") ## The gameplay properties of the enemy.
 @export var enemyHealth: int = 50 ## The amount of health the enemy has.
 @export var enemySpeed: int = 200 ## The movement speed of the enemy.
 @export_group("Attack") ## The enemy's attacks.
 @export var enemyAttack: EnemyAttack ## The damages that the enemy deals.
-
+@export_group("AI")
+@export var enemyType: AI_types = AI_types.RUSH
+@export var range_to_keep: int = 0
 
 @export_category("Visual") ## The visual properties of the enemy.
 @export var enemySprite: Texture ## The texture used to display the enemy.

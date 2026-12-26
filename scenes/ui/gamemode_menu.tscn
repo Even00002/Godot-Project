@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://uk5plaa6de0y"]
 
 [ext_resource type="Script" uid="uid://cgrfydy2ctr6q" path="res://scripts/ui/gamemode_menu.gd" id="1_1lbkw"]
-[ext_resource type="Script" uid="uid://6fvvde87ymfu" path="res://scripts/resources/gamemode.gd" id="2_4hfxn"]
+[ext_resource type="Script" uid="uid://6fvvde87ymfu" path="res://scripts/resources/gamemode_resource.gd" id="2_4hfxn"]
 [ext_resource type="PackedScene" uid="uid://r8mdcc1xjaaf" path="res://scenes/main.tscn" id="2_amrk5"]
-[ext_resource type="Script" uid="uid://do46igarr1rqo" path="res://scripts/resources/level_select.gd" id="2_qbn5q"]
+[ext_resource type="Script" uid="uid://do46igarr1rqo" path="res://scripts/resources/level_select_resource.gd" id="2_qbn5q"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_776de"]
 [ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="3_nwsa3"]
 [ext_resource type="PackedScene" uid="uid://bfx5qcklkoa71" path="res://scenes/levels/level1.tscn" id="3_s4tls"]
@@ -11,28 +11,62 @@
 [ext_resource type="PackedScene" uid="uid://mlyrhpxmldtk" path="res://scenes/levels/level2.tscn" id="5_sqhv5"]
 [ext_resource type="Script" uid="uid://cphjw7v820jv7" path="res://scripts/resources/wave_enemies_resource.gd" id="6_776de"]
 [ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="7_0dyxj"]
+[ext_resource type="Resource" uid="uid://cw2mn7n57f02h" path="res://resources/enemies/runner_enemy.tres" id="9_wmdgk"]
+[ext_resource type="Resource" uid="uid://5xgj0bayyk1t" path="res://resources/enemies/fatty_enemy.tres" id="10_clrfx"]
+[ext_resource type="Resource" uid="uid://775jx53y7nrg" path="res://resources/enemies/spitter_enemy.tres" id="11_pv66r"]
+[ext_resource type="Resource" uid="uid://ct2qhh55glk4b" path="res://resources/enemies/bosses/superfatty.tres" id="12_dc8lt"]
 
 [sub_resource type="Resource" id="Resource_0dyxj"]
 script = ExtResource("6_776de")
 enemyType = ExtResource("7_0dyxj")
-enemyAmount = 5
+enemyAmount = 3
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_pv66r"]
+script = ExtResource("6_776de")
+enemyType = ExtResource("11_pv66r")
+enemyAmount = 2
 metadata/_custom_type_script = "uid://cphjw7v820jv7"
 
 [sub_resource type="Resource" id="Resource_4hfxn"]
 script = ExtResource("4_0dyxj")
-waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_0dyxj")])
+waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_0dyxj"), SubResource("Resource_pv66r")])
 metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [sub_resource type="Resource" id="Resource_wave2"]
 script = ExtResource("6_776de")
-enemyType = ExtResource("7_0dyxj")
-enemyAmount = 10
+enemyType = ExtResource("9_wmdgk")
+enemyAmount = 2
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_wmdgk"]
+script = ExtResource("6_776de")
+enemyType = ExtResource("10_clrfx")
+enemyAmount = 1
 metadata/_custom_type_script = "uid://cphjw7v820jv7"
 
 [sub_resource type="Resource" id="Resource_w2"]
 script = ExtResource("4_0dyxj")
 waveID = 1
-waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_wave2")])
+waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_wave2"), SubResource("Resource_wmdgk")])
+metadata/_custom_type_script = "uid://d034yai68ox78"
+
+[sub_resource type="Resource" id="Resource_clrfx"]
+script = ExtResource("6_776de")
+enemyType = ExtResource("11_pv66r")
+enemyAmount = 2
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_d837k"]
+script = ExtResource("6_776de")
+enemyType = ExtResource("7_0dyxj")
+enemyAmount = 4
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_dc8lt"]
+script = ExtResource("4_0dyxj")
+waveID = 2
+waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_clrfx"), SubResource("Resource_d837k")])
 metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [sub_resource type="Resource" id="Resource_sqhv5"]
@@ -40,7 +74,8 @@ script = ExtResource("2_4hfxn")
 modeName = "Classic"
 modeIcon = ExtResource("3_nwsa3")
 buttonName = "Classic"
-waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2")])
+locked = true
+waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2"), SubResource("Resource_dc8lt")])
 editable = 32712
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
@@ -50,8 +85,21 @@ modeName = "Endless"
 modeIcon = ExtResource("3_nwsa3")
 buttonName = "Endless"
 endless_enable = true
-endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj")])
+endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
+endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt")])
 editable = 65535
+metadata/_custom_type_script = "uid://6fvvde87ymfu"
+
+[sub_resource type="Resource" id="Resource_custm"]
+script = ExtResource("2_4hfxn")
+modeName = "Custom"
+modeIcon = ExtResource("3_nwsa3")
+buttonName = "Custom"
+endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
+endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt")])
+waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2")])
+bossWaves = Array[int]([1])
+editable = 131071
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_1lbkw"]
@@ -79,7 +127,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1lbkw")
 gameScene = ExtResource("2_amrk5")
-gamemodeList = Array[ExtResource("2_4hfxn")]([SubResource("Resource_sqhv5"), SubResource("Resource_endls")])
+gamemodeList = Array[ExtResource("2_4hfxn")]([SubResource("Resource_sqhv5"), SubResource("Resource_endls"), SubResource("Resource_custm")])
 mapList = Array[ExtResource("2_qbn5q")]([SubResource("Resource_1lbkw"), SubResource("Resource_qbn5q")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=224693831]
@@ -95,14 +143,22 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -200.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Modes" type="VBoxContainer" parent="Tabs" unique_id=1941166581]
 layout_mode = 2
 
-[node name="ModeSettings" type="VBoxContainer" parent="Tabs" unique_id=728883758]
+[node name="Scroll" type="ScrollContainer" parent="Tabs" unique_id=918273645]
 layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="ModeSettings" type="VBoxContainer" parent="Tabs/Scroll" unique_id=728883758]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Selection" type="HBoxContainer" parent="." unique_id=733316336]
 layout_mode = 1

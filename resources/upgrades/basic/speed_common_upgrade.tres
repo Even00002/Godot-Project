@@ -8,7 +8,7 @@
 script = ExtResource("2_u1m7c")
 targetStat = 4
 modOperator = 3
-modValue = 1.15
+modValue = 1.1
 metadata/_custom_type_script = "uid://bugoictskvgmj"
 
 [sub_resource type="LabelSettings" id="LabelSettings_u1m7c"]
@@ -17,7 +17,7 @@ font_color = Color(0, 0, 0, 1)
 [resource]
 script = ExtResource("1_i8yo4")
 upgradeName = "Fast Walker"
-upgradeDescription = "+ 15% Speed"
+upgradeDescription = "+ 10% Movement Speed"
 upgradeIcon = ExtResource("3_u1m7c")
 upgradeStyle = SubResource("LabelSettings_u1m7c")
 upgradeEffects = Array[ExtResource("2_u1m7c")]([SubResource("Resource_u1m7c")])

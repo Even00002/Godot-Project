@@ -16,8 +16,8 @@ font_color = Color(0, 0, 0, 1)
 
 [resource]
 script = ExtResource("1_70odr")
-upgradeName = "Become Stronger"
-upgradeDescription = "+ 10% Damage"
+upgradeName = "Hit the gym"
+upgradeDescription = "+ 15% Melee Damage"
 upgradeIcon = ExtResource("3_mf8bb")
 upgradeStyle = SubResource("LabelSettings_u1m7c")
 upgradeEffects = Array[ExtResource("2_oety3")]([SubResource("Resource_u1m7c")])

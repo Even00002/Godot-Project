@@ -41,6 +41,7 @@ func _on_body_hit(body: Node2D) -> void:
 	if enemySpell:
 		if body.is_in_group("Player"):
 			body.damage(Spell.projectileDamage)
+			queue_free()
 	else:
 		if body.is_in_group("Enemies"):
 			body.damage(Spell.projectileDamage)

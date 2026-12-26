@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://cw2mn7n57f02h"]
+
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_awimp"]
+[ext_resource type="Texture2D" uid="uid://b15kisjchtno0" path="res://assets/textures/enemies/Assets_finale_Zombie_rapide.png" id="2_awimp"]
+[ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_wo1sy"]
+
+[sub_resource type="Resource" id="Resource_eb6dy"]
+script = ExtResource("1_awimp")
+attackMelee = true
+attackDelay = 1.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
+radius = 23.0
+
+[resource]
+script = ExtResource("3_wo1sy")
+enemyName = "Runner"
+enemyXp = 5
+enemyHealth = 25
+enemySpeed = 300
+enemyAttack = SubResource("Resource_eb6dy")
+enemySprite = ExtResource("2_awimp")
+enemyCollider = SubResource("CircleShape2D_xhqnf")
+metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"

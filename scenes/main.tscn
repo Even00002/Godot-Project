@@ -4,43 +4,18 @@
 [ext_resource type="Script" uid="uid://bba2a7vedrboo" path="res://scripts/game_logic.gd" id="1_choun"]
 [ext_resource type="PackedScene" uid="uid://j8smfkcrm0jc" path="res://scenes/ui/ui.tscn" id="2_sugp2"]
 [ext_resource type="Resource" uid="uid://b7gndxs5yfxyx" path="res://resources/global/upgrade_pool.tres" id="2_tipki"]
-[ext_resource type="Script" uid="uid://d034yai68ox78" path="res://scripts/resources/wave_resource.gd" id="3_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://0574mqb684o" path="res://scenes/enemies/boss.tscn" id="3_85g3d"]
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bfx5qcklkoa71" path="res://scenes/levels/level1.tscn" id="3_ya4ey"]
-[ext_resource type="Script" uid="uid://cphjw7v820jv7" path="res://scripts/resources/wave_enemies_resource.gd" id="4_trceg"]
-[ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="5_choun"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
-
-[sub_resource type="Resource" id="Resource_eb6dy"]
-script = ExtResource("4_trceg")
-enemyType = ExtResource("5_choun")
-enemyAmount = 5
-metadata/_custom_type_script = "uid://cphjw7v820jv7"
-
-[sub_resource type="Resource" id="Resource_choun"]
-script = ExtResource("3_eb6dy")
-waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_eb6dy")])
-metadata/_custom_type_script = "uid://d034yai68ox78"
-
-[sub_resource type="Resource" id="Resource_trceg"]
-script = ExtResource("4_trceg")
-enemyType = ExtResource("5_choun")
-enemyAmount = 10
-metadata/_custom_type_script = "uid://cphjw7v820jv7"
-
-[sub_resource type="Resource" id="Resource_ya4ey"]
-script = ExtResource("3_eb6dy")
-waveID = 1
-waveEnemies = Array[ExtResource("4_trceg")]([SubResource("Resource_trceg")])
-metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [node name="Main" type="Node2D" unique_id=2063202636 node_paths=PackedStringArray("player_node")]
 script = ExtResource("1_choun")
 packed_enemy = ExtResource("3_tbgi4")
+packed_boss = ExtResource("3_85g3d")
 player_node = NodePath("PlayerChar")
 level_scene = ExtResource("3_ya4ey")
-waves = Array[ExtResource("3_eb6dy")]([SubResource("Resource_choun"), SubResource("Resource_ya4ey")])
 
 [node name="Enemies" type="Node2D" parent="." unique_id=451870147]
 
@@ -61,6 +36,8 @@ z_index = 5
 
 [node name="WaveDelay" type="Timer" parent="." unique_id=988353730]
 one_shot = true
+
+[node name="GameSound" type="AudioStreamPlayer2D" parent="." unique_id=1142010499]
 
 [connection signal="upgrade_chosen" from="UpgradeMenu" to="PlayerChar" method="_on_upgrade_chosen"]
 [connection signal="timeout" from="WaveDelay" to="." method="_on_wave_delay_timeout"]

@@ -3,7 +3,8 @@ extends Control
 
 ## Réglages affichables. "bit" correspond à l'ordre des flags de GameMode.editable.
 const SETTINGS := [
-	{"bit": 5, "property": &"endless_winWave", "label": "Wave amount (-1 = endless)", "min": -1, "max": 200, "step": 1},
+	{"bit": 16, "property": &"endless_enable", "label": "Endless mode"},
+	{"bit": 5, "property": &"winWave", "label": "Wave amount (-1 = endless)", "min": -1, "max": 300, "step": 1},
 	{"bit": 3, "property": &"waveWait", "label": "Time between waves (s)", "min": 1, "max": 60, "step": 0.5},
 	{"bit": 14, "property": &"spawnIntervalMultiplier", "label": "Spawn interval (x)", "min": 0.25, "max": 3, "step": 0.25},
 	{"bit": 9, "property": &"enemyAmountMultiplier", "label": "Enemy amount (x)", "min": 0.25, "max": 5, "step": 0.25},
@@ -29,7 +30,7 @@ const SETTINGS := [
 
 
 @onready var modes = $Tabs/Modes
-@onready var mode_settings = $Tabs/ModeSettings
+@onready var mode_settings = $Tabs/Scroll/ModeSettings
 @onready var maps = $Maps
 
 @onready var s_mode = $Selection/SelectedMode
@@ -39,6 +40,8 @@ const SETTINGS := [
 
 var current_mode: GameMode ## Copie modifiable du mode choisi.
 var current_map: LevelSelect
+
+var _endless_inputs: Array[Control] = [] ## Réglages qui n'ont d'effet qu'en mode endless.
 
 
 func _ready() -> void:
@@ -72,10 +75,12 @@ func reload_settings() -> void:
 	for child in mode_settings.get_children():
 		mode_settings.remove_child(child)
 		child.queue_free()
+	_endless_inputs.clear()
 	
 	for setting in SETTINGS:
 		if current_mode.editable & (1 << setting.bit):
 			_create_entry(setting)
+	_update_locks()
 
 
 func _create_entry(setting: Dictionary) -> void:
@@ -88,11 +93,14 @@ func _create_entry(setting: Dictionary) -> void:
 	row.add_child(label)
 	
 	var value = current_mode.get(setting.property)
+	var input: Control
 	if value is bool:
 		var check := CheckButton.new()
 		check.button_pressed = value
-		check.toggled.connect(func(on: bool): current_mode.set(setting.property, on))
-		row.add_child(check)
+		check.toggled.connect(func(on: bool):
+			current_mode.set(setting.property, on)
+			_update_locks())
+		input = check
 	else:
 		var spin := SpinBox.new()
 		# Bornes et pas avant la valeur, sinon elle est tronquée.
@@ -101,7 +109,37 @@ func _create_entry(setting: Dictionary) -> void:
 		spin.step = setting.step
 		spin.value = value
 		spin.value_changed.connect(func(v: float): current_mode.set(setting.property, v))
-		row.add_child(spin)
+		input = spin
+	input.custom_minimum_size.x = 120
+	row.add_child(input)
+	
+	if String(setting.property).begins_with("endless_") and setting.property != &"endless_enable":
+		_endless_inputs.append(input)
+	
+	# Valeur de référence (le premier mode de la liste, "Classic").
+	var reference := Label.new()
+	reference.custom_minimum_size.x = 130
+	reference.modulate.a = 0.6
+	if not current_mode.locked:
+		reference.text = "Default: " + _format_value(gamemodeList[0].get(setting.property))
+	row.add_child(reference)
+
+
+func _format_value(value: Variant) -> String:
+	if value is bool:
+		return "On" if value else "Off"
+	return String.num(value, 2).trim_suffix(".0")
+
+
+## Grise les réglages verrouillés, ou sans effet hors du mode endless.
+func _update_locks() -> void:
+	for row in mode_settings.get_children():
+		var input := row.get_child(1)
+		var disabled: bool = current_mode.locked or (input in _endless_inputs and not current_mode.endless_enable)
+		if input is SpinBox:
+			input.editable = not disabled
+		else:
+			input.disabled = disabled
 
 
 func create_game() -> void:

@@ -7,11 +7,12 @@ extends CharacterBody2D
 @onready var sprite = $Visual/Sprite
 @onready var attackZone = $AttackZone
 @onready var attackSpeed = $AttackSpeed
-
+@onready var sfx = $SoundEffect
 
 @export var enemyRes: Enemy
 
 @export var damageIndicator: PackedScene
+@export var projectileScene: PackedScene
 
 @export var player: Node2D
 
@@ -38,13 +39,28 @@ func _physics_process(_delta: float) -> void:
 	if current_health <= 0:
 		die()
 	
+	if enemyRes.enemyType == 0:
+		navigation()
+	else:
+		var dist_to_player = global_position.distance_to(player.global_position)
+		if dist_to_player <= (enemyRes.range_to_keep - 10) or dist_to_player >= (enemyRes.range_to_keep + 10):
+			navigation()
+		else:
+			attack()
 	
-	# Navigation AI
+	look_at(player.global_position)
+
+
+func navigation(): # Navigation AI
 	if not player:
 		return
 	
-	look_at(player.global_position)
-	navAgent.target_position = player.global_position
+	if enemyRes.enemyType == 0 or global_position.distance_to(player.global_position) > enemyRes.range_to_keep:
+		navAgent.target_position = player.global_position
+	else:
+		var away_dir := player.global_position.direction_to(global_position)
+		var desired_spot := player.global_position + away_dir * enemyRes.range_to_keep
+		navAgent.target_position = desired_spot
 	
 	if navAgent.is_navigation_finished():
 		velocity = Vector2.ZERO
@@ -60,12 +76,22 @@ func _physics_process(_delta: float) -> void:
 func attack():
 	attackSpeed.wait_time = enemyRes.enemyAttack.attackDelay
 	if can_attack:
-		var bodies = attackZone.get_overlapping_bodies()
-		for body in bodies:
-			if body.is_in_group("Player"):
-				body.damage(enemyRes.enemyAttack.meleeDamage)
-				can_attack = false
-				attackSpeed.start()
+		if enemyRes.enemyAttack.attackMelee:
+			var bodies = attackZone.get_overlapping_bodies()
+			for body in bodies:
+				if body.is_in_group("Player"):
+					body.damage(enemyRes.enemyAttack.meleeDamage)
+					can_attack = false
+					attackSpeed.start()
+		elif enemyRes.enemyAttack.attackRanged:
+			var projectile = projectileScene.instantiate()
+			projectile.Spell = enemyRes.enemyAttack.rangedProjectile
+			get_parent().get_parent().add_child(projectile)
+			projectile.Spell = enemyRes.enemyAttack.rangedProjectile
+			projectile.global_transform = global_transform
+			projectile.enemySpell = true
+			can_attack = false
+			attackSpeed.start()
 
 
 func reload_sprite():

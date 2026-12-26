@@ -1,0 +1,21 @@
+class_name Weapon
+extends Resource
+
+@export var weaponName: String ## The displayed name from the weapon
+@export var weaponIcon: Texture ## The UI icon of the weapon
+@export var weaponAnim: String ## The attack animation name in PlayerChar/Anim
+@export_group("Sprites")
+@export var weaponLSprite: Texture ## The left-hand texture when the weapon is equipped.
+@export var weaponRSprite: Texture ## The right-hand texture when the weapon is equipped.
+@export_group("Sounds")
+@export var soundHit: Array[AudioStream]
+@export var soundMiss: Array[AudioStream]
+@export var soundParry: Array[AudioStream]
+
+@export_group("Gameplay")
+@export var damageBonus: int ## The damage that this weapon adds to the player melee damage
+@export var attackSpeed: float ## The cooldown between attacks.
+@export var parryCooldown: float = 0.5
+@export_subgroup("Collider")
+@export var damageZone: Shape2D ## The AOE of the weapon.
+@export var zoneOffset: Vector2 ## The position of the AOE.

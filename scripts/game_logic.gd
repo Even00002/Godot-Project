@@ -7,6 +7,7 @@ const BOSS_XP := 8.0
 const BOSS_SCALE := 1.8
 
 @export var packed_enemy: PackedScene
+@export var packed_boss: PackedScene
 @export var player_node: Node
 @export var nav_node: Node
 
@@ -21,6 +22,7 @@ const BOSS_SCALE := 1.8
 @onready var enemy_manager = $Enemies
 @onready var level_manager = $Level
 @onready var wave_delay = $WaveDelay
+@onready var event_sound = $GameSound
 
 var spawner
 
@@ -37,6 +39,7 @@ func _ready() -> void:
 		wave_delay.start()
 
 func _process(_delta: float) -> void:
+	print(enemy_manager.get_children())
 	spawner.progress += 10
 	
 	if not wave_on_cooldown and not is_spawning and enemy_manager.get_child_count() == 0:
@@ -67,7 +70,7 @@ func load_wave() -> bool:
 	current_wave.clear()
 	
 	var number := current_wave_idx + 1
-	var last := gamemode.endless_winWave if gamemode.endless_enable else gamemode.waves.size()
+	var last := gamemode.winWave# if gamemode.endless_enable else gamemode.waves.size()
 	if last >= 0 and number > last:
 		win()
 		return false
@@ -83,6 +86,8 @@ func load_wave() -> bool:
 		wave_id = wave_data.waveID
 	
 	if _is_boss_wave(number):
+		event_sound.stream = preload("res://assets/sound/boss-wave.mp3")
+		event_sound.play()
 		_add_boss(number)
 	
 	current_wave_idx = number
@@ -136,16 +141,16 @@ func _is_boss_wave(number: int) -> bool:
 
 func _add_boss(number: int) -> void:
 	var pool := gamemode.endless_bossPool
-	if pool.is_empty():
-		pool = gamemode.endless_enemyPool
-	if pool.is_empty():
-		return
+	#if pool.is_empty():
+	#	pool = gamemode.endless_enemyPool
+	#if pool.is_empty():
+	#	return
+	#var boss := _make_enemy(pool.pick_random(), number)
 	var boss := _make_enemy(pool.pick_random(), number)
-	# Sans boss dédié, on renforce un ennemi normal.
-	if gamemode.endless_bossPool.is_empty():
-		boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
-		boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
-		boss.enemyXp = roundi(boss.enemyXp * BOSS_XP)
+	#if gamemode.endless_bossPool.is_empty():
+	#	boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
+	#	boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
+	#	boss.enemyXp = roundi(boss.enemyXp * BOSS_XP)
 	boss.set_meta(&"is_boss", true)
 	current_wave.append(boss)
 
@@ -161,13 +166,19 @@ func spawn_enemies() -> void:
 	print("Spawning wave: ", current_wave_idx, " (", current_wave.size(), " enemies)")
 	
 	for listed_enemy in current_wave:
-		var enemy = packed_enemy.instantiate()
-		enemy.enemyRes = listed_enemy
-		enemy_manager.add_child(enemy)
-		if listed_enemy.has_meta(&"is_boss"):
-			enemy.get_node("Visual").scale *= BOSS_SCALE
-		enemy.player = player_node
-		enemy.global_position = spawner.global_position
+		if not listed_enemy.has_meta(&"is_boss"):
+			var enemy = packed_enemy.instantiate()
+			enemy.enemyRes = listed_enemy
+			enemy_manager.add_child(enemy)
+			enemy.player = player_node
+			enemy.global_position = spawner.global_position
+		#	enemy.get_node("Visual").scale *= BOSS_SCALE
+		else:
+			var boss = packed_boss.instantiate()
+			boss.bossRes = listed_enemy
+			enemy_manager.add_child(boss)
+			boss.player = player_node
+			boss.global_position = spawner.global_position
 		var delay := randf_range(0.75, 2.0) * gamemode.spawnIntervalMultiplier
 		await get_tree().create_timer(delay, false).timeout # false : respecte la pause.
 		

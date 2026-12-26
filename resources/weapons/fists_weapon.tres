@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bjm42sqjgota8"]
+
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="1_8qgt7"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_ouqj3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_isiq3"]
+radius = 25.999998
+height = 70.0
+
+[resource]
+script = ExtResource("1_8qgt7")
+weaponName = "Fists"
+weaponIcon = ExtResource("2_ouqj3")
+weaponAnim = "punch"
+weaponLSprite = ExtResource("2_ouqj3")
+weaponRSprite = ExtResource("2_ouqj3")
+attackSpeed = 0.2
+damageZone = SubResource("CapsuleShape2D_isiq3")
+zoneOffset = Vector2(0, -22)
+metadata/_custom_type_script = "uid://drkpsk852cnoe"

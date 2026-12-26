@@ -5,6 +5,7 @@ extends Resource
 @export var modeName: String
 @export var modeIcon: Texture
 @export var buttonName: String
+@export var locked: bool = false ## Settings are shown but cannot be changed.
 
 
 @export_group("Endless Settings", "endless_")
@@ -18,12 +19,13 @@ extends Resource
 @export var endless_enemyPool: Array[Enemy] ## Which enemies can spawn?
 @export var endless_bossWaves: int = 5 ## On which bases are boss waves. (Default at 5: 5, 10, 15, 20, 25, etc...)
 @export var endless_bossPool: Array[Enemy]
-@export var endless_winWave: int = -1 ## -1 is actual endless, no end wave. Other values defines the wave chosen to be "the last".
+
 
 @export_group("Classic Settings")
 @export var waves: Array[Wave]
 @export var bossWaves: Array[int]
 @export var waveWait: float = 8
+@export var winWave: int = -1 ## -1 is actual endless, no end wave. Other values defines the wave chosen to be "the last".
 
 
 @export_group("Difficulty")
@@ -41,4 +43,4 @@ extends Resource
 
 
 @export_category("Input Settings")
-@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase") var editable: int
+@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase", "Endless Toggle") var editable: int

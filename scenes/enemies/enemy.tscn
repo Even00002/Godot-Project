@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cv5eqg627gqeu" path="res://scripts/enemies/enemy.gd" id="1_6xk8f"]
 [ext_resource type="PackedScene" uid="uid://dyw4ajco11rwh" path="res://scenes/ui/damage_indicator.tscn" id="2_8e3ao"]
+[ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="3_38ino"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
 radius = 13.0
@@ -12,6 +13,7 @@ radius = 22.022715
 [node name="Enemy" type="CharacterBody2D" unique_id=472572405 groups=["Enemies"]]
 script = ExtResource("1_6xk8f")
 damageIndicator = ExtResource("2_8e3ao")
+projectileScene = ExtResource("3_38ino")
 
 [node name="Visual" type="Node2D" parent="." unique_id=2127343044]
 rotation = 1.5707964
@@ -27,6 +29,8 @@ shape = SubResource("CircleShape2D_c6smh")
 [node name="Col" type="CollisionShape2D" parent="AttackZone" unique_id=1134926135]
 shape = SubResource("CircleShape2D_853w4")
 debug_color = Color(0.95565194, 0, 0.08148154, 0.41960785)
+
+[node name="SoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=1475425553]
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=1118067935]
 

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://csqqbyi1gs6mm"]
+
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="1_0csg7"]
+[ext_resource type="AudioStream" uid="uid://552dbu3blcqg" path="res://assets/sound/stick-hit_0.mp3" id="2_8aabr"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_avpuo"]
+[ext_resource type="Texture2D" uid="uid://d1gd0kf4n0xfi" path="res://assets/textures/player/weapons/old_wooden_sword.png" id="3_avpuo"]
+[ext_resource type="AudioStream" uid="uid://c1qvem1w7bc2r" path="res://assets/sound/stick-hit_1.mp3" id="3_t24f7"]
+[ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="4_3r3fc"]
+[ext_resource type="AudioStream" uid="uid://dnsvtf3jtwooh" path="res://assets/sound/swing_1.mp3" id="5_4ytrc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3viir"]
+radius = 33.0
+height = 92.0
+
+[resource]
+script = ExtResource("1_0csg7")
+weaponName = "Old Wooden Sword"
+weaponIcon = ExtResource("2_avpuo")
+weaponAnim = "1h_sword_slash"
+weaponLSprite = ExtResource("2_avpuo")
+weaponRSprite = ExtResource("3_avpuo")
+soundHit = Array[AudioStream]([ExtResource("2_8aabr"), ExtResource("3_t24f7")])
+soundMiss = Array[AudioStream]([ExtResource("4_3r3fc"), ExtResource("5_4ytrc")])
+soundParry = Array[AudioStream]([ExtResource("2_8aabr")])
+damageBonus = 5
+attackSpeed = 0.4
+damageZone = SubResource("CapsuleShape2D_3viir")
+zoneOffset = Vector2(-1.7047442e-06, -39)
+metadata/_custom_type_script = "uid://drkpsk852cnoe"
