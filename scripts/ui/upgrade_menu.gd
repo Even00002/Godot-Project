@@ -5,7 +5,7 @@ extends CanvasLayer
 
 signal upgrade_chosen(upgrade: Upgrade)
 
-const CARD_SIZE := Vector2(220, 337) ## Même ratio que la texture rognée (1365 × 2088).
+const CARD_SIZE := Vector2(400, 400) ## Même ratio que la texture rognée (1365 × 2088). #337, 337
 const CARD_SPACING := 20
 const SCREEN_MARGIN := 0.9 ## Part de la largeur de l'écran utilisable.
 const REASON := &"upgrade"

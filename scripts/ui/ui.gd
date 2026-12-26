@@ -31,5 +31,5 @@ func update_bar():
 
 
 func update_labels():
-	WaveLabel.text = str(main.current_wave_idx)
-	EnemiesLabel.text = str(str(len(main.enemy_manager.get_children()), " / ", str(len(main.current_wave))))
+	WaveLabel.text = str("Wave: ", main.current_wave_idx)
+	EnemiesLabel.text = str("Enemies Left: ", str(len(main.enemy_manager.get_children()), " / ", str(len(main.current_wave))))

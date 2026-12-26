@@ -5,6 +5,9 @@ extends Button
 const NAME_RECT := Rect2(0.12, 0.0, 0.76, 0.093)
 const ICON_RECT := Rect2(0.15, 0.27, 0.70, 0.22)
 const DESC_RECT := Rect2(0.073, 0.505, 0.85, 0.447)
+#const NAME_RECT := Rect2(0.085, 0.023, 0.0168, 0.025)
+#const ICON_RECT := Rect2(0.15, 0.27, 0.70, 0.22)
+#const DESC_RECT := Rect2(0.090, 0.0166, 0.0157, 0.0127)
 
 
 ## Un cadre par rareté, dans l'ordre de Upgrade.Rarity. Optionnel.
@@ -18,9 +21,13 @@ const DESC_RECT := Rect2(0.073, 0.505, 0.85, 0.447)
 
 
 func _ready() -> void:
-	_place(name_label, NAME_RECT)
-	_place(icon_rect, ICON_RECT)
-	_place(desc_label, DESC_RECT)
+	print(name_label.get_rect())
+	print(desc_label.get_rect())
+	print(icon_rect.get_rect())
+	
+	#_place(name_label, NAME_RECT)
+	#_place(icon_rect, ICON_RECT)
+	#_place(desc_label, DESC_RECT)
 
 
 func _place(node: Control, rect: Rect2) -> void:

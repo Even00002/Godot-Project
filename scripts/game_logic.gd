@@ -4,19 +4,25 @@ extends Node2D
 @export var player_node: Node
 @export var nav_node: Node
 
+@export var level_scene: PackedScene
+
+@export var gamemode: GameMode
 @export var waves: Array[Wave]
 @export var current_wave: Array[Enemy]
 @export var wave_id: int
 @export var current_wave_idx: int = 0
 
-@onready var spawner = $SpawnPath/Spawner
 @onready var enemy_manager = $Enemies
+@onready var level_manager = $Level
 @onready var wave_delay = $WaveDelay
+
+var spawner
 
 var wave_on_cooldown: bool = true
 var is_spawning: bool = false
 
 func _ready() -> void:
+	build_level()
 	current_wave_idx = 0
 	load_wave()
 	wave_delay.start()
@@ -42,6 +48,13 @@ func load_wave() -> void:
 		current_wave_idx += 1
 	else:
 		win()
+
+
+func build_level():
+	var level = level_scene.instantiate()
+	level_manager.add_child(level)
+	spawner = $Level/Level/SpawnPath/Spawner
+
 
 func spawn_enemies() -> void:
 	is_spawning = true

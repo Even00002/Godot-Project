@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://uk5plaa6de0y"]
+
+[ext_resource type="Script" uid="uid://cgrfydy2ctr6q" path="res://scripts/ui/gamemode_menu.gd" id="1_1lbkw"]
+[ext_resource type="Script" uid="uid://6fvvde87ymfu" path="res://scripts/resources/gamemode.gd" id="2_4hfxn"]
+[ext_resource type="PackedScene" uid="uid://r8mdcc1xjaaf" path="res://scenes/main.tscn" id="2_amrk5"]
+[ext_resource type="Script" uid="uid://do46igarr1rqo" path="res://scripts/resources/level_select.gd" id="2_qbn5q"]
+[ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_776de"]
+[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="3_nwsa3"]
+[ext_resource type="PackedScene" uid="uid://bfx5qcklkoa71" path="res://scenes/levels/level1.tscn" id="3_s4tls"]
+[ext_resource type="Script" uid="uid://d034yai68ox78" path="res://scripts/resources/wave_resource.gd" id="4_0dyxj"]
+[ext_resource type="PackedScene" uid="uid://mlyrhpxmldtk" path="res://scenes/levels/level2.tscn" id="5_sqhv5"]
+[ext_resource type="Script" uid="uid://cphjw7v820jv7" path="res://scripts/resources/wave_enemies_resource.gd" id="6_776de"]
+[ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="7_0dyxj"]
+
+[sub_resource type="Resource" id="Resource_0dyxj"]
+script = ExtResource("6_776de")
+enemyType = ExtResource("7_0dyxj")
+enemyAmount = 5
+metadata/_custom_type_script = "uid://cphjw7v820jv7"
+
+[sub_resource type="Resource" id="Resource_4hfxn"]
+script = ExtResource("4_0dyxj")
+waveEnemies = Array[ExtResource("6_776de")]([SubResource("Resource_0dyxj")])
+metadata/_custom_type_script = "uid://d034yai68ox78"
+
+[sub_resource type="Resource" id="Resource_sqhv5"]
+script = ExtResource("2_4hfxn")
+modeName = "Classic"
+modeIcon = ExtResource("3_nwsa3")
+buttonName = "Classic"
+waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn")])
+metadata/_custom_type_script = "uid://6fvvde87ymfu"
+
+[sub_resource type="Resource" id="Resource_1lbkw"]
+script = ExtResource("2_qbn5q")
+levelName = "Fields"
+levelIcon = ExtResource("3_nwsa3")
+buttonName = "Fields"
+levelScene = ExtResource("3_s4tls")
+metadata/_custom_type_script = "uid://do46igarr1rqo"
+
+[sub_resource type="Resource" id="Resource_qbn5q"]
+script = ExtResource("2_qbn5q")
+levelName = "Ruins"
+levelIcon = ExtResource("3_nwsa3")
+buttonName = "Ruins"
+levelScene = ExtResource("5_sqhv5")
+metadata/_custom_type_script = "uid://do46igarr1rqo"
+
+[node name="GamemodeMenu" type="Control" unique_id=1836011273]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1lbkw")
+gameScene = ExtResource("2_amrk5")
+gamemodeList = Array[ExtResource("2_4hfxn")]([SubResource("Resource_sqhv5")])
+mapList = Array[ExtResource("2_qbn5q")]([SubResource("Resource_1lbkw"), SubResource("Resource_qbn5q")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=224693831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tabs" type="HBoxContainer" parent="." unique_id=1783917385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Modes" type="VBoxContainer" parent="Tabs" unique_id=1941166581]
+layout_mode = 2
+
+[node name="ModeSettings" type="VBoxContainer" parent="Tabs" unique_id=728883758]
+layout_mode = 2
+
+[node name="Selection" type="HBoxContainer" parent="." unique_id=733316336]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="SelectedMode" type="Label" parent="Selection" unique_id=1025419890]
+layout_mode = 2
+
+[node name="SelectedMap" type="Label" parent="Selection" unique_id=961424384]
+layout_mode = 2
+
+[node name="Confirm" type="Button" parent="Selection" unique_id=1486014394]
+layout_mode = 2
+text = "Confirm
+"
+
+[node name="Maps" type="VBoxContainer" parent="." unique_id=1452175567]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[connection signal="pressed" from="Selection/Confirm" to="." method="_on_confirm_pressed"]

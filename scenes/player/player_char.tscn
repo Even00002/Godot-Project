@@ -184,6 +184,14 @@ position = Vector2(3, 0)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_xhqnf")
 
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=1998804239]
+zoom = Vector2(0.75, 0.75)
+limit_left = 0
+limit_top = 0
+limit_right = 2100
+limit_bottom = 1150
+limit_smoothed = true
+
 [node name="MeleeCooldown" type="Timer" parent="." unique_id=1929353590]
 wait_time = 0.2
 one_shot = true
