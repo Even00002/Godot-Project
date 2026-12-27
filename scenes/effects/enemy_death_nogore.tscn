@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://r3smbir8eiis"]
+
+[ext_resource type="Script" uid="uid://jf2l3hb6d0pl" path="res://scripts/effects/enemy_death_gore.gd" id="1_mtesp"]
+[ext_resource type="AudioStream" uid="uid://33kvhqr762js" path="res://assets/sound/death-gore-off.mp3" id="2_mtesp"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mtesp"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 15.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+damping_min = 25.000002
+damping_max = 50.000004
+attractor_interaction_enabled = false
+scale_min = 7.5
+scale_max = 7.5
+color = Color(1, 0, 0, 1)
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+
+[node name="EnemyDeath" type="Node2D" unique_id=1376843167]
+scale = Vector2(5, 5)
+script = ExtResource("1_mtesp")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=41885537]
+stream = ExtResource("2_mtesp")
+
+[node name="Blood" type="GPUParticles2D" parent="." unique_id=103459836]
+emitting = false
+amount = 80
+lifetime = 4.0
+one_shot = true
+explosiveness = 0.98
+process_material = SubResource("ParticleProcessMaterial_mtesp")
+
+[connection signal="finished" from="Blood" to="." method="_on_blood_finished"]

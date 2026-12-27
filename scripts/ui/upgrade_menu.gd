@@ -34,8 +34,7 @@ func open(choices: Array[Upgrade]) -> void:
 	
 	show()
 	PauseManager.request_pause(REASON)
-	if choices_container.get_child_count() > 0:
-		(choices_container.get_child(0) as Button).grab_focus() # Clavier/manette.
+	# Pas de focus automatique : Espace (parade) validerait une carte par erreur.
 
 
 func _clear_buttons() -> void:

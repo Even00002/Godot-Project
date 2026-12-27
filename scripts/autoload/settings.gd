@@ -1,0 +1,30 @@
+# Titre: Settings
+# Auteur: ClaudeAI
+
+## Options du joueur, sauvegardées entre deux lancements.
+extends Node
+
+const PATH := "user://settings.cfg"
+
+var volume: float = 1.0 ## 0.0 à 1.0, appliqué au bus Master.
+var blood_enabled: bool = true ## À consulter dans les fonctions de dégâts : Settings.blood_enabled
+
+
+func _ready() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(PATH) == OK:
+		volume = cfg.get_value("audio", "volume", volume)
+		blood_enabled = cfg.get_value("game", "blood", blood_enabled)
+	set_volume(volume)
+
+
+func set_volume(value: float) -> void:
+	volume = clampf(value, 0.0, 1.0)
+	AudioServer.set_bus_volume_linear(0, volume)
+
+
+func save() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "volume", volume)
+	cfg.set_value("game", "blood", blood_enabled)
+	cfg.save(PATH)

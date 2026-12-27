@@ -12,6 +12,18 @@ var taken_upgrades: Dictionary = {} ## The currently equipped upgrades, by integ
 @export var projectileBase: PackedScene
 @export var spellList: Array[Projectile]
 var current_spell = 0
+var bonus_chain_targets: int = 0 ## Upgrades : cibles de rebond en plus.
+var bonus_splash_radius: float = 0.0 ## Upgrades : rayon de zone en plus.
+
+const BOSS_RARE_BOOST := 3.0
+const ParryEffect := preload("res://scripts/player/parry_effect.gd")
+const PARRY_SOUND := preload("res://assets/sound/parry_0.mp3")
+
+var is_parrying: bool = false
+var parry_reflects: bool = false ## Upgrade : la parade renvoie les projectiles.
+var can_parry: bool = true
+var _rewards: Array = [] ## Récompenses en attente : niveaux et armes.
+var _reward_open: bool = false
 
 # Defines variables
 @export var movement_speed = 100.0
@@ -115,9 +127,11 @@ func _inputs(move_dir: Vector2) -> void:
 
 	if Input.is_action_just_pressed("melee_attack"):
 		if can_melee:
-			weaponSfx.stream = weapon.soundMiss[randi_range(0, (len(weapon.soundMiss) - 1))]
-			weaponSfx.play()
+			_play_weapon_sound(weapon.soundMiss)
 			punch()
+	
+	if Input.is_action_just_pressed("parry") and can_parry:
+		parry()
 	
 	if Input.is_action_just_pressed("next_spell"):
 		if not current_spell >= int(len(spellList) - 1):
@@ -155,6 +169,30 @@ func start_dash(move_dir: Vector2) -> void:
 		dashReloadTimer.start(dash_reload)
 
 
+func _play_weapon_sound(sounds: Array) -> void:
+	if sounds.is_empty():
+		return
+	weaponSfx.stream = sounds.pick_random()
+	weaponSfx.play()
+
+
+func parry() -> void:
+	can_parry = false
+	is_parrying = true
+	$Visual.modulate = Color(1.0, 0.95, 0.5)
+	get_tree().create_timer(weapon.parryCooldown, false).timeout.connect(func(): can_parry = true)
+	await get_tree().create_timer(weapon.parryWindow, false).timeout
+	is_parrying = false
+	$Visual.modulate = Color.WHITE
+
+
+func _parry_feedback() -> void:
+	var effect := ParryEffect.new()
+	get_parent().add_child(effect)
+	effect.global_position = spellSpawn.global_position # Devant le joueur.
+	effect.play($PlayerCam)
+
+
 func set_weapon():
 	if weapon.weaponLSprite != null:
 		$Visual/LFist.set_texture(weapon.weaponLSprite)
@@ -181,10 +219,9 @@ func anims(): # Animation handling.
 
 func add_xp(quantity):
 	xp += quantity
-	var remainder = xp_to_next_level - xp
-	
-	if not remainder > 0:
-		level_up(-remainder)
+	while xp >= xp_to_next_level:
+		xp -= xp_to_next_level
+		level_up()
 
 
 func add_modif(stat: String, ope: int, value: float):
@@ -203,7 +240,6 @@ func punch(): # Melee attack.
 	meleeCooldown.start()
 	can_melee = false
 	
-	# <--- AJOUT : lance l'animation d'attaque et verrouille l'état
 	is_attacking = true
 	animNode.play(weapon.weaponAnim)
 	
@@ -225,8 +261,7 @@ func punch(): # Melee attack.
 	
 		if target_hit != null:
 			target_hit.damage(melee_damage + weapon.damageBonus) # Apply the damage to the nearest target.
-			weaponSfx.stream = weapon.soundHit[randi_range(0, (len(weapon.soundHit) - 1))]
-			weaponSfx.play()
+			_play_weapon_sound(weapon.soundHit)
 		print(target_hit)
 
 
@@ -238,26 +273,67 @@ func _on_anim_finished(anim_name: StringName = &"") -> void:
 
 
 # Handles player levels
-func level_up(xp_left):
+func level_up(rare_boost: float = 1.0):
 	current_level += 1
-	xp = xp_left
 	xp_to_next_level = 10 + (current_level * 2)
 	print("LEVEL UP")
-	
-	var choices := upgrade_pool.roll(upgrade_choice_count, taken_upgrades)
-	upgrade_menu.open(choices)
-	
-	PauseManager.request_pause(&"upgrade")
+	_rewards.append({"boost": rare_boost})
+	_next_reward.call_deferred()
 
 
-func damage(amount: int):
-	if not can_be_hurt:
+## Un boss donne toujours un niveau (upgrades rares favorisées) et son arme.
+func boss_reward(boss: Boss) -> void:
+	level_up(BOSS_RARE_BOOST)
+	if boss.bossDrop != null and boss.bossDrop != weapon:
+		_rewards.append({"weapon": boss.bossDrop})
+
+
+## Affiche les récompenses une par une.
+func _next_reward() -> void:
+	if _reward_open or _rewards.is_empty():
 		return
+	var reward: Dictionary = _rewards.pop_front()
+	if reward.has("weapon"):
+		var menu := preload("res://scripts/ui/weapon_drop_menu.gd").new()
+		get_parent().add_child(menu)
+		_reward_open = true
+		menu.decided.connect(_on_weapon_decided.bind(reward.weapon))
+		menu.open(weapon, reward.weapon)
+		return
+	var choices := upgrade_pool.roll(upgrade_choice_count, taken_upgrades, reward.boost)
+	if choices.is_empty():
+		_next_reward()
+		return
+	_reward_open = true
+	upgrade_menu.open(choices)
+
+
+func _on_weapon_decided(equip: bool, found: Weapon) -> void:
+	if equip:
+		weapon = found
+		is_attacking = false
+		set_weapon()
+	_reward_open = false
+	_next_reward.call_deferred()
+
+
+func can_reflect() -> bool:
+	return parry_reflects and is_parrying and can_be_hurt
+
+
+## Renvoie true si les dégâts ont été subis.
+func damage(amount: int) -> bool:
+	if not can_be_hurt:
+		return false
+	if is_parrying:
+		weaponSfx.stream = PARRY_SOUND if weapon.soundParry.is_empty() else weapon.soundParry.pick_random()
+		weaponSfx.play()
+		_parry_feedback()
+		return false
 	current_health -= amount
-	if current_health < 0:
-		pass
 	can_be_hurt = false
 	hurtCooldown.start()
+	return true
 
 
 func select_random_upgrade():
@@ -273,7 +349,9 @@ func cast_projectile(spell):
 		
 		var proj = projectileBase.instantiate() # Instantiate a new projectile scene with the current loaded spell.
 		proj.Spell = spell
-		get_tree().get_root().add_child(proj)
+		proj.bonus_chain = bonus_chain_targets
+		proj.bonus_splash = bonus_splash_radius
+		get_parent().add_child(proj)
 		proj.global_transform = global_transform
 		proj.global_position = spellSpawn.global_position
 
@@ -307,6 +385,9 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			)
 	if upgrade.isAdvanced:
 		upgrade._apply_effect(self)
+	taken_upgrades[upgrade] = taken_upgrades.get(upgrade, 0) + 1
+	_reward_open = false
+	_next_reward.call_deferred()
 	
 	# Sync reload timer if dash_reload or max_dash was modified by an upgrade
 	dashReloadTimer.wait_time = dash_reload

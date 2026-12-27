@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://ddruvcqtxa67a"]
+
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2"]
+[ext_resource type="AudioStream" uid="uid://c22xbo6mix5xy" path="res://assets/sound/sword-slash_1.mp3" id="3_b3f83"]
+[ext_resource type="AudioStream" uid="uid://fmrx8dimvc0d" path="res://assets/sound/sword-slash_0.mp3" id="4"]
+[ext_resource type="AudioStream" uid="uid://ctsq2w5bth4yx" path="res://assets/sound/sword-slash_2.mp3" id="4_e5d8a"]
+[ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="5"]
+[ext_resource type="AudioStream" uid="uid://bdg0ngq3freuv" path="res://assets/sound/parry_0.mp3" id="6_e5d8a"]
+[ext_resource type="Texture2D" uid="uid://vkf40hacv5xo" path="res://assets/textures/player/weapons/reinforced_sword.png" id="7_1lwbn"]
+
+[sub_resource type="CapsuleShape2D" id="shape"]
+radius = 36.0
+height = 100.0
+
+[resource]
+script = ExtResource("1")
+weaponName = "Reinforced Sword"
+weaponIcon = ExtResource("7_1lwbn")
+weaponAnim = "1h_sword_slash"
+weaponLSprite = ExtResource("2")
+weaponRSprite = ExtResource("7_1lwbn")
+soundHit = Array[AudioStream]([ExtResource("4"), ExtResource("3_b3f83"), ExtResource("4_e5d8a")])
+soundMiss = Array[AudioStream]([ExtResource("5")])
+soundParry = Array[AudioStream]([ExtResource("6_e5d8a")])
+damageBonus = 12
+attackSpeed = 0.45
+parryCooldown = 0.6
+damageZone = SubResource("shape")
+zoneOffset = Vector2(0, -41)

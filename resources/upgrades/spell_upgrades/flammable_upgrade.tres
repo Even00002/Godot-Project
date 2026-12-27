@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://jsyxbpw64l4e"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1_clfjc"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_yda6r"]
+[ext_resource type="Texture2D" uid="uid://bxket64vikclr" path="res://assets/textures/ui/card_arts/fireball_card.png" id="3_yda6r"]
+
+[sub_resource type="Resource" id="Resource_w4trs"]
+script = ExtResource("2_yda6r")
+targetStat = 7
+modOperator = 3
+modValue = 1.15
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[resource]
+script = ExtResource("1_clfjc")
+upgradeName = "Flammable"
+upgradeDescription = "Increase fire AOE"
+upgradeRarity = 1
+upgradeIcon = ExtResource("3_yda6r")
+upgradeEffects = Array[ExtResource("2_yda6r")]([SubResource("Resource_w4trs")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"

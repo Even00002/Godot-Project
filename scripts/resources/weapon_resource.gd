@@ -16,6 +16,7 @@ extends Resource
 @export var damageBonus: int ## The damage that this weapon adds to the player melee damage
 @export var attackSpeed: float ## The cooldown between attacks.
 @export var parryCooldown: float = 0.5
+@export var parryWindow: float = 0.25 ## How long a parry blocks attacks.
 @export_subgroup("Collider")
 @export var damageZone: Shape2D ## The AOE of the weapon.
 @export var zoneOffset: Vector2 ## The position of the AOE.

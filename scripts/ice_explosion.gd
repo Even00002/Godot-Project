@@ -20,3 +20,7 @@ func explode():
 		var target = hit.collider
 		if target.is_in_group("Enemies"):
 			effect.apply_effect(target, get_tree(), effect.eff_duration, effect.eff_value)
+
+
+func _on_particles_finished() -> void:
+	queue_free()

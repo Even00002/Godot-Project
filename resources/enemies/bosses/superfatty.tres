@@ -10,6 +10,9 @@
 [ext_resource type="AudioStream" uid="uid://di0kydyejchjm" path="res://assets/sound/punch-heavy_3.mp3" id="5_xmsor"]
 [ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="6_cp3en"]
 [ext_resource type="AudioStream" uid="uid://dnsvtf3jtwooh" path="res://assets/sound/swing_1.mp3" id="7_xmsor"]
+[ext_resource type="Texture2D" uid="uid://sdyet40pklhi" path="res://assets/textures/projectiles/zombie_spit.png" id="9_88alx"]
+[ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="9_drop"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="10_k64jy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ub7yk"]
 radius = 22.022715
@@ -19,6 +22,7 @@ script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 15
 meleeArea = SubResource("CircleShape2D_ub7yk")
+windup = 0.4
 attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
@@ -29,6 +33,7 @@ script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 15
 meleeArea = SubResource("CircleShape2D_ub7yk")
+windup = 0.4
 attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
@@ -39,9 +44,26 @@ script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 30
 meleeArea = SubResource("CircleShape2D_ub7yk")
+windup = 0.4
 attackDelay = 3.0
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_kfcrs"]
+script = ExtResource("10_k64jy")
+projectileSprite = ExtResource("9_88alx")
+projectileSpeed = 200
+projectileDamage = 20
+projectileCost = 0.0
+splashRadius = 3.0
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_xmsor"]
+script = ExtResource("1_bkmew")
+attackRanged = true
+rangedProjectile = SubResource("Resource_kfcrs")
+attackDelay = 1.0
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_d837k"]
@@ -57,8 +79,9 @@ radius = 35.0
 [resource]
 script = ExtResource("2_wrpuo")
 bossName = "Super Fatty"
-bossPattern = Array[ExtResource("1_bkmew")]([SubResource("Resource_exx4b"), SubResource("Resource_t2i6i"), SubResource("Resource_5ki8n")])
-patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_1", "attack_superfatty_2"])
+bossDrop = ExtResource("9_drop")
+bossPattern = Array[ExtResource("1_bkmew")]([SubResource("Resource_exx4b"), SubResource("Resource_t2i6i"), SubResource("Resource_5ki8n"), SubResource("Resource_xmsor")])
+patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_1", "attack_superfatty_2", "attack_superfatty_2"])
 parts = Array[Texture]([ExtResource("3_exx4b"), ExtResource("3_exx4b")])
 parts_pos = Array[Vector2]([Vector2(-330, -89.999985), Vector2(360, -100.000015)])
 enemyName = "Superfatty"

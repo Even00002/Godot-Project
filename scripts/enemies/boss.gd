@@ -3,6 +3,8 @@
 
 extends CharacterBody2D
 
+const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
+
 
 @onready var sprite = $Visual/Sprite
 @onready var attackZone = $AttackZone
@@ -28,6 +30,8 @@ var speed_factor: float = 1.0 # 0.5 = 50% speed, 0.25 = 25%, etc... Applied to m
 
 var can_attack: bool = true
 var is_attacking: bool = false
+var _winding_up: bool = false
+var _dead: bool = false
 
 
 func _ready() -> void:
@@ -45,7 +49,7 @@ func _physics_process(_delta: float) -> void:
 	if current_health <= 0:
 		die()
 	
-	if not is_attacking:
+	if not is_attacking and not _winding_up:
 		navigation()
 	#else:
 		#var dist_to_player = global_position.distance_to(player.global_position)
@@ -53,7 +57,8 @@ func _physics_process(_delta: float) -> void:
 		#navigation()
 		#else:
 		#	attack()
-	look_at(player.global_position)
+	if not _winding_up:
+		look_at(player.global_position)
 
 
 func navigation(): # Navigation AI
@@ -79,35 +84,72 @@ func navigation(): # Navigation AI
 
 
 func attack():
+	if not can_attack or _winding_up:
+		return
 	var c_attack = bossRes.bossPattern[current_attack]
+	var anim_name: String = bossRes.patternAnims[current_attack]
+	current_attack = (current_attack + 1) % len(bossRes.bossPattern)
+	can_attack = false
 	attackSpeed.wait_time = c_attack.attackDelay
-	if can_attack:
-		anim.play(bossRes.patternAnims[current_attack])
+	
+	if c_attack.attackMelee:
+		await _melee_attack(c_attack, anim_name)
+	else:
 		is_attacking = true
-		if c_attack.attackMelee:
-			sfx.stream = c_attack.attackSoundMiss[randi_range(0, (len(c_attack.attackSoundMiss) - 1))]
-			sfx.play()
-			#attackZone.get_child(0).shape = c_attack.meleeArea
-			#attackZone.get_child(0).position = c_attack.meleePos
-			var bodies = attackZone.get_overlapping_bodies()
-			print("BODIES = ", bodies)
-			for body in bodies:
-				if body.is_in_group("Player"):
-					body.damage(c_attack.meleeDamage)
-					sfx.stream = c_attack.attackSoundHit[randi_range(0, (len(c_attack.attackSoundHit) - 1))]
-					sfx.play()
-		elif c_attack.attackRanged:
+		anim.play(anim_name)
+		if c_attack.attackRanged:
 			var projectile = projectileScene.instantiate()
 			projectile.Spell = c_attack.rangedProjectile
-			get_parent().add_child(projectile)
-			projectile.Spell = c_attack.rangedProjectile
-			projectile.global_transform = global_transform
 			projectile.enemySpell = true
-		can_attack = false
-		attackSpeed.start()
-		current_attack += 1
-		if current_attack >= len(bossRes.bossPattern):
-			current_attack = 0
+			projectile.shooter = self
+			get_parent().add_child(projectile)
+			projectile.global_transform = global_transform
+	attackSpeed.start()
+
+
+## Annonce la zone, puis frappe exactement cette zone.
+func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
+	_winding_up = true # Le boss ne bouge et ne tourne plus : on peut esquiver.
+	
+	# Trajet du coup, lu dans l'animation (position de départ -> bras tendu).
+	var animation: Animation = anim.get_animation(anim_name)
+	var track := animation.find_track(^"AttackZone/Col:position", Animation.TYPE_VALUE)
+	var hit_delay: float = animation.track_get_key_time(track, 1)
+	
+	var marker := AttackMarker.new()
+	marker.from = animation.track_get_key_value(track, 0)
+	marker.to = animation.track_get_key_value(track, 1)
+	marker.radius = attackZone.get_node("Col").shape.radius
+	marker.z_index = 1 # Au-dessus du boss, sinon la zone est cachée.
+	add_child(marker)
+	marker.create_tween().tween_property(marker, "progress", 1.0, c_attack.windup + hit_delay)
+	_tint(Color(1.0, 0.55, 0.55))
+	
+	await get_tree().create_timer(c_attack.windup, false).timeout
+	_tint(Color.WHITE)
+	is_attacking = true
+	anim.play(anim_name)
+	_play_random(c_attack.attackSoundMiss)
+	
+	await get_tree().create_timer(hit_delay, false).timeout
+	var body: CollisionShape2D = player.get_node("Collider")
+	if marker.touches(body.global_position, body.shape.radius):
+		if player.damage(c_attack.meleeDamage):
+			_play_random(c_attack.attackSoundHit)
+	marker.queue_free()
+	_winding_up = false
+
+
+func _tint(color: Color) -> void:
+	$Visual/Sprite.modulate = color
+	parts.modulate = color
+
+
+func _play_random(sounds: Array) -> void:
+	if sounds.is_empty():
+		return
+	sfx.stream = sounds.pick_random()
+	sfx.play()
 
 
 func reload_sprite():
@@ -131,7 +173,11 @@ func damage(amount):
 
 
 func die():
+	if _dead:
+		return
+	_dead = true
 	player.add_xp(bossRes.enemyXp)
+	player.boss_reward(bossRes)
 	queue_free()
 
 
@@ -142,11 +188,3 @@ func _on_attack_speed_timeout() -> void:
 func _on_animation_animation_finished(anim_name: StringName) -> void:
 	if "attack_" in anim_name:
 		is_attacking = false
-
-
-func _on_attack_zone_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player") and is_attacking:
-		var c_attack = bossRes.bossPattern[current_attack]
-		body.damage(c_attack.meleeDamage)
-		sfx.stream = c_attack.attackSoundHit[randi_range(0, (len(c_attack.attackSoundHit) - 1))]
-		sfx.play()

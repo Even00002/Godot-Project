@@ -11,7 +11,9 @@ enum PLAYERSTATS {
 	max_mana,
 	mana_regen,
 	movement_speed,
-	melee_damage
+	melee_damage,
+	bonus_chain_targets,
+	bonus_splash_radius
 }
 
 enum OPERATORS {

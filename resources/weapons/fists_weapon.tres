@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bjm42sqjgota8"]
 
 [ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="1_8qgt7"]
+[ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="2_6a234"]
+[ext_resource type="AudioStream" uid="uid://c5yv2kovin4k8" path="res://assets/sound/punch-heavy_2.mp3" id="2_als1l"]
 [ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_ouqj3"]
+[ext_resource type="AudioStream" uid="uid://di0kydyejchjm" path="res://assets/sound/punch-heavy_3.mp3" id="4_7wwn4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_isiq3"]
 radius = 25.999998
@@ -14,7 +17,11 @@ weaponIcon = ExtResource("2_ouqj3")
 weaponAnim = "punch"
 weaponLSprite = ExtResource("2_ouqj3")
 weaponRSprite = ExtResource("2_ouqj3")
+soundHit = Array[AudioStream]([ExtResource("2_als1l")])
+soundMiss = Array[AudioStream]([ExtResource("2_6a234")])
+soundParry = Array[AudioStream]([ExtResource("4_7wwn4")])
 attackSpeed = 0.2
+parryWindow = 0.2
 damageZone = SubResource("CapsuleShape2D_isiq3")
 zoneOffset = Vector2(0, -22)
 metadata/_custom_type_script = "uid://drkpsk852cnoe"

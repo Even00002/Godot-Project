@@ -10,7 +10,7 @@ extends Resource
 
 
 # taken: Dictionary { Upgrade -> nombre de fois prise }
-func roll(count: int, taken: Dictionary) -> Array[Upgrade]:
+func roll(count: int, taken: Dictionary, rare_boost: float = 1.0) -> Array[Upgrade]:
 	var result: Array[Upgrade] = []
 	var available := _get_available(taken)
 	
@@ -18,7 +18,7 @@ func roll(count: int, taken: Dictionary) -> Array[Upgrade]:
 		var by_rarity := _group_by_rarity(available)
 		if by_rarity.is_empty():
 			break
-		var rarity := _pick_rarity(by_rarity)
+		var rarity := _pick_rarity(by_rarity, rare_boost)
 		var upgrade: Upgrade = by_rarity[rarity].pick_random()
 		result.append(upgrade)
 		available.erase(upgrade) # Pas de doublon dans ce tirage.
@@ -44,14 +44,15 @@ func _group_by_rarity(list: Array[Upgrade]) -> Dictionary:
 	return groups
 
 
-func _pick_rarity(by_rarity: Dictionary) -> int:
+## rare_boost > 1 favorise les raretés élevées.
+func _pick_rarity(by_rarity: Dictionary, rare_boost: float) -> int:
 	var total := 0.0
 	for rarity in by_rarity:
-		total += rarityWeights[rarity]
+		total += rarityWeights[rarity] * pow(rare_boost, rarity)
 	
 	var roll := randf() * total
 	for rarity in by_rarity:
-		roll -= rarityWeights[rarity]
+		roll -= rarityWeights[rarity] * pow(rare_boost, rarity)
 		if roll <= 0.0:
 			return rarity
 	return by_rarity.keys()[0] # Sécurité contre les erreurs d'arrondi.

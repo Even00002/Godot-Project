@@ -18,6 +18,7 @@ extends Resource
 @export var rangedProjectile: Projectile ## What does it throw at the player.
 
 @export_group("Global")
+@export var windup: float = 0.3 ## Melee warning time before the hit, so it can be parried.
 @export var attackDelay: float ## How much time does the enemy have to wait before attacking again.
 @export var attackSoundHit: Array[AudioStream]
 @export var attackSoundMiss: Array[AudioStream]

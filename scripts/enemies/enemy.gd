@@ -4,6 +4,9 @@
 extends CharacterBody2D
 
 
+@export var death_scene: PackedScene
+@export var death_scene_nogore: PackedScene
+
 @onready var sprite = $Visual/Sprite
 @onready var attackZone = $AttackZone
 @onready var attackSpeed = $AttackSpeed
@@ -24,6 +27,8 @@ var speed_factor: float = 1.0 # 0.5 = 50% speed, 0.25 = 25%, etc... Applied to m
 
 
 var can_attack: bool = true
+var _winding_up: bool = false
+var _dead: bool = false
 
 
 func _ready() -> void:
@@ -77,12 +82,8 @@ func attack():
 	attackSpeed.wait_time = enemyRes.enemyAttack.attackDelay
 	if can_attack:
 		if enemyRes.enemyAttack.attackMelee:
-			var bodies = attackZone.get_overlapping_bodies()
-			for body in bodies:
-				if body.is_in_group("Player"):
-					body.damage(enemyRes.enemyAttack.meleeDamage)
-					can_attack = false
-					attackSpeed.start()
+			if not _winding_up and _player_in_reach():
+				_melee_attack()
 		elif enemyRes.enemyAttack.attackRanged:
 			var projectile = projectileScene.instantiate()
 			projectile.Spell = enemyRes.enemyAttack.rangedProjectile
@@ -90,8 +91,26 @@ func attack():
 			projectile.Spell = enemyRes.enemyAttack.rangedProjectile
 			projectile.global_transform = global_transform
 			projectile.enemySpell = true
+			projectile.shooter = self
 			can_attack = false
 			attackSpeed.start()
+
+
+func _player_in_reach() -> bool:
+	return attackZone.get_overlapping_bodies().any(func(b): return b.is_in_group("Player"))
+
+
+func _melee_attack() -> void:
+	_winding_up = true
+	can_attack = false
+	sprite.modulate = Color(1.0, 0.55, 0.55) # Annonce du coup.
+	await get_tree().create_timer(enemyRes.enemyAttack.windup, false).timeout
+	sprite.modulate = Color.WHITE
+	_winding_up = false
+	for body in attackZone.get_overlapping_bodies():
+		if body.is_in_group("Player"):
+			body.damage(enemyRes.enemyAttack.meleeDamage)
+	attackSpeed.start()
 
 
 func reload_sprite():
@@ -112,6 +131,16 @@ func damage(amount):
 
 
 func die():
+	if _dead:
+		return
+	_dead = true
+	var death
+	if Settings.blood_enabled:
+		death = death_scene.instantiate()
+	else:
+		death = death_scene_nogore.instantiate()
+	get_parent().get_parent().add_child(death)
+	death.global_position = global_position
 	player.add_xp(enemyRes.enemyXp)
 	queue_free()
 

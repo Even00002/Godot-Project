@@ -71,7 +71,7 @@ func load_wave() -> bool:
 	
 	var number := current_wave_idx + 1
 	var last := gamemode.winWave# if gamemode.endless_enable else gamemode.waves.size()
-	if last >= 0 and number > last:
+	if (last >= 0 and number > last) or (not gamemode.endless_enable and number > gamemode.waves.size()):
 		win()
 		return false
 	
@@ -130,6 +130,13 @@ func _make_enemy(source: Enemy, number: int) -> Enemy:
 	res.enemyXp = roundi(res.enemyXp * gamemode.xpMultiplier)
 	res.enemyAttack = res.enemyAttack.duplicate()
 	res.enemyAttack.meleeDamage = roundi(res.enemyAttack.meleeDamage * gamemode.enemyDamageMultiplier)
+	if res is Boss:
+		var pattern: Array[EnemyAttack] = []
+		for attack in res.bossPattern:
+			var copy: EnemyAttack = attack.duplicate()
+			copy.meleeDamage = roundi(copy.meleeDamage * gamemode.enemyDamageMultiplier)
+			pattern.append(copy)
+		res.bossPattern = pattern
 	return res
 
 
@@ -146,6 +153,8 @@ func _add_boss(number: int) -> void:
 	#if pool.is_empty():
 	#	return
 	#var boss := _make_enemy(pool.pick_random(), number)
+	if pool.is_empty():
+		return
 	var boss := _make_enemy(pool.pick_random(), number)
 	#if gamemode.endless_bossPool.is_empty():
 	#	boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)

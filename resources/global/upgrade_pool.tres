@@ -6,9 +6,12 @@
 [ext_resource type="Resource" uid="uid://bsw1ifutuvjk6" path="res://resources/upgrades/basic/speed_common_upgrade.tres" id="4_84my4"]
 [ext_resource type="Resource" uid="uid://32vvpeamwaqe" path="res://resources/upgrades/basic/heal_common_upgrade.tres" id="5_bnbn4"]
 [ext_resource type="Resource" uid="uid://tftrvj53i6qd" path="res://resources/upgrades/basic/max_hp_common_upgrade.tres" id="6_018va"]
-[ext_resource type="Resource" uid="uid://dbeuxwffbuvvj" path="res://resources/upgrades/basic/strenght_common_upgrade.tres" id="7_rwgbi"]
+[ext_resource type="Resource" uid="uid://dbeuxwffbuvvj" path="res://resources/upgrades/basic/strength_common_upgrade.tres" id="7_rwgbi"]
+[ext_resource type="Resource" uid="uid://d02xkagqu36ti" path="res://resources/upgrades/spell_upgrades/hyperconductivity_upgrade.tres" id="8_018va"]
+[ext_resource type="Resource" uid="uid://jsyxbpw64l4e" path="res://resources/upgrades/spell_upgrades/flammable_upgrade.tres" id="9_rwgbi"]
+[ext_resource type="Resource" path="res://resources/upgrades/advanced/reflect_upgrade.tres" id="10_dvmlt"]
 
 [resource]
 script = ExtResource("1_jo372")
-upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi")])
+upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi"), ExtResource("8_018va"), ExtResource("9_rwgbi"), ExtResource("10_dvmlt")])
 metadata/_custom_type_script = "uid://h60w248e8mxv"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://d02xkagqu36ti"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1_c8shc"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_507jq"]
+[ext_resource type="Texture2D" uid="uid://dhticljn208ke" path="res://assets/textures/ui/card_arts/lightningball.png" id="3_507jq"]
+
+[sub_resource type="Resource" id="Resource_ub7yk"]
+script = ExtResource("2_507jq")
+targetStat = 6
+modValue = 1.0
+metadata/_custom_type_script = "uid://bugoictskvgmj"
+
+[resource]
+script = ExtResource("1_c8shc")
+upgradeName = "Hyperconductivity"
+upgradeDescription = "+1 Additionnal target for electric spells"
+upgradeRarity = 1
+upgradeIcon = ExtResource("3_507jq")
+upgradeEffects = Array[ExtResource("2_507jq")]([SubResource("Resource_ub7yk")])
+metadata/_custom_type_script = "uid://busq3meisu4q2"
