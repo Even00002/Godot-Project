@@ -1,37 +1,73 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cgk2w5n3xlw7s"]
 
-[ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="1_opt"]
+[ext_resource type="Script" uid="uid://c6pmkw4j1yxaf" path="res://scripts/ui/options_menu.gd" id="1_opt"]
+[ext_resource type="Texture2D" uid="uid://vl7u8dkyej1h" path="res://assets/textures/ui/buttons/toggle_off.png" id="2_0ejsc"]
+[ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="2_hb1yv"]
+[ext_resource type="Texture2D" uid="uid://b78qao3ywhk2d" path="res://assets/textures/ui/buttons/toggle_on.png" id="3_snsgv"]
+[ext_resource type="BitMap" uid="uid://mib0i537qepg" path="res://assets/textures/ui/buttons/toggle_mask.png" id="4_snsgv"]
+[ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="5_snsgv"]
+[ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="6_hb1yv"]
 
-[node name="OptionsMenu" type="Control"]
+[node name="OptionsMenu" type="Control" unique_id=1942679953]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_opt")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=275741712]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hb1yv")
 
-[node name="VBox" type="VBoxContainer" parent="Center"]
+[node name="Center" type="CenterContainer" parent="." unique_id=1080967878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=373072276]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="VolumeLabel" type="Label" parent="Center/VBox"]
+[node name="VolumeLabel" type="Label" parent="Center/VBox" unique_id=1581807760]
 layout_mode = 2
 text = "VOLUME"
 
-[node name="Volume" type="HSlider" parent="Center/VBox"]
+[node name="Volume" type="HSlider" parent="Center/VBox" unique_id=875151334]
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 
-[node name="Blood" type="CheckButton" parent="Center/VBox"]
+[node name="Blood" type="TextureButton" parent="Center/VBox" unique_id=1052439054]
 layout_mode = 2
-text = "BLOOD"
+toggle_mode = true
+texture_normal = ExtResource("2_0ejsc")
+texture_pressed = ExtResource("3_snsgv")
+texture_click_mask = ExtResource("4_snsgv")
 
-[node name="Back" type="Button" parent="Center/VBox"]
+[node name="Back" type="TextureButton" parent="Center/VBox" unique_id=778651251]
 layout_mode = 2
-text = "BACK"
+texture_normal = ExtResource("5_snsgv")
+texture_pressed = ExtResource("6_hb1yv")
+texture_hover = ExtResource("6_hb1yv")
+texture_focused = ExtResource("6_hb1yv")
+
+[node name="Label" type="Label" parent="Center/VBox/Back" unique_id=2091009830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DONE"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://bdqgvhku043c6"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d3tt5dvrnfrlb" path="res://assets/textures/projectiles/nuke.png" id="1_xekdd"]
+[ext_resource type="Texture2D" uid="uid://cf0ku6s0w78gg" path="res://assets/textures/ui/card_arts/fire_unique_card.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_uvpc6"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"nuke"
+upgradeName = "Nuke"
+upgradeDescription = "Fireball: slower, huge area, double damage."
+upgradeRarity = 4
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 1
+isAdvanced = true
+projectileTexture = ExtResource("1_xekdd")
+projectileTarget = 1

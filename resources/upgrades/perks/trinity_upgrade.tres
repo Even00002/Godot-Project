@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://brnycje18pea0"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bm0dr0qj3142f" path="res://assets/textures/ui/card_arts/special_card.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_64x3x"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"trinity"
+upgradeName = "Trinity"
+upgradeDescription = "Spells fire 3 balls: -33% damage, +20% mana."
+upgradeRarity = 3
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 1
+isAdvanced = true

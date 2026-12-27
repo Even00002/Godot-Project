@@ -29,20 +29,27 @@ var speed_factor: float = 1.0 # 0.5 = 50% speed, 0.25 = 25%, etc... Applied to m
 var can_attack: bool = true
 var _winding_up: bool = false
 var _dead: bool = false
+var stun_time: float = 0.0
 
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	wall_min_slide_angle = 0.0
 	reload_sprite()
 	current_health = enemyRes.enemyHealth
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# Health Check
-	attack()
-	
-	
 	if current_health <= 0:
 		die()
+		return
+	
+	if stun_time > 0.0:
+		stun_time -= delta
+		return
+	
+	attack()
 	
 	if enemyRes.enemyType == 0:
 		navigation()
@@ -58,6 +65,11 @@ func _physics_process(_delta: float) -> void:
 
 func navigation(): # Navigation AI
 	if not player:
+		return
+	
+	# Au contact, on s'arrête au lieu de pousser dans le joueur.
+	if enemyRes.enemyType == 0 and global_position.distance_to(player.global_position) <= $Col.shape.radius + 25.0:
+		velocity = Vector2.ZERO
 		return
 	
 	if enemyRes.enemyType == 0 or global_position.distance_to(player.global_position) > enemyRes.range_to_keep:
@@ -109,7 +121,8 @@ func _melee_attack() -> void:
 	_winding_up = false
 	for body in attackZone.get_overlapping_bodies():
 		if body.is_in_group("Player"):
-			body.damage(enemyRes.enemyAttack.meleeDamage)
+			if body.damage(enemyRes.enemyAttack.meleeDamage) and body.thorns > 0:
+				damage(body.thorns)
 	attackSpeed.start()
 
 
@@ -128,6 +141,12 @@ func show_damage(amount):
 func damage(amount):
 	current_health -= amount
 	show_damage(amount)
+	HitFlash.flash([sprite])
+
+
+func stun(duration: float) -> void:
+	stun_time = duration
+	HitFlash.flash([sprite], Color.YELLOW)
 
 
 func die():
@@ -141,6 +160,7 @@ func die():
 		death = death_scene_nogore.instantiate()
 	get_parent().get_parent().add_child(death)
 	death.global_position = global_position
+	player.on_kill()
 	player.add_xp(enemyRes.enemyXp)
 	queue_free()
 

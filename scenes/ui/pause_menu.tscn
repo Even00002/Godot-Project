@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dabf1of868v7k"]
 
 [ext_resource type="Script" uid="uid://cy8vufaf23umv" path="res://scripts/ui/pause_menu.gd" id="1_6tw0m"]
+[ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_f6eus"]
+[ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="3_8uki6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6tw0m"]
 font_size = 64
@@ -30,17 +32,62 @@ text = "PAUSED"
 label_settings = SubResource("LabelSettings_6tw0m")
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1341463132]
+[node name="Resume" type="TextureButton" parent="VBoxContainer" unique_id=1534057699]
 layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_f6eus")
+texture_pressed = ExtResource("3_8uki6")
+texture_hover = ExtResource("3_8uki6")
+texture_focused = ExtResource("3_8uki6")
+
+[node name="Label" type="Label" parent="VBoxContainer/Resume" unique_id=653246252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="BackToMenu" type="Button" parent="VBoxContainer" unique_id=485285005]
+[node name="BackToMenu" type="TextureButton" parent="VBoxContainer" unique_id=122955029]
 layout_mode = 2
-text = "BACK TO MAIN MENU"
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_f6eus")
+texture_pressed = ExtResource("3_8uki6")
+texture_hover = ExtResource("3_8uki6")
+texture_focused = ExtResource("3_8uki6")
 
-[node name="Quit" type="Button" parent="VBoxContainer" unique_id=709623944]
+[node name="Label" type="Label" parent="VBoxContainer/BackToMenu" unique_id=1000127364]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "QUIT TO MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="VBoxContainer" unique_id=1642196795]
 layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_f6eus")
+texture_pressed = ExtResource("3_8uki6")
+texture_hover = ExtResource("3_8uki6")
+texture_focused = ExtResource("3_8uki6")
+
+[node name="Label" type="Label" parent="VBoxContainer/Quit" unique_id=824916152]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "QUIT GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_pressed"]

@@ -135,6 +135,7 @@ func _make_enemy(source: Enemy, number: int) -> Enemy:
 		for attack in res.bossPattern:
 			var copy: EnemyAttack = attack.duplicate()
 			copy.meleeDamage = roundi(copy.meleeDamage * gamemode.enemyDamageMultiplier)
+			copy.damageMultiplier = gamemode.enemyDamageMultiplier
 			pattern.append(copy)
 		res.bossPattern = pattern
 	return res

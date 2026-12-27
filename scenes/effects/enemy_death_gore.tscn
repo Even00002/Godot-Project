@@ -2,21 +2,22 @@
 
 [ext_resource type="Script" uid="uid://jf2l3hb6d0pl" path="res://scripts/effects/enemy_death_gore.gd" id="1_nomtj"]
 [ext_resource type="AudioStream" uid="uid://e4cfakqnfqer" path="res://assets/sound/splat_0.mp3" id="1_x1exm"]
+[ext_resource type="Texture2D" uid="uid://cp78hk7hq0t2a" path="res://assets/textures/utils/gib.png" id="3_gtd1b"]
 
 [sub_resource type="Gradient" id="Gradient_rsamp"]
 offsets = PackedFloat32Array(0.8632075, 1)
 colors = PackedColorArray(0.5267932, 1.2153015e-06, 3.85046e-07, 1, 0.51, 0, 0, 0)
 
 [node name="EnemyDeath" type="Node2D" unique_id=1376843167]
-scale = Vector2(5, 5)
+z_index = -2
 script = ExtResource("1_nomtj")
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=41885537]
 stream = ExtResource("1_x1exm")
 
 [node name="Blood" type="CPUParticles2D" parent="." unique_id=461429108]
-emitting = false
 amount = 128
+texture = ExtResource("3_gtd1b")
 lifetime = 5.0
 one_shot = true
 explosiveness = 0.98
@@ -26,13 +27,14 @@ emission_sphere_radius = 1.0
 direction = Vector2(0, 0)
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_max = 50.0
-damping_min = 50.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+damping_min = 75.0
 damping_max = 100.0
 angle_min = -90.0
 angle_max = 90.0
-scale_amount_min = 5.0
-scale_amount_max = 7.5
+scale_amount_min = 0.1
+scale_amount_max = 0.5
 color_ramp = SubResource("Gradient_rsamp")
 
 [connection signal="finished" from="Blood" to="." method="_on_blood_finished"]

@@ -3,6 +3,9 @@
 
 extends CharacterBody2D
 
+
+@export var gameover_scene: PackedScene
+
 # Defines resources and scenes slots
 @export var upgrade_pool: UpgradePool ## The list of all possible upgrades.
 @export var upgradeList: Array[Upgrade] ## The currently unlocked upgrades.
@@ -24,6 +27,11 @@ var parry_reflects: bool = false ## Upgrade : la parade renvoie les projectiles.
 var can_parry: bool = true
 var _rewards: Array = [] ## Récompenses en attente : niveaux et armes.
 var _reward_open: bool = false
+
+var perks: Dictionary = {} ## perk -> nombre de fois pris.
+var spell_textures: Dictionary = {} ## Upgrade.SpellTarget -> texture.
+var thorns: int = 0 ## Dégâts renvoyés aux attaquants de mêlée.
+var _ghost_delay: float = 0.0
 
 # Defines variables
 @export var movement_speed = 100.0
@@ -57,6 +65,11 @@ var current_health = 100.0
 @export var hand_sprite: Texture
 
 # Defines scene paths
+@onready var playerSkin = $Visual/CharSprite
+@onready var playerEyes = $Visual/Eyes
+@onready var playerHairs = $Visual/Hairs
+@onready var playerHat = $Visual/Hat
+
 @onready var animNode = $Anim
 @onready var meleeZone = $MeleeArea
 @onready var spellSpawn = $SpellPoint
@@ -85,6 +98,9 @@ var is_attacking: bool = false # <--- AJOUT : suit l'état de l'animation d'atta
 
 
 func _ready() -> void:
+	# Vue de dessus : sans sol, on ne reste plus "accroché" aux ennemis.
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	wall_min_slide_angle = 0.0
 	set_weapon()
 	current_dash = max_dash
 	dashReloadTimer.wait_time = dash_reload
@@ -97,6 +113,10 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		_dash_timer -= delta
 		velocity = _dash_dir * dash_speed
+		_ghost_delay -= delta
+		if _ghost_delay <= 0.0:
+			_ghost_delay = 0.03
+			_spawn_ghost()
 		if _dash_timer <= 0.0:
 			is_dashing = false
 			# Only restore vulnerability if not currently in hurtCooldown
@@ -260,7 +280,7 @@ func punch(): # Melee attack.
 		var target_hit = targets[idx]
 	
 		if target_hit != null:
-			target_hit.damage(melee_damage + weapon.damageBonus) # Apply the damage to the nearest target.
+			target_hit.damage(roundi((melee_damage + weapon.damageBonus) * damage_multiplier())) # Apply the damage to the nearest target.
 			_play_weapon_sound(weapon.soundHit)
 		print(target_hit)
 
@@ -331,9 +351,15 @@ func damage(amount: int) -> bool:
 		_parry_feedback()
 		return false
 	current_health -= amount
+	check_health()
 	can_be_hurt = false
 	hurtCooldown.start()
 	return true
+
+
+func check_health():
+	if current_health <= 0:
+		game_over()
 
 
 func select_random_upgrade():
@@ -341,19 +367,89 @@ func select_random_upgrade():
 
 
 # Ranged attack.
-func cast_projectile(spell):
-	if current_mana >= spell.projectileCost: # Verify mana cost.
-		current_mana -= spell.projectileCost
-		spellCooldown.start()
-		can_cast_spell = false
-		
-		var proj = projectileBase.instantiate() # Instantiate a new projectile scene with the current loaded spell.
-		proj.Spell = spell
-		proj.bonus_chain = bonus_chain_targets
+func cast_projectile(spell: Projectile):
+	var cast: Projectile = spell.duplicate() # Les upgrades ne touchent pas au .tres.
+	var is_fire := cast.splashRadius > 0.0
+	var is_lightning := cast.chainTargets > 0
+	var element := Upgrade.SpellTarget.FIRE if is_fire else Upgrade.SpellTarget.LIGHTNING if is_lightning else Upgrade.SpellTarget.ICE
+	cast.projectileSprite = spell_textures.get(element, spell_textures.get(Upgrade.SpellTarget.ALL, cast.projectileSprite))
+	var angles: Array = [0.0]
+	var damage_factor := damage_multiplier()
+	
+	if perks.has(&"trinity"):
+		angles = [-12.0, 0.0, 12.0]
+		damage_factor *= 0.67
+		cast.projectileCost *= 1.2
+	if is_fire and perks.has(&"nuke"):
+		cast.projectileSpeed = roundi(cast.projectileSpeed * 0.6)
+		cast.splashRadius *= 3.0
+		damage_factor *= 2.0
+	if is_lightning:
+		damage_factor *= pow(0.75, perks.get(&"overload", 0))
+		cast.chainDamageFactor = minf(1.0, cast.chainDamageFactor + 0.1 * perks.get(&"conductor", 0))
+	
+	if current_mana < cast.projectileCost: # Verify mana cost.
+		return
+	current_mana -= cast.projectileCost
+	spellCooldown.start()
+	can_cast_spell = false
+	
+	for angle in angles:
+		var proj = projectileBase.instantiate()
+		proj.Spell = cast
+		proj.bonus_chain = bonus_chain_targets + perks.get(&"overload", 0)
 		proj.bonus_splash = bonus_splash_radius
+		proj.damage_factor = damage_factor
+		proj.stun_chance = 0.15 * perks.get(&"static_shock", 0) if is_lightning else 0.0
+		proj.freeze_level = perks.get(&"deep_freeze", 0)
 		get_parent().add_child(proj)
 		proj.global_transform = global_transform
 		proj.global_position = spellSpawn.global_position
+		proj.rotation += deg_to_rad(angle)
+
+
+func add_perk(perk: StringName) -> void:
+	perks[perk] = perks.get(perk, 0) + 1
+	if perk == &"blood_thirst":
+		health_regen *= 0.5
+	elif perk == &"thorns":
+		thorns += 10
+
+
+func game_over():
+	get_tree().change_scene_to_packed(gameover_scene)
+
+
+## Bonus de dégâts conditionnels.
+func damage_multiplier() -> float:
+	var bonus := 1.0
+	if current_health <= max_health * 0.2:
+		bonus += 0.5 * perks.get(&"last_stand", 0)
+	if velocity.length() < 1.0:
+		bonus += 0.25 * perks.get(&"focus", 0)
+	return bonus
+
+
+func on_kill() -> void:
+	current_health = minf(max_health, current_health + 2.0 * perks.get(&"blood_thirst", 0))
+
+
+## Image rémanente laissée pendant le dash.
+func _spawn_ghost() -> void:
+	var ghost: Node2D = $Visual.duplicate()
+	get_parent().add_child(ghost)
+	ghost.global_transform = $Visual.global_transform
+	ghost.z_index = -1
+	for sprite in ghost.get_children():
+		var mat := ShaderMaterial.new()
+		mat.shader = HitFlash.SHADER
+		mat.set_shader_parameter(&"flash_color", Color(0.4, 0.8, 1.0))
+		mat.set_shader_parameter(&"amount", 0.8)
+		sprite.material = mat
+	ghost.modulate.a = 0.5
+	var tween := ghost.create_tween()
+	tween.tween_property(ghost, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(ghost.queue_free)
 
 
 func _on_melee_cooldown_end() -> void:
@@ -383,6 +479,10 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			effect.modOperator,
 			effect.modValue
 			)
+	if upgrade.projectileTexture != null:
+		if upgrade.projectileTarget == Upgrade.SpellTarget.ALL:
+			spell_textures.clear()
+		spell_textures[upgrade.projectileTarget] = upgrade.projectileTexture
 	if upgrade.isAdvanced:
 		upgrade._apply_effect(self)
 	taken_upgrades[upgrade] = taken_upgrades.get(upgrade, 0) + 1

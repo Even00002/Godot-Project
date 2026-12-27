@@ -4,7 +4,7 @@
 extends Control
 
 @onready var volume_slider: HSlider = $Center/VBox/Volume
-@onready var blood_check: CheckButton = $Center/VBox/Blood
+@onready var blood_check: TextureButton = $Center/VBox/Blood
 
 
 func _ready() -> void:

@@ -35,7 +35,7 @@ const SETTINGS := [
 
 @onready var s_mode = $Selection/SelectedMode
 @onready var s_map = $Selection/SelectedMap
-@onready var confirm: Button = $Selection/Confirm
+@onready var confirm: TextureButton = $Selection/Confirm
 
 
 var current_mode: GameMode ## Copie modifiable du mode choisi.
@@ -61,6 +61,7 @@ func _add_button(parent: Node, text: String, icon: Texture2D, callback: Callable
 	var button := Button.new()
 	button.text = text
 	button.icon = icon
+	button.add_theme_constant_override("icon_max_width", 128)
 	button.pressed.connect(callback)
 	parent.add_child(button)
 

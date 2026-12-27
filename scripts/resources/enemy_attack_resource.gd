@@ -22,3 +22,9 @@ extends Resource
 @export var attackDelay: float ## How much time does the enemy have to wait before attacking again.
 @export var attackSoundHit: Array[AudioStream]
 @export var attackSoundMiss: Array[AudioStream]
+
+@export_group("Advanced")
+@export var abilities: Array[AttackAbility] ## Custom attacks. If not empty, replaces melee/ranged.
+@export var triggerRange: float = 0.0 ## Distance at which the attack starts. 0 = automatic.
+
+var damageMultiplier: float = 1.0 ## Réglé par la difficulté (game_logic).

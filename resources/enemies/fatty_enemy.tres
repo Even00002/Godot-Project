@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://5xgj0bayyk1t"]
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_5s0sj"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_j6f5e"]
 [ext_resource type="Texture2D" uid="uid://ddxbcfsccq25m" path="res://assets/textures/enemies/Assets_finale_Zombie_lourd.png" id="2_5s0sj"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_b8w7r"]
 

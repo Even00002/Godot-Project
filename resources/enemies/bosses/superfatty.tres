@@ -6,12 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://bmf2ganrj5ewm" path="res://assets/sound/punch-heavy_0.mp3" id="2_x17p6"]
 [ext_resource type="Texture2D" uid="uid://c3a7apr83b18u" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_arms.png" id="3_exx4b"]
 [ext_resource type="AudioStream" uid="uid://d2ht8gijqrkmj" path="res://assets/sound/punch-heavy_1.mp3" id="3_lmu0d"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_nlxbk"]
 [ext_resource type="AudioStream" uid="uid://c5yv2kovin4k8" path="res://assets/sound/punch-heavy_2.mp3" id="4_cp3en"]
 [ext_resource type="AudioStream" uid="uid://di0kydyejchjm" path="res://assets/sound/punch-heavy_3.mp3" id="5_xmsor"]
 [ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="6_cp3en"]
 [ext_resource type="AudioStream" uid="uid://dnsvtf3jtwooh" path="res://assets/sound/swing_1.mp3" id="7_xmsor"]
-[ext_resource type="Texture2D" uid="uid://sdyet40pklhi" path="res://assets/textures/projectiles/zombie_spit.png" id="9_88alx"]
 [ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="9_drop"]
+[ext_resource type="Texture2D" uid="uid://dlnmqpqpt7lat" path="res://assets/textures/projectiles/boulder.png" id="10_k2ix1"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="10_k64jy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ub7yk"]
@@ -52,7 +53,7 @@ metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_kfcrs"]
 script = ExtResource("10_k64jy")
-projectileSprite = ExtResource("9_88alx")
+projectileSprite = ExtResource("10_k2ix1")
 projectileSpeed = 200
 projectileDamage = 20
 projectileCost = 0.0

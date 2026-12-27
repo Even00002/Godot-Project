@@ -16,6 +16,9 @@ const SplashEffect := preload("res://scripts/splash_effect.gd")
 var shooter: Node2D = null ## Ennemi qui a tiré (pour le renvoi).
 var bonus_chain: int = 0 ## Bonus du joueur (upgrades).
 var bonus_splash: float = 0.0
+var damage_factor: float = 1.0
+var stun_chance: float = 0.0
+var freeze_level: int = 0
 
 var _damage: float
 var _chains: int = 0
@@ -29,7 +32,7 @@ func _ready() -> void:
 		add_trail(Spell.trailParticles.instantiate())
 	
 	projSprite.texture = Spell.projectileSprite
-	_damage = Spell.projectileDamage
+	_damage = Spell.projectileDamage * damage_factor
 	if Spell.chainTargets > 0:
 		_chains = Spell.chainTargets + bonus_chain
 	get_tree().create_timer(LIFETIME, false).timeout.connect(queue_free)
@@ -53,6 +56,10 @@ func proj_impact():
 		var impact = Spell.projectileEffect.instantiate()
 		get_parent().add_child(impact)
 		impact.global_position = global_position
+		if freeze_level > 0 and "effect" in impact:
+			impact.effect = impact.effect.duplicate()
+			impact.effect.eff_value *= pow(0.7, freeze_level)
+			impact.effect.eff_duration += freeze_level
 		impact.explode()
 
 
@@ -103,6 +110,8 @@ func _hit_enemy(enemy: Node2D) -> void:
 		return
 	_hit.append(enemy)
 	enemy.damage(roundi(_damage))
+	if randf() < stun_chance:
+		enemy.stun(1.0)
 	_splash(enemy)
 	call_deferred("proj_impact")
 	

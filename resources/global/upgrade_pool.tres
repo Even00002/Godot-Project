@@ -9,9 +9,18 @@
 [ext_resource type="Resource" uid="uid://dbeuxwffbuvvj" path="res://resources/upgrades/basic/strength_common_upgrade.tres" id="7_rwgbi"]
 [ext_resource type="Resource" uid="uid://d02xkagqu36ti" path="res://resources/upgrades/spell_upgrades/hyperconductivity_upgrade.tres" id="8_018va"]
 [ext_resource type="Resource" uid="uid://jsyxbpw64l4e" path="res://resources/upgrades/spell_upgrades/flammable_upgrade.tres" id="9_rwgbi"]
-[ext_resource type="Resource" path="res://resources/upgrades/advanced/reflect_upgrade.tres" id="10_dvmlt"]
+[ext_resource type="Resource" uid="uid://cfkhqnglqq5r2" path="res://resources/upgrades/advanced/reflect_upgrade.tres" id="10_dvmlt"]
+[ext_resource type="Resource" uid="uid://brnycje18pea0" path="res://resources/upgrades/perks/trinity_upgrade.tres" id="p0"]
+[ext_resource type="Resource" uid="uid://bdqgvhku043c6" path="res://resources/upgrades/perks/nuke_upgrade.tres" id="p1"]
+[ext_resource type="Resource" uid="uid://cxrsj43ymxd17" path="res://resources/upgrades/perks/conductor_upgrade.tres" id="p2"]
+[ext_resource type="Resource" uid="uid://c5jo3gcioxwfx" path="res://resources/upgrades/perks/static_shock_upgrade.tres" id="p4"]
+[ext_resource type="Resource" uid="uid://rjgqbi7eligy" path="res://resources/upgrades/perks/deep_freeze_upgrade.tres" id="p5"]
+[ext_resource type="Resource" uid="uid://phcr0jsbdjgy" path="res://resources/upgrades/perks/blood_thirst_upgrade.tres" id="p6"]
+[ext_resource type="Resource" uid="uid://js3letx8llqg" path="res://resources/upgrades/perks/thorns_upgrade.tres" id="p7"]
+[ext_resource type="Resource" uid="uid://c1sb16ryrd74w" path="res://resources/upgrades/perks/last_stand_upgrade.tres" id="p8"]
+[ext_resource type="Resource" uid="uid://dlturxggmy27b" path="res://resources/upgrades/perks/focus_upgrade.tres" id="p9"]
 
 [resource]
 script = ExtResource("1_jo372")
-upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi"), ExtResource("8_018va"), ExtResource("9_rwgbi"), ExtResource("10_dvmlt")])
+upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi"), ExtResource("8_018va"), ExtResource("9_rwgbi"), ExtResource("10_dvmlt"), ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9")])
 metadata/_custom_type_script = "uid://h60w248e8mxv"

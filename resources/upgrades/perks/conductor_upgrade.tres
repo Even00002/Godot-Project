@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://cxrsj43ymxd17"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dhticljn208ke" path="res://assets/textures/ui/card_arts/lightningball.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_5c4no"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"conductor"
+upgradeName = "Conductor"
+upgradeDescription = "Lightning loses less damage per bounce."
+upgradeRarity = 1
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 2
+isAdvanced = true

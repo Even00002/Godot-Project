@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://phcr0jsbdjgy"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dgskopreew5iw" path="res://assets/textures/ui/card_arts/player_card.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_7u3og"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"blood_thirst"
+upgradeName = "Blood Thirst"
+upgradeDescription = "+2 HP per kill, passive regen halved."
+upgradeRarity = 2
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 1
+isAdvanced = true

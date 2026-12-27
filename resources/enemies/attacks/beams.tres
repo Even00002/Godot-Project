@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://cyog541f4x5x3"]
+
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_cbik3"]
+[ext_resource type="Script" uid="uid://dda0m7qu7fka" path="res://scripts/resources/abilities/beam_ability.gd" id="2"]
+
+[sub_resource type="Resource" id="a"]
+script = ExtResource("2")
+anglePerRepeat = 45.0
+repeat = 2
+
+[resource]
+script = ExtResource("1")
+attackDelay = 2.5
+abilities = Array[ExtResource("1_cbik3")]([SubResource("a")])

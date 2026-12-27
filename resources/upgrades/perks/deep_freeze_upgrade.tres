@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://rjgqbi7eligy"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cib2ir78tx0fe" path="res://assets/textures/ui/card_arts/iceball.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_w005x"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"deep_freeze"
+upgradeName = "Deep Freeze"
+upgradeDescription = "Stronger and longer slow."
+upgradeRarity = 1
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 3
+isAdvanced = true

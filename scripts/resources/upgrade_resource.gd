@@ -17,3 +17,8 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 ## Leave empty if your effect is determined by a function. Then, write it in a subclass.
 
 @export var isAdvanced: bool = false
+
+@export_group("Projectile Look", "projectile")
+enum SpellTarget { ALL, FIRE, ICE, LIGHTNING }
+@export var projectileTexture: Texture ## Replaces the texture of the targeted spell(s).
+@export var projectileTarget: SpellTarget = SpellTarget.ALL

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://rfbjys7oeuby"]
+
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_6nv64"]
+[ext_resource type="Script" uid="uid://dft77ir6rm8hk" path="res://scripts/resources/abilities/summon_ability.gd" id="2"]
+[ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="3"]
+
+[sub_resource type="Resource" id="a"]
+script = ExtResource("2")
+enemy = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+attackDelay = 2.5
+abilities = Array[ExtResource("1_6nv64")]([SubResource("a")])

@@ -32,16 +32,27 @@ var can_attack: bool = true
 var is_attacking: bool = false
 var _winding_up: bool = false
 var _dead: bool = false
+var stun_time: float = 0.0
+var locks: int = 0 ## Capacités en cours qui immobilisent le boss.
+var minions: Array = []
+var _casting: bool = false
 
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	wall_min_slide_angle = 0.0
+	add_to_group(&"Bosses") # Pour la barre de vie.
 	reload_sprite()
 	current_health = bossRes.enemyHealth
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if stun_time > 0.0 and current_health > 0:
+		stun_time -= delta
+		return
+	
 	# Health Check
-	if global_position.distance_to(player.global_position) < 100:
+	if global_position.distance_to(player.global_position) <= _reach(_next_attack()):
 		attack()
 	
 	
@@ -49,7 +60,7 @@ func _physics_process(_delta: float) -> void:
 	if current_health <= 0:
 		die()
 	
-	if not is_attacking and not _winding_up:
+	if not is_attacking and not _winding_up and locks == 0:
 		navigation()
 	#else:
 		#var dist_to_player = global_position.distance_to(player.global_position)
@@ -57,12 +68,34 @@ func _physics_process(_delta: float) -> void:
 		#navigation()
 		#else:
 		#	attack()
-	if not _winding_up:
+	if not _winding_up and locks == 0:
 		look_at(player.global_position)
+
+
+func _next_attack() -> EnemyAttack:
+	return bossRes.bossPattern[current_attack]
+
+
+## Distance à laquelle le boss peut lancer l'attaque.
+func _reach(attack_data: EnemyAttack) -> float:
+	if attack_data.triggerRange > 0.0:
+		return attack_data.triggerRange
+	if not attack_data.abilities.is_empty():
+		return 600.0
+	if attack_data.attackMelee:
+		return 100.0
+	return attack_data.rangedDistance
 
 
 func navigation(): # Navigation AI
 	if not player:
+		return
+	
+	# Attaque à distance à venir : inutile d'approcher plus que sa portée.
+	var next := _next_attack()
+	var is_melee := next.attackMelee and next.abilities.is_empty()
+	if not is_melee and global_position.distance_to(player.global_position) <= _reach(next) - 10.0:
+		velocity = Vector2.ZERO
 		return
 	
 #if bossRes.enemyType == 0 or global_position.distance_to(player.global_position) > bossRes.range_to_keep:
@@ -72,7 +105,7 @@ func navigation(): # Navigation AI
 	#	var desired_spot := player.global_position + away_dir * bossRes.range_to_keep
 	#	navAgent.target_position = desired_spot
 	
-	if navAgent.is_navigation_finished():
+	if navAgent.is_navigation_finished() or global_position.distance_to(player.global_position) <= $Col.shape.radius + 25.0:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -84,27 +117,50 @@ func navigation(): # Navigation AI
 
 
 func attack():
-	if not can_attack or _winding_up:
+	if not can_attack or _winding_up or _casting or locks > 0:
 		return
 	var c_attack = bossRes.bossPattern[current_attack]
-	var anim_name: String = bossRes.patternAnims[current_attack]
+	var anim_name: String = bossRes.patternAnims[current_attack] if current_attack < bossRes.patternAnims.size() else ""
 	current_attack = (current_attack + 1) % len(bossRes.bossPattern)
 	can_attack = false
 	attackSpeed.wait_time = c_attack.attackDelay
 	
-	if c_attack.attackMelee:
+	if not c_attack.abilities.is_empty():
+		await _cast_abilities(c_attack, anim_name)
+	elif c_attack.attackMelee:
 		await _melee_attack(c_attack, anim_name)
 	else:
+		if anim.has_animation(anim_name):
+			is_attacking = true
+			anim.play(anim_name)
+		if c_attack.attackRanged:
+			shoot(c_attack.rangedProjectile, global_rotation)
+	attackSpeed.start()
+
+
+func shoot(data: Projectile, angle: float) -> void:
+	var projectile = projectileScene.instantiate()
+	projectile.Spell = data
+	projectile.enemySpell = true
+	projectile.shooter = self
+	get_parent().get_parent().add_child(projectile) # Hors de "Enemies" : ne compte pas dans la vague.
+	projectile.global_position = global_position
+	projectile.rotation = angle
+
+
+func _cast_abilities(c_attack: EnemyAttack, anim_name: String) -> void:
+	_casting = true
+	if anim.has_animation(anim_name):
 		is_attacking = true
 		anim.play(anim_name)
-		if c_attack.attackRanged:
-			var projectile = projectileScene.instantiate()
-			projectile.Spell = c_attack.rangedProjectile
-			projectile.enemySpell = true
-			projectile.shooter = self
-			get_parent().add_child(projectile)
-			projectile.global_transform = global_transform
-	attackSpeed.start()
+	for ability in c_attack.abilities:
+		if ability == null:
+			continue
+		if ability.waitForEnd:
+			await ability.cast(self, c_attack.damageMultiplier)
+		else:
+			ability.cast(self, c_attack.damageMultiplier)
+	_casting = false
 
 
 ## Annonce la zone, puis frappe exactement cette zone.
@@ -112,6 +168,10 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	_winding_up = true # Le boss ne bouge et ne tourne plus : on peut esquiver.
 	
 	# Trajet du coup, lu dans l'animation (position de départ -> bras tendu).
+	if not anim.has_animation(anim_name):
+		push_warning("Attaque de mêlée sans animation : ignorée.")
+		_winding_up = false
+		return
 	var animation: Animation = anim.get_animation(anim_name)
 	var track := animation.find_track(^"AttackZone/Col:position", Animation.TYPE_VALUE)
 	var hit_delay: float = animation.track_get_key_time(track, 1)
@@ -135,6 +195,8 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	var body: CollisionShape2D = player.get_node("Collider")
 	if marker.touches(body.global_position, body.shape.radius):
 		if player.damage(c_attack.meleeDamage):
+			if player.thorns > 0:
+				damage(player.thorns)
 			_play_random(c_attack.attackSoundHit)
 	marker.queue_free()
 	_winding_up = false
@@ -170,12 +232,19 @@ func show_damage(amount):
 func damage(amount):
 	current_health -= amount
 	show_damage(amount)
+	HitFlash.flash([sprite] + parts.get_children())
+
+
+func stun(duration: float) -> void:
+	stun_time = duration * 0.5 # Les boss résistent mieux.
+	HitFlash.flash([sprite] + parts.get_children(), Color.YELLOW)
 
 
 func die():
 	if _dead:
 		return
 	_dead = true
+	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
 	player.boss_reward(bossRes)
 	queue_free()

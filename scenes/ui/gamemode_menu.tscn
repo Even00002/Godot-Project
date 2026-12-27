@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://r8mdcc1xjaaf" path="res://scenes/main.tscn" id="2_amrk5"]
 [ext_resource type="Script" uid="uid://do46igarr1rqo" path="res://scripts/resources/level_select_resource.gd" id="2_qbn5q"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_776de"]
-[ext_resource type="Texture2D" uid="uid://dfh4rh5upg0my" path="res://icon.svg" id="3_nwsa3"]
 [ext_resource type="PackedScene" uid="uid://bfx5qcklkoa71" path="res://scenes/levels/level1.tscn" id="3_s4tls"]
 [ext_resource type="Script" uid="uid://d034yai68ox78" path="res://scripts/resources/wave_resource.gd" id="4_0dyxj"]
+[ext_resource type="Texture2D" uid="uid://g3huhl5n3yhe" path="res://assets/textures/ui/gamemodes/classic.png" id="5_d837k"]
 [ext_resource type="PackedScene" uid="uid://mlyrhpxmldtk" path="res://scenes/levels/level2.tscn" id="5_sqhv5"]
 [ext_resource type="Script" uid="uid://cphjw7v820jv7" path="res://scripts/resources/wave_enemies_resource.gd" id="6_776de"]
 [ext_resource type="Resource" uid="uid://cnern5jjc1642" path="res://resources/enemies/walker_enemy.tres" id="7_0dyxj"]
@@ -15,6 +15,13 @@
 [ext_resource type="Resource" uid="uid://5xgj0bayyk1t" path="res://resources/enemies/fatty_enemy.tres" id="10_clrfx"]
 [ext_resource type="Resource" uid="uid://775jx53y7nrg" path="res://resources/enemies/spitter_enemy.tres" id="11_pv66r"]
 [ext_resource type="Resource" uid="uid://ct2qhh55glk4b" path="res://resources/enemies/bosses/superfatty.tres" id="12_dc8lt"]
+[ext_resource type="Texture2D" uid="uid://hxv4jv0l7glx" path="res://assets/textures/ui/gamemodes/endless.png" id="13_td0cv"]
+[ext_resource type="Texture2D" uid="uid://1gxot2qc8b5g" path="res://assets/textures/ui/gamemodes/custom.png" id="14_1kxcp"]
+[ext_resource type="Texture2D" uid="uid://ber01246rihnb" path="res://assets/textures/ui/maps/fields_placeholder.png" id="16_def4u"]
+[ext_resource type="Texture2D" uid="uid://bh1fvcp2avqvg" path="res://assets/textures/ui/maps/ruins_placeholder.png" id="18_def4u"]
+[ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="19_krlu1"]
+[ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="20_2w2q5"]
+[ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="20_x4nws"]
 
 [sub_resource type="Resource" id="Resource_0dyxj"]
 script = ExtResource("6_776de")
@@ -72,7 +79,7 @@ metadata/_custom_type_script = "uid://d034yai68ox78"
 [sub_resource type="Resource" id="Resource_sqhv5"]
 script = ExtResource("2_4hfxn")
 modeName = "Classic"
-modeIcon = ExtResource("3_nwsa3")
+modeIcon = ExtResource("5_d837k")
 buttonName = "Classic"
 locked = true
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2"), SubResource("Resource_dc8lt")])
@@ -82,7 +89,7 @@ metadata/_custom_type_script = "uid://6fvvde87ymfu"
 [sub_resource type="Resource" id="Resource_endls"]
 script = ExtResource("2_4hfxn")
 modeName = "Endless"
-modeIcon = ExtResource("3_nwsa3")
+modeIcon = ExtResource("13_td0cv")
 buttonName = "Endless"
 endless_enable = true
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
@@ -93,7 +100,7 @@ metadata/_custom_type_script = "uid://6fvvde87ymfu"
 [sub_resource type="Resource" id="Resource_custm"]
 script = ExtResource("2_4hfxn")
 modeName = "Custom"
-modeIcon = ExtResource("3_nwsa3")
+modeIcon = ExtResource("14_1kxcp")
 buttonName = "Custom"
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
 endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt")])
@@ -105,7 +112,7 @@ metadata/_custom_type_script = "uid://6fvvde87ymfu"
 [sub_resource type="Resource" id="Resource_1lbkw"]
 script = ExtResource("2_qbn5q")
 levelName = "Fields"
-levelIcon = ExtResource("3_nwsa3")
+levelIcon = ExtResource("16_def4u")
 buttonName = "Fields"
 levelScene = ExtResource("3_s4tls")
 metadata/_custom_type_script = "uid://do46igarr1rqo"
@@ -113,7 +120,7 @@ metadata/_custom_type_script = "uid://do46igarr1rqo"
 [sub_resource type="Resource" id="Resource_qbn5q"]
 script = ExtResource("2_qbn5q")
 levelName = "Ruins"
-levelIcon = ExtResource("3_nwsa3")
+levelIcon = ExtResource("18_def4u")
 buttonName = "Ruins"
 levelScene = ExtResource("5_sqhv5")
 metadata/_custom_type_script = "uid://do46igarr1rqo"
@@ -131,12 +138,14 @@ gamemodeList = Array[ExtResource("2_4hfxn")]([SubResource("Resource_sqhv5"), Sub
 mapList = Array[ExtResource("2_qbn5q")]([SubResource("Resource_1lbkw"), SubResource("Resource_qbn5q")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=224693831]
+modulate = Color(0.38422897, 0.38422897, 0.38422894, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("20_x4nws")
 
 [node name="Tabs" type="HBoxContainer" parent="." unique_id=1783917385]
 layout_mode = 1
@@ -176,10 +185,23 @@ layout_mode = 2
 [node name="SelectedMap" type="Label" parent="Selection" unique_id=961424384]
 layout_mode = 2
 
-[node name="Confirm" type="Button" parent="Selection" unique_id=1486014394]
+[node name="Confirm" type="TextureButton" parent="Selection" unique_id=1845605748]
 layout_mode = 2
-text = "Confirm
-"
+texture_normal = ExtResource("19_krlu1")
+texture_pressed = ExtResource("20_2w2q5")
+texture_hover = ExtResource("20_2w2q5")
+texture_focused = ExtResource("20_2w2q5")
+
+[node name="Label" type="Label" parent="Selection/Confirm" unique_id=480566894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONFIRM"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Maps" type="VBoxContainer" parent="." unique_id=1452175567]
 layout_mode = 1
