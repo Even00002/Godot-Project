@@ -4,10 +4,10 @@
 extends CharacterBody2D
 
 const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
+const CHASE_TIME := 3.0 ## Poursuite avant de pouvoir relancer la même attaque.
 
 
 @onready var sprite = $Visual/Sprite
-@onready var attackZone = $AttackZone
 @onready var attackSpeed = $AttackSpeed
 @onready var anim = $Animation
 @onready var parts = $Visual/Parts
@@ -36,6 +36,8 @@ var stun_time: float = 0.0
 var locks: int = 0 ## Capacités en cours qui immobilisent le boss.
 var minions: Array = []
 var _casting: bool = false
+var _last_attack: int = -1
+var _chase_time: float = 0.0 ## Temps passé sans attaque disponible.
 
 
 func _ready() -> void:
@@ -52,8 +54,14 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	# Health Check
-	if global_position.distance_to(player.global_position) <= _reach(_next_attack()):
-		attack()
+	if _can_start_attack():
+		var picked := _pick_attack()
+		if picked >= 0:
+			current_attack = picked
+			_chase_time = 0.0
+			attack()
+		else:
+			_chase_time += delta
 	
 	
 	
@@ -70,6 +78,26 @@ func _physics_process(delta: float) -> void:
 		#	attack()
 	if not _winding_up and locks == 0:
 		look_at(player.global_position)
+
+
+## On attend la fin de l'animation : la couper laisserait des sprites déformés.
+func _can_start_attack() -> bool:
+	return can_attack and not is_attacking and not _winding_up and not _casting and locks == 0
+
+
+## Prochaine attaque à portée, dans l'ordre du pattern (-1 : aucune).
+## Un saut ne relance pas la dernière attaque avant CHASE_TIME, pour éviter de tirer en boucle.
+func _pick_attack() -> int:
+	var distance := global_position.distance_to(player.global_position)
+	var count := bossRes.bossPattern.size()
+	for offset in count:
+		var idx := (current_attack + offset) % count
+		if distance > _reach(bossRes.bossPattern[idx]):
+			continue
+		if offset > 0 and idx == _last_attack and _chase_time < CHASE_TIME:
+			continue
+		return idx
+	return -1
 
 
 func _next_attack() -> EnemyAttack:
@@ -117,13 +145,13 @@ func navigation(): # Navigation AI
 
 
 func attack():
-	if not can_attack or _winding_up or _casting or locks > 0:
+	if not _can_start_attack():
 		return
 	var c_attack = bossRes.bossPattern[current_attack]
 	var anim_name: String = bossRes.patternAnims[current_attack] if current_attack < bossRes.patternAnims.size() else ""
+	_last_attack = current_attack
 	current_attack = (current_attack + 1) % len(bossRes.bossPattern)
 	can_attack = false
-	attackSpeed.wait_time = c_attack.attackDelay
 	
 	if not c_attack.abilities.is_empty():
 		await _cast_abilities(c_attack, anim_name)
@@ -135,7 +163,10 @@ func attack():
 			anim.play(anim_name)
 		if c_attack.attackRanged:
 			shoot(c_attack.rangedProjectile, global_rotation)
-	attackSpeed.start()
+	if c_attack.attackDelay > 0.0:
+		attackSpeed.start(c_attack.attackDelay)
+	else: # Un Timer refuse une durée nulle.
+		can_attack = true
 
 
 func shoot(data: Projectile, angle: float) -> void:
@@ -179,7 +210,7 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	var marker := AttackMarker.new()
 	marker.from = animation.track_get_key_value(track, 0)
 	marker.to = animation.track_get_key_value(track, 1)
-	marker.radius = attackZone.get_node("Col").shape.radius
+	marker.radius = c_attack.meleeRadius
 	marker.z_index = 1 # Au-dessus du boss, sinon la zone est cachée.
 	add_child(marker)
 	marker.create_tween().tween_property(marker, "progress", 1.0, c_attack.windup + hit_delay)

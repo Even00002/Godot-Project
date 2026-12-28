@@ -15,14 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://dlnmqpqpt7lat" path="res://assets/textures/projectiles/boulder.png" id="10_k2ix1"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="10_k64jy"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ub7yk"]
-radius = 22.022715
-
 [sub_resource type="Resource" id="Resource_exx4b"]
 script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 15
-meleeArea = SubResource("CircleShape2D_ub7yk")
 windup = 0.4
 attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
@@ -33,7 +29,6 @@ metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 15
-meleeArea = SubResource("CircleShape2D_ub7yk")
 windup = 0.4
 attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
@@ -44,7 +39,6 @@ metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 script = ExtResource("1_bkmew")
 attackMelee = true
 meleeDamage = 30
-meleeArea = SubResource("CircleShape2D_ub7yk")
 windup = 0.4
 attackDelay = 3.0
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])

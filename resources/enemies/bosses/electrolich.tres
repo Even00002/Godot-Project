@@ -35,15 +35,12 @@ attackSoundMiss = Array[AudioStream]([ExtResource("5_gsx4r"), ExtResource("6_jwc
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_4heuk")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_uq4kr"]
-radius = 128.19
-
 [sub_resource type="Resource" id="Resource_7a4vq"]
 script = ExtResource("2_ldlfw")
 attackMelee = true
 meleeDamage = 30
 meleeRange = 1000
-meleeArea = SubResource("CircleShape2D_uq4kr")
+meleeRadius = 85.0
 attackSoundMiss = Array[AudioStream]([ExtResource("5_kak45")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 

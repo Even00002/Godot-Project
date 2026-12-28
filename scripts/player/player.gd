@@ -33,6 +33,10 @@ var spell_textures: Dictionary = {} ## Upgrade.SpellTarget -> texture.
 var thorns: int = 0 ## Dégâts renvoyés aux attaquants de mêlée.
 var _ghost_delay: float = 0.0
 
+const AUTO_AIM_RANGE := 500.0
+var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
+var touch_aim: Vector2 = Vector2.ZERO ## Direction visée au doigt (ZERO : visée automatique).
+
 # Defines variables
 @export var movement_speed = 100.0
 @export var melee_damage = 10.0
@@ -140,39 +144,67 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	look_at(get_global_mouse_position())
+	look_at(_aim_point())
 	anims()
 	_inputs(direction)
 
 
+func _just_pressed(action: StringName) -> bool:
+	if touch_actions.has(action):
+		if not touch_actions[action]:
+			touch_actions.erase(action)
+		return true
+	return Input.is_action_just_pressed(action)
+
+
+## La souris, ou au tactile : le doigt, puis l'ennemi le plus proche, puis la direction de marche.
+func _aim_point() -> Vector2:
+	if not Settings.touch_controls:
+		return get_global_mouse_position()
+	if touch_aim != Vector2.ZERO:
+		return global_position + touch_aim * 100.0
+	var best: Node2D = null
+	var best_dist := AUTO_AIM_RANGE
+	for enemy in get_tree().get_nodes_in_group("Enemies"):
+		var dist := global_position.distance_to(enemy.global_position)
+		if dist < best_dist:
+			best = enemy
+			best_dist = dist
+	if best != null:
+		return best.global_position
+	if velocity.length() > 1.0:
+		return global_position + velocity
+	return global_position + global_transform.x * 100.0
+
+
 func _inputs(move_dir: Vector2) -> void:
-	if Input.is_action_just_pressed("dash"):
+	if _just_pressed("dash"):
 		if current_dash > 0 and not is_dashing:
 			start_dash(move_dir)
 
-	if Input.is_action_just_pressed("melee_attack"):
+	if _just_pressed("melee_attack"):
 		if can_melee:
 			_play_weapon_sound(weapon.soundMiss)
 			punch()
 	
-	if Input.is_action_just_pressed("parry") and can_parry:
+	if _just_pressed("parry") and can_parry:
 		parry()
 	
-	if Input.is_action_just_pressed("next_spell"):
+	if _just_pressed("next_spell"):
 		if not current_spell >= int(len(spellList) - 1):
 			current_spell += 1
 		else:
 			current_spell = 0
 		print(current_spell)
 	
-	if Input.is_action_just_pressed("previous_spell"):
+	if _just_pressed("previous_spell"):
 		if not current_spell <= 0:
 			current_spell -= 1
 		else:
 			current_spell = int(len(spellList) - 1)
 		print(current_spell)
 	
-	if Input.is_action_just_pressed("spell_attack"):
+	if _just_pressed("spell_attack"):
 		if can_cast_spell:
 			cast_projectile(spellList[current_spell])
 
@@ -183,11 +215,11 @@ func start_dash(move_dir: Vector2) -> void:
 	_dash_timer = dash_duration
 	can_be_hurt = false
 	
-	# Dash in movement direction, or toward mouse if standing still
+	# Dash in movement direction, or toward the aim point if standing still
 	if move_dir != Vector2.ZERO:
 		_dash_dir = move_dir.normalized()
 	else:
-		_dash_dir = (get_global_mouse_position() - global_position).normalized()
+		_dash_dir = (_aim_point() - global_position).normalized()
 	
 	# Start reload timer if not already running
 	if dashReloadTimer.is_stopped():

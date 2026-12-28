@@ -9,7 +9,7 @@ extends Resource
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var attackMelee: bool ## Is the attack at melee?
 @export var meleeDamage: int = 10 ## How much damage does this attack deal.
 @export var meleeRange: int = 30 ## From how far can the enemy hit the player with this attack?
-@export var meleeArea: Shape2D
+@export var meleeRadius: float = 22.0 ## Radius of the hit area, in pixels. Bosses only: also sets the size of the warning zone.
 @export var meleePos: Vector2
 
 @export_group("Ranged", "")

@@ -12,6 +12,12 @@ func _ready() -> void:
 	blood_check.button_pressed = Settings.blood_enabled
 	volume_slider.value_changed.connect(Settings.set_volume)
 	blood_check.toggled.connect(func(on: bool): Settings.blood_enabled = on)
+	var touch_check := CheckButton.new()
+	touch_check.text = "TOUCH CONTROLS"
+	touch_check.button_pressed = Settings.touch_controls
+	touch_check.toggled.connect(func(on: bool): Settings.touch_controls = on)
+	$Center/VBox.add_child(touch_check)
+	$Center/VBox.move_child(touch_check, $Center/VBox/Back.get_index())
 	$Center/VBox/Back.pressed.connect(_on_back_pressed)
 
 

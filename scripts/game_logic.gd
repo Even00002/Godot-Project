@@ -36,6 +36,11 @@ func _ready() -> void:
 	add_child(_banner)
 	apply_session()
 	build_level()
+	if Settings.touch_controls:
+		var touch := preload("res://scripts/ui/touch_controls.gd").new()
+		touch.player = player_node
+		touch.pause_menu = $PauseMenu
+		$UI.add_child(touch)
 	current_wave_idx = 0
 	if load_wave():
 		wave_delay.start()

@@ -26,8 +26,9 @@ func _ready() -> void:
 	_create_vignette()
 	_boss_box = VBoxContainer.new()
 	_boss_box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_boss_box.offset_left = 250
-	_boss_box.offset_right = -250
+	var margin := 360 if Settings.touch_controls else 250 # Place pour les boutons tactiles.
+	_boss_box.offset_left = margin
+	_boss_box.offset_right = -margin
 	_boss_box.offset_bottom = -40
 	_boss_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_boss_box.mouse_filter = Control.MOUSE_FILTER_IGNORE

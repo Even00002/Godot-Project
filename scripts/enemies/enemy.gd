@@ -91,7 +91,8 @@ func navigation(): # Navigation AI
 
 
 func attack():
-	attackSpeed.wait_time = enemyRes.enemyAttack.attackDelay
+	if enemyRes.enemyAttack.attackDelay > 0.0: # Sinon, garde le délai de la scène.
+		attackSpeed.wait_time = enemyRes.enemyAttack.attackDelay
 	if can_attack:
 		if enemyRes.enemyAttack.attackMelee:
 			if not _winding_up and _player_in_reach():
