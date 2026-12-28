@@ -30,7 +30,8 @@ func _get_available(taken: Dictionary) -> Array[Upgrade]:
 	var list: Array[Upgrade] = []
 	for upgrade in upgrades:
 		var times: int = taken.get(upgrade, 0)
-		if upgrade.maxStacks == 0 or times < upgrade.maxStacks:
+		var blocked := upgrade is PerkUpgrade and taken.keys().any(func(t): return t is PerkUpgrade and t.perk in upgrade.blockedBy)
+		if not blocked and (upgrade.maxStacks == 0 or times < upgrade.maxStacks):
 			list.append(upgrade)
 	return list
 

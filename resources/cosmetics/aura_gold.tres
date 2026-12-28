@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3 uid="uid://bvxjrhqeljmrh"]
+
+[ext_resource type="Script" uid="uid://byu2aesfx0lap" path="res://scripts/resources/cosmetic_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://j0apw6vfx54g" path="res://assets/textures/cosmetics/aura_gold.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"aura_gold"
+displayName = "Golden aura"
+slot = 3
+texture = ExtResource("2")

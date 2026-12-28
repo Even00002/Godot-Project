@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://n44fexh7h6rm" path="res://scripts/enemies/boss.gd" id="1_1ex25"]
 [ext_resource type="PackedScene" uid="uid://dyw4ajco11rwh" path="res://scenes/ui/damage_indicator.tscn" id="2_ian0n"]
 [ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="3_yye4w"]
+[ext_resource type="Texture2D" uid="uid://b7twieslob7bn" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_body.png" id="4_yye4w"]
+[ext_resource type="Texture2D" uid="uid://bht4ntwujqdgh" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_arms.png" id="5_rvo7g"]
+[ext_resource type="Texture2D" uid="uid://b6dsy6fwux241" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_electrofield.png" id="6_rvo7g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
 radius = 35.014282
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_853w4"]
-radius = 52.086468
+radius = 20.880613
 
 [sub_resource type="Animation" id="Animation_ub7yk"]
 length = 0.001
@@ -47,6 +50,246 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(360, -100.000015)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackZone/Col:shape")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CircleShape2D_853w4")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/Parts/PartSprite3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual/Parts/PartSprite3:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.99999994, 0.99999994)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AttackZone/Col:shape:radius")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [20.880613]
+}
+
+[sub_resource type="Animation" id="Animation_uq4kr"]
+resource_name = "attack_electrolich_0"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Parts/PartSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-400, -169.99997), Vector2(-500, -159.99997), Vector2(-500, -159.99997), Vector2(-130.00002, -550)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Parts/PartSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.09333334, 0.29333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(400, -170.00002), Vector2(490, -200.00002), Vector2(490, -200.00002), Vector2(139.99998, -540)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackZone/Col:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackZone/Col:shape")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CircleShape2D_853w4")]
+}
+
+[sub_resource type="Animation" id="Animation_7dnpc"]
+resource_name = "attack_electrolich_1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Parts/PartSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24056578, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-400, -169.99997), Vector2(-550, -159.99997), Vector2(-400, -169.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Parts/PartSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24413203, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(400, -170.00002), Vector2(570, -180.00003), Vector2(400, -170.00002)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackZone/Col:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackZone/Col:shape")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.24272326, 0.24538365, 0.26134592, 0.7280126, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("CircleShape2D_853w4"), SubResource("CircleShape2D_853w4"), SubResource("CircleShape2D_853w4"), SubResource("CircleShape2D_853w4"), SubResource("CircleShape2D_853w4"), SubResource("CircleShape2D_853w4")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/Parts/PartSprite3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.24538365, 0.82034576, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual/Parts/PartSprite3:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.24538365, 0.26666668, 0.73333335, 0.8000001, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.99999994, 0.99999994), Vector2(3, 3), Vector2(3, 3), Vector2(0.99999994, 0.99999994), Vector2(0.99999994, 0.99999994)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AttackZone/Col:shape:radius")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.24804401, 0.25602517, 0.72269183, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [20.880613, 20.880613, 85.00588, 85.00588, 20.880613]
+}
+
+[sub_resource type="Animation" id="Animation_h1cus"]
+resource_name = "attack_electrolich_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Parts/PartSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11691046, 0.8622146, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-400, -169.99997), Vector2(-570, -269.99997), Vector2(-570, -269.99997), Vector2(-400, -169.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Parts/PartSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11691046, 0.8622146, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(400, -170.00002), Vector2(620, -320.00003), Vector2(620, -320.00003), Vector2(400, -170.00002)]
+}
+
+[sub_resource type="Animation" id="Animation_lia8m"]
+resource_name = "attack_electrolich_3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Parts/PartSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.84029394, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-400, -169.99997), Vector2(-400, -500), Vector2(-400, -500), Vector2(-400, -169.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Parts/PartSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.84029394, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(400, -170.00002), Vector2(400, -499.99976), Vector2(400, -499.99976), Vector2(400, -170.00002)]
 }
 
 [sub_resource type="Animation" id="Animation_ian0n"]
@@ -171,6 +414,10 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yye4w"]
 _data = {
 &"RESET": SubResource("Animation_ub7yk"),
+&"attack_electrolich_0": SubResource("Animation_uq4kr"),
+&"attack_electrolich_1": SubResource("Animation_7dnpc"),
+&"attack_electrolich_2": SubResource("Animation_h1cus"),
+&"attack_electrolich_3": SubResource("Animation_lia8m"),
 &"attack_superfatty_0": SubResource("Animation_ian0n"),
 &"attack_superfatty_1": SubResource("Animation_yye4w"),
 &"attack_superfatty_2": SubResource("Animation_rvo7g")
@@ -186,6 +433,7 @@ rotation = 1.5707964
 scale = Vector2(0.1, 0.1)
 
 [node name="Sprite" type="Sprite2D" parent="Visual" unique_id=1998280857]
+texture = ExtResource("4_yye4w")
 
 [node name="Parts" type="Node2D" parent="Visual" unique_id=1417775071]
 z_index = -1
@@ -193,13 +441,16 @@ z_index = -1
 [node name="PartSprite" type="Sprite2D" parent="Visual/Parts" unique_id=994203640]
 position = Vector2(-330, -89.999985)
 scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_rvo7g")
 
 [node name="PartSprite2" type="Sprite2D" parent="Visual/Parts" unique_id=1903917351]
 position = Vector2(360, -100.000015)
 scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_rvo7g")
 
 [node name="PartSprite3" type="Sprite2D" parent="Visual/Parts" unique_id=65991096]
 scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("6_rvo7g")
 
 [node name="PartSprite4" type="Sprite2D" parent="Visual/Parts" unique_id=1063505260]
 scale = Vector2(0.99999994, 0.99999994)

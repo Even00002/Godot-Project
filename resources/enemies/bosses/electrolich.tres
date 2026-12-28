@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="Boss" format=3 uid="uid://cugmh8pbnbtpk"]
+
+[ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="1_pv7x6"]
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_ldlfw"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_7o770"]
+[ext_resource type="Texture2D" uid="uid://b7twieslob7bn" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_body.png" id="4_6gv0i"]
+[ext_resource type="Script" uid="uid://dda0m7qu7fka" path="res://scripts/resources/abilities/beam_ability.gd" id="4_xevw5"]
+[ext_resource type="Texture2D" uid="uid://bht4ntwujqdgh" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_arms.png" id="5_4heuk"]
+[ext_resource type="AudioStream" uid="uid://bbg0c3lbgrlf5" path="res://assets/sound/beam_0.mp3" id="5_gsx4r"]
+[ext_resource type="AudioStream" uid="uid://c7srj7tqchvab" path="res://assets/sound/electric_field.mp3" id="5_kak45"]
+[ext_resource type="AudioStream" uid="uid://bx58j2hd3vtge" path="res://assets/sound/beam_1.mp3" id="6_jwcae"]
+[ext_resource type="Texture2D" uid="uid://b6dsy6fwux241" path="res://assets/textures/enemies/Bosses/Electrolich/electrolich_electrofield.png" id="7_7a4vq"]
+[ext_resource type="Script" uid="uid://bx3uaxjf4tdrh" path="res://scripts/resources/abilities/meteor_ability.gd" id="8_hw8yt"]
+[ext_resource type="AudioStream" uid="uid://hxqkpj8juvk8" path="res://assets/sound/energy-charge.mp3" id="8_xcjpb"]
+[ext_resource type="Texture2D" uid="uid://bwhyo5sqo23p8" path="res://assets/textures/projectiles/lightningball.png" id="10_7o770"]
+[ext_resource type="Script" uid="uid://digh4ir7awioy" path="res://scripts/resources/abilities/volley_ability.gd" id="10_pv7x6"]
+[ext_resource type="AudioStream" uid="uid://6j0lc22i5o8d" path="res://assets/sound/lightning_0.mp3" id="10_x8cu5"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="11_72egi"]
+[ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="14_8rppu"]
+[ext_resource type="AudioStream" uid="uid://0aqtxq6b4uua" path="res://assets/sound/zombie-summon.mp3" id="14_gq7g0"]
+[ext_resource type="Resource" uid="uid://3rym8gx06wtw" path="res://resources/enemies/bosses/minions/electrozombie.tres" id="14_ma2oh"]
+[ext_resource type="Script" uid="uid://dft77ir6rm8hk" path="res://scripts/resources/abilities/summon_ability.gd" id="15_gq7g0"]
+
+[sub_resource type="Resource" id="Resource_4heuk"]
+script = ExtResource("4_xevw5")
+beamCount = 1
+color = Color(0.7000003, 0, 1, 1)
+castSound = ExtResource("5_gsx4r")
+metadata/_custom_type_script = "uid://dda0m7qu7fka"
+
+[sub_resource type="Resource" id="Resource_yye4w"]
+script = ExtResource("2_ldlfw")
+windup = 0.28
+attackSoundMiss = Array[AudioStream]([ExtResource("5_gsx4r"), ExtResource("6_jwcae")])
+abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_4heuk")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uq4kr"]
+radius = 128.19
+
+[sub_resource type="Resource" id="Resource_7a4vq"]
+script = ExtResource("2_ldlfw")
+attackMelee = true
+meleeDamage = 30
+meleeRange = 1000
+meleeArea = SubResource("CircleShape2D_uq4kr")
+attackSoundMiss = Array[AudioStream]([ExtResource("5_kak45")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_uq4kr"]
+script = ExtResource("8_hw8yt")
+startDelay = 0.1
+castSound = ExtResource("8_xcjpb")
+metadata/_custom_type_script = "uid://bx3uaxjf4tdrh"
+
+[sub_resource type="Resource" id="Resource_rvo7g"]
+script = ExtResource("2_ldlfw")
+abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_uq4kr")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_x8cu5"]
+script = ExtResource("11_72egi")
+projectileSprite = ExtResource("10_7o770")
+projectileSpeed = 600
+projectileDamage = 15
+projectileCost = 0.0
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_xcjpb"]
+script = ExtResource("10_pv7x6")
+projectile = SubResource("Resource_x8cu5")
+count = 16
+spread = 64.0
+castSound = ExtResource("10_x8cu5")
+metadata/_custom_type_script = "uid://digh4ir7awioy"
+
+[sub_resource type="Resource" id="Resource_ldlfw"]
+script = ExtResource("2_ldlfw")
+abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_xcjpb")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_o5ppf"]
+script = ExtResource("15_gq7g0")
+enemy = ExtResource("14_ma2oh")
+count = 2
+maxAlive = 4
+castSound = ExtResource("14_gq7g0")
+metadata/_custom_type_script = "uid://dft77ir6rm8hk"
+
+[sub_resource type="Resource" id="Resource_fkxg1"]
+script = ExtResource("2_ldlfw")
+abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_o5ppf")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_d837k"]
+script = ExtResource("2_ldlfw")
+meleeDamage = 0
+meleeRange = 0
+rangedDistance = 0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3uc6t"]
+radius = 35.0
+
+[resource]
+script = ExtResource("14_8rppu")
+bossName = "Electrolich"
+bossDrop = ExtResource("1_pv7x6")
+bossPattern = Array[ExtResource("2_ldlfw")]([SubResource("Resource_yye4w"), SubResource("Resource_7a4vq"), SubResource("Resource_rvo7g"), SubResource("Resource_ldlfw"), SubResource("Resource_fkxg1")])
+patternAnims = Array[String](["attack_electrolich_0", "attack_electrolich_1", "attack_electrolich_2", "attack_electrolich_3", "attack_electrolich_3"])
+parts = Array[Texture]([ExtResource("5_4heuk"), ExtResource("5_4heuk"), ExtResource("7_7a4vq")])
+parts_pos = Array[Vector2]([Vector2(-380, -209.99997), Vector2(390, -210.00002), Vector2(0, 0)])
+enemyName = "Electrolich"
+enemyTier = 5
+enemyXp = 30
+enemyHealth = 300
+enemySpeed = 50
+enemyAttack = SubResource("Resource_d837k")
+enemySprite = ExtResource("4_6gv0i")
+enemyCollider = SubResource("CircleShape2D_3uc6t")
+metadata/_custom_type_script = "uid://b5quhpc2k2e31"

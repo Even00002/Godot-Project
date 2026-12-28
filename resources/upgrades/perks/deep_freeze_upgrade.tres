@@ -10,6 +10,7 @@ font_color = Color(0, 0, 0, 1)
 [resource]
 script = ExtResource("1")
 perk = &"deep_freeze"
+blockedBy = Array[StringName]([&"crystal"])
 upgradeName = "Deep Freeze"
 upgradeDescription = "Stronger and longer slow."
 upgradeRarity = 1

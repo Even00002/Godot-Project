@@ -11,6 +11,7 @@ extends Area2D
 var enemySpell = false # Is the projectile cast by the player or an enemy ?
 
 const LIFETIME := 5.0
+const Burn := preload("res://scripts/enemies/burn_effect.gd")
 const SplashEffect := preload("res://scripts/splash_effect.gd")
 
 var shooter: Node2D = null ## Ennemi qui a tiré (pour le renvoi).
@@ -19,6 +20,9 @@ var bonus_splash: float = 0.0
 var damage_factor: float = 1.0
 var stun_chance: float = 0.0
 var freeze_level: int = 0
+var pierce: bool = false
+var burn_damage: int = 0
+var fork_budget: Dictionary = {"left": 0} ## Partagé entre le projectile et ses copies.
 
 var _damage: float
 var _chains: int = 0
@@ -40,6 +44,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var step: float = Spell.projectileSpeed * delta
+	if _target != null and is_instance_valid(_target) and _target in _hit:
+		_target = _find_next_target() # Une copie l'a déjà touché.
+		if _target == null:
+			queue_free()
+			return
 	if _target != null:
 		if not is_instance_valid(_target):
 			queue_free()
@@ -89,7 +98,7 @@ func _on_body_hit(body: Node2D) -> void:
 		# Pendant un rebond, seule la cible visée compte.
 		if _target == null or body == _target:
 			_hit_enemy(body)
-	elif Spell.splashRadius > 0.0 or Spell.projectileEffect != null:
+	elif pierce or Spell.splashRadius > 0.0 or Spell.projectileEffect != null:
 		_spent = true # Obstacle : le sort explose dessus.
 		_splash(null)
 		call_deferred("proj_impact")
@@ -112,8 +121,11 @@ func _hit_enemy(enemy: Node2D) -> void:
 	enemy.damage(roundi(_damage))
 	if randf() < stun_chance:
 		enemy.stun(1.0)
+	_ignite(enemy)
 	_splash(enemy)
 	call_deferred("proj_impact")
+	if pierce:
+		return
 	
 	_target = null
 	if _chains > 0:
@@ -124,6 +136,32 @@ func _hit_enemy(enemy: Node2D) -> void:
 	else:
 		_chains -= 1
 		_damage *= Spell.chainDamageFactor
+		if fork_budget.left > 0:
+			_fork.call_deferred()
+
+
+func _ignite(enemy: Node2D) -> void:
+	if burn_damage > 0:
+		Burn.apply(enemy, burn_damage)
+
+
+## Crée une copie qui part vers une autre cible (limité par fork_budget).
+func _fork() -> void:
+	if fork_budget.left <= 0:
+		return
+	var other := _find_next_target(_target)
+	if other == null:
+		return
+	fork_budget.left -= 1
+	var copy = load(scene_file_path).instantiate()
+	for property in ["Spell", "stun_chance", "bonus_splash", "fork_budget"]:
+		copy.set(property, get(property))
+	get_parent().add_child(copy)
+	copy.global_transform = global_transform
+	copy._damage = _damage
+	copy._chains = _chains
+	copy._hit = _hit
+	copy._target = other
 
 
 func _splash(direct: Node2D) -> void:
@@ -142,13 +180,14 @@ func _splash(direct: Node2D) -> void:
 		var dist := maxf(0.0, center.distance_to(enemy.global_position) - body_radius)
 		if enemy != direct and dist <= radius:
 			enemy.damage(roundi(_damage * lerpf(1.0, Spell.splashMinFactor, dist / radius)))
+			_ignite(enemy)
 
 
-func _find_next_target() -> Node2D:
+func _find_next_target(excluded: Node2D = null) -> Node2D:
 	var best: Node2D = null
 	var best_dist: float = Spell.chainRange
 	for enemy in get_tree().get_nodes_in_group("Enemies"):
-		if enemy in _hit or enemy.current_health <= 0:
+		if enemy == excluded or enemy in _hit or enemy.current_health <= 0:
 			continue
 		var dist := global_position.distance_to(enemy.global_position)
 		if dist <= best_dist:

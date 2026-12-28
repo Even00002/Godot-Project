@@ -10,6 +10,9 @@
 [ext_resource type="Resource" uid="uid://d02xkagqu36ti" path="res://resources/upgrades/spell_upgrades/hyperconductivity_upgrade.tres" id="8_018va"]
 [ext_resource type="Resource" uid="uid://jsyxbpw64l4e" path="res://resources/upgrades/spell_upgrades/flammable_upgrade.tres" id="9_rwgbi"]
 [ext_resource type="Resource" uid="uid://cfkhqnglqq5r2" path="res://resources/upgrades/advanced/reflect_upgrade.tres" id="10_dvmlt"]
+[ext_resource type="Resource" path="res://resources/upgrades/perks/fork_upgrade.tres" id="n0"]
+[ext_resource type="Resource" path="res://resources/upgrades/perks/crystal_upgrade.tres" id="n1"]
+[ext_resource type="Resource" path="res://resources/upgrades/perks/napalm_upgrade.tres" id="n2"]
 [ext_resource type="Resource" uid="uid://brnycje18pea0" path="res://resources/upgrades/perks/trinity_upgrade.tres" id="p0"]
 [ext_resource type="Resource" uid="uid://bdqgvhku043c6" path="res://resources/upgrades/perks/nuke_upgrade.tres" id="p1"]
 [ext_resource type="Resource" uid="uid://cxrsj43ymxd17" path="res://resources/upgrades/perks/conductor_upgrade.tres" id="p2"]
@@ -22,5 +25,5 @@
 
 [resource]
 script = ExtResource("1_jo372")
-upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi"), ExtResource("8_018va"), ExtResource("9_rwgbi"), ExtResource("10_dvmlt"), ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9")])
+upgrades = Array[ExtResource("2_3r7sj")]([ExtResource("3_ine15"), ExtResource("4_84my4"), ExtResource("5_bnbn4"), ExtResource("6_018va"), ExtResource("7_rwgbi"), ExtResource("8_018va"), ExtResource("9_rwgbi"), ExtResource("10_dvmlt"), ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9"), ExtResource("n0"), ExtResource("n1"), ExtResource("n2")])
 metadata/_custom_type_script = "uid://h60w248e8mxv"

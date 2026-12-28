@@ -52,7 +52,7 @@ func update_bar():
 
 func update_labels():
 	WaveLabel.text = str("Wave: ", main.current_wave_idx)
-	EnemiesLabel.text = str("Enemies Left: ", str(len(main.enemy_manager.get_children()), " / ", str(len(main.current_wave))))
+	EnemiesLabel.text = str("Enemies Left: ", str(main._alive_count(), " / ", str(len(main.current_wave))))
 
 
 func _create_vignette() -> void:

@@ -10,11 +10,12 @@
 [ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="6_isiq3"]
 [ext_resource type="Resource" uid="uid://bjm42sqjgota8" path="res://resources/weapons/fists_weapon.tres" id="7_whu1r"]
 [ext_resource type="Texture2D" uid="uid://bxbkvx58uuf78" path="res://assets/textures/player/Assets_finale_player.png" id="8_isiq3"]
-[ext_resource type="Texture2D" uid="uid://d1gd0kf4n0xfi" path="res://assets/textures/player/weapons/old_wooden_sword.png" id="10_krid4"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="11_6vjrp"]
+[ext_resource type="Texture2D" uid="uid://cgs2lapo1k0nt" path="res://assets/textures/player/weapons/spear.png" id="12_6vjrp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
-radius = 33.0
-height = 92.0
+radius = 23.0
+height = 124.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xhqnf"]
 radius = 23.0
@@ -57,6 +58,34 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, -0.6096871, 1.3073202, 1.3073202, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_3viir"]
+resource_name = "2h_polearm_thrust"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/RFist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.25, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(18.999998, -22), Vector2(23, -7.000002), Vector2(21.999996, -60), Vector2(18.999998, -22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RFist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.25, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.9815425, 0.60029185, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_0v0fi"]
@@ -186,6 +215,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xh0c1"]
 _data = {
 &"1h_sword_slash": SubResource("Animation_krid4"),
+&"2h_polearm_thrust": SubResource("Animation_3viir"),
 &"RESET": SubResource("Animation_0v0fi"),
 &"idle": SubResource("Animation_5j26u"),
 &"punch": SubResource("Animation_nio48"),
@@ -236,21 +266,27 @@ position = Vector2(-1.0000001, -2.9999998)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("8_isiq3")
 
+[node name="Aura" type="Sprite2D" parent="Visual" unique_id=1740375586]
+z_index = 1
+position = Vector2(-1.0000001, -2.9999998)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("8_isiq3")
+
 [node name="LFist" type="Sprite2D" parent="Visual" unique_id=228567312]
 position = Vector2(-22, -18)
 scale = Vector2(0.075, 0.075)
-texture = ExtResource("2_0v0fi")
+texture = ExtResource("11_6vjrp")
 
 [node name="RFist" type="Sprite2D" parent="Visual" unique_id=1090899107]
 position = Vector2(20, -20)
 scale = Vector2(0.075, 0.075)
-texture = ExtResource("10_krid4")
+texture = ExtResource("12_6vjrp")
 
 [node name="MeleeArea" type="Area2D" parent="." unique_id=422299645]
 rotation = 1.5707964
 
 [node name="MeleeCollider" type="CollisionShape2D" parent="MeleeArea" unique_id=1534990805]
-position = Vector2(-1.7047442e-06, -39)
+position = Vector2(-3.2346427e-06, -74)
 shape = SubResource("CapsuleShape2D_xhqnf")
 debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
 

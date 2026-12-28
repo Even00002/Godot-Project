@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://5xgj0bayyk1t" path="res://resources/enemies/fatty_enemy.tres" id="10_clrfx"]
 [ext_resource type="Resource" uid="uid://775jx53y7nrg" path="res://resources/enemies/spitter_enemy.tres" id="11_pv66r"]
 [ext_resource type="Resource" uid="uid://ct2qhh55glk4b" path="res://resources/enemies/bosses/superfatty.tres" id="12_dc8lt"]
+[ext_resource type="Resource" uid="uid://cugmh8pbnbtpk" path="res://resources/enemies/bosses/electrolich.tres" id="13_6pcfo"]
 [ext_resource type="Texture2D" uid="uid://hxv4jv0l7glx" path="res://assets/textures/ui/gamemodes/endless.png" id="13_td0cv"]
 [ext_resource type="Texture2D" uid="uid://1gxot2qc8b5g" path="res://assets/textures/ui/gamemodes/custom.png" id="14_1kxcp"]
 [ext_resource type="Texture2D" uid="uid://ber01246rihnb" path="res://assets/textures/ui/maps/fields_placeholder.png" id="16_def4u"]
@@ -82,6 +83,8 @@ modeName = "Classic"
 modeIcon = ExtResource("5_d837k")
 buttonName = "Classic"
 locked = true
+enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
+bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2"), SubResource("Resource_dc8lt")])
 editable = 32712
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
@@ -93,7 +96,7 @@ modeIcon = ExtResource("13_td0cv")
 buttonName = "Endless"
 endless_enable = true
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
-endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt")])
+endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
 editable = 65535
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
@@ -103,10 +106,13 @@ modeName = "Custom"
 modeIcon = ExtResource("14_1kxcp")
 buttonName = "Custom"
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
-endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt")])
+endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
+enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
+bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
+allowPresets = true
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2")])
 bossWaves = Array[int]([1])
-editable = 131071
+editable = 524287
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_1lbkw"]

@@ -22,6 +22,10 @@ extends Resource
 
 
 @export_group("Classic Settings")
+@export var enemyPool: Array[Enemy] ## Used when randomFromPool is on, or by wave entries without enemy type.
+@export var bossPool: Array[Enemy] ## Bosses of the boss waves (classic and custom).
+@export var randomFromPool: bool = false ## Waves keep their size but draw enemies from enemyPool.
+@export var allowPresets: bool = false
 @export var waves: Array[Wave]
 @export var bossWaves: Array[int]
 @export var waveWait: float = 8
@@ -43,4 +47,4 @@ extends Resource
 
 
 @export_category("Input Settings")
-@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase", "Endless Toggle") var editable: int
+@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase", "Endless Toggle", "Random From Pool", "Enemy Pools") var editable: int

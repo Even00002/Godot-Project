@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://chcuthyyixiub"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bmvwpejn47toj" path="res://assets/textures/ui/card_arts/ice_unique_card.png" id="2"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_je5d7"]
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+perk = &"crystal"
+upgradeName = "Ice Crystal"
+upgradeDescription = "Ice pierces enemies instead of slowing them."
+upgradeRarity = 3
+upgradeIcon = ExtResource("2")
+upgradeStyle = SubResource("style")
+maxStacks = 1
+isAdvanced = true
+projectileTarget = 2

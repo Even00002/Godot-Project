@@ -69,6 +69,7 @@ var current_health = 100.0
 @onready var playerEyes = $Visual/Eyes
 @onready var playerHairs = $Visual/Hairs
 @onready var playerHat = $Visual/Hat
+@onready var playerAura = $Visual/Aura
 
 @onready var animNode = $Anim
 @onready var meleeZone = $MeleeArea
@@ -102,6 +103,10 @@ func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	wall_min_slide_angle = 0.0
 	set_weapon()
+	Profile.apply_to($Visual)
+	for hand in [$Visual/LFist, $Visual/RFist]:
+		if hand.texture == hand_sprite:
+			hand.self_modulate = Profile.skin
 	current_dash = max_dash
 	dashReloadTimer.wait_time = dash_reload
 	animNode.animation_finished.connect(_on_anim_finished)
@@ -222,6 +227,8 @@ func set_weapon():
 		$Visual/RFist.set_texture(weapon.weaponRSprite)
 	else:
 		$Visual/RFist.set_texture(hand_sprite)
+	for hand in [$Visual/LFist, $Visual/RFist]:
+		hand.self_modulate = Profile.skin if hand.texture == hand_sprite else Color.WHITE
 	meleeCooldown.set_wait_time(weapon.attackSpeed)
 	meleeZone.get_child(0).set_shape(weapon.damageZone)
 	meleeZone.get_child(0).position = weapon.zoneOffset
@@ -388,6 +395,12 @@ func cast_projectile(spell: Projectile):
 		damage_factor *= pow(0.75, perks.get(&"overload", 0))
 		cast.chainDamageFactor = minf(1.0, cast.chainDamageFactor + 0.1 * perks.get(&"conductor", 0))
 	
+	var is_ice := not is_fire and not is_lightning
+	var crystal := is_ice and perks.has(&"crystal")
+	if crystal:
+		cast.projectileEffect = null # Plus de ralentissement, mais traverse les ennemis.
+		cast.projectileSpeed = roundi(cast.projectileSpeed * 1.5)
+	
 	if current_mana < cast.projectileCost: # Verify mana cost.
 		return
 	current_mana -= cast.projectileCost
@@ -402,6 +415,9 @@ func cast_projectile(spell: Projectile):
 		proj.damage_factor = damage_factor
 		proj.stun_chance = 0.15 * perks.get(&"static_shock", 0) if is_lightning else 0.0
 		proj.freeze_level = perks.get(&"deep_freeze", 0)
+		proj.pierce = crystal
+		proj.burn_damage = 4 * perks.get(&"napalm", 0) if is_fire else 0
+		proj.fork_budget = {"left": 3 * perks.get(&"fork", 0) if is_lightning else 0}
 		get_parent().add_child(proj)
 		proj.global_transform = global_transform
 		proj.global_position = spellSpawn.global_position
@@ -416,7 +432,13 @@ func add_perk(perk: StringName) -> void:
 		thorns += 10
 
 
+var _run_ended: bool = false
+
 func game_over():
+	if _run_ended:
+		return
+	_run_ended = true
+	Profile.reward(get_parent().current_wave_idx - 1) # La vague en cours ne compte pas.
 	get_tree().change_scene_to_packed(gameover_scene)
 
 

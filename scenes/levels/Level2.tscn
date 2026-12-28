@@ -9342,22 +9342,25 @@ tile_map_data = PackedByteArray("AAABAAEAAAAWAAIAAAACAAEAAAAVAAIAAAADAAEAAAAWAAI
 tile_set = SubResource("TileSet_c6smh")
 
 [node name="Crate" parent="." unique_id=2009077053 instance=ExtResource("2_oblk4")]
-position = Vector2(225, 144)
+position = Vector2(256, 192.00002)
+rotation = -0.1816156
 
 [node name="Crate2" parent="." unique_id=1220403559 instance=ExtResource("2_oblk4")]
-position = Vector2(272, 445)
+position = Vector2(359, 145)
 
 [node name="Crate3" parent="." unique_id=265791400 instance=ExtResource("2_oblk4")]
-position = Vector2(462, 285)
+position = Vector2(478, 192)
+rotation = 0.7400294
 
 [node name="Crate4" parent="." unique_id=1372615104 instance=ExtResource("2_oblk4")]
-position = Vector2(709, 388)
+position = Vector2(1209, 598)
+rotation = -0.29564744
 
 [node name="Crate5" parent="." unique_id=1268557009 instance=ExtResource("2_oblk4")]
-position = Vector2(910, 245)
+position = Vector2(1198, 534)
 
 [node name="Crate6" parent="." unique_id=956684573 instance=ExtResource("2_oblk4")]
-position = Vector2(647, 158)
+position = Vector2(1205, 562)
 
 [node name="Nav" type="NavigationRegion2D" parent="." unique_id=1786163040]
 position = Vector2(599, 318)

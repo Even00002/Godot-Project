@@ -30,8 +30,10 @@ var wave_on_cooldown: bool = true
 var is_spawning: bool = false
 
 var _tier_points: int = 0
+var _banner := preload("res://scripts/ui/wave_banner.gd").new()
 
 func _ready() -> void:
+	add_child(_banner)
 	apply_session()
 	build_level()
 	current_wave_idx = 0
@@ -42,10 +44,22 @@ func _process(_delta: float) -> void:
 	print(enemy_manager.get_children())
 	spawner.progress += 10
 	
-	if not wave_on_cooldown and not is_spawning and enemy_manager.get_child_count() == 0:
+	if not wave_on_cooldown and not is_spawning and _alive_count() == 0:
 		wave_on_cooldown = true
+		_slow_motion()
+		_banner.announce("WAVE %d CLEARED" % current_wave_idx)
 		if load_wave():
 			wave_delay.start()
+
+
+## Les chiffres de dégâts sont aussi enfants de "Enemies" : on ne compte que les ennemis.
+func _alive_count() -> int:
+	return enemy_manager.get_children().filter(func(n): return n.is_in_group("Enemies") and not n.is_queued_for_deletion()).size()
+
+
+func _slow_motion() -> void:
+	Engine.time_scale = 0.3
+	get_tree().create_timer(0.6, true, false, true).timeout.connect(Engine.set_time_scale.bind(1.0))
 
 
 func apply_session() -> void:
@@ -82,7 +96,11 @@ func load_wave() -> bool:
 		var wave_data := gamemode.waves[current_wave_idx]
 		for mob in wave_data.waveEnemies:
 			for i in roundi(mob.enemyAmount * gamemode.enemyAmountMultiplier):
-				current_wave.append(_make_enemy(mob.enemyType, number))
+				var type: Enemy = mob.enemyType
+				if (gamemode.randomFromPool or type == null) and not gamemode.enemyPool.is_empty():
+					type = gamemode.enemyPool.pick_random()
+				if type != null:
+					current_wave.append(_make_enemy(type, number))
 		wave_id = wave_data.waveID
 	
 	if _is_boss_wave(number):
@@ -149,6 +167,8 @@ func _is_boss_wave(number: int) -> bool:
 
 func _add_boss(number: int) -> void:
 	var pool := gamemode.endless_bossPool
+	if not gamemode.endless_enable and not gamemode.bossPool.is_empty():
+		pool = gamemode.bossPool
 	#if pool.is_empty():
 	#	pool = gamemode.endless_enemyPool
 	#if pool.is_empty():
@@ -195,10 +215,16 @@ func spawn_enemies() -> void:
 	is_spawning = false
 
 func win() -> void:
-	print("WON!")
 	set_process(false)
+	if current_wave_idx == 0: # Aucune vague configurée.
+		return
+	Profile.reward(current_wave_idx)
+	_banner.announce.call_deferred("VICTORY!  +%d coins" % Profile.last_reward)
+	await get_tree().create_timer(3.0, false).timeout
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _on_wave_delay_timeout() -> void:
 	print("WAVE TIMER FINISHED")
 	wave_on_cooldown = false
+	_banner.announce("WAVE %d" % current_wave_idx)
 	spawn_enemies()

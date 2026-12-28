@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://r3smbir8eiis" path="res://scenes/effects/enemy_death_nogore.tscn" id="3_nb6gf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
-radius = 13.0
+radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_853w4"]
 radius = 22.022715

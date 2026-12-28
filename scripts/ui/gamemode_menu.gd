@@ -3,6 +3,7 @@ extends Control
 
 ## Réglages affichables. "bit" correspond à l'ordre des flags de GameMode.editable.
 const SETTINGS := [
+	{"bit": 17, "property": &"randomFromPool", "label": "Random enemies from pool"},
 	{"bit": 16, "property": &"endless_enable", "label": "Endless mode"},
 	{"bit": 5, "property": &"winWave", "label": "Wave amount (-1 = endless)", "min": -1, "max": 300, "step": 1},
 	{"bit": 3, "property": &"waveWait", "label": "Time between waves (s)", "min": 1, "max": 60, "step": 0.5},
@@ -78,9 +79,20 @@ func reload_settings() -> void:
 		child.queue_free()
 	_endless_inputs.clear()
 	
+	if current_mode.allowPresets:
+		var presets := preload("res://scripts/ui/preset_bar.gd").new()
+		presets.mode = current_mode
+		presets.properties = SETTINGS.map(func(s): return s.property)
+		presets.loaded.connect(reload_settings)
+		presets.set_meta(&"extra", true)
+		mode_settings.add_child(presets)
+	
 	for setting in SETTINGS:
 		if current_mode.editable & (1 << setting.bit):
 			_create_entry(setting)
+	if current_mode.editable & (1 << 18):
+		_create_pool("Enemies", [&"enemyPool", &"endless_enemyPool"])
+		_create_pool("Bosses", [&"bossPool", &"endless_bossPool"])
 	_update_locks()
 
 
@@ -126,6 +138,34 @@ func _create_entry(setting: Dictionary) -> void:
 	row.add_child(reference)
 
 
+## Cases à cocher : tous les ennemis connus des modes.
+func _create_pool(title: String, properties: Array) -> void:
+	var known: Array = []
+	for mode in gamemodeList:
+		for property in properties:
+			for enemy in mode.get(property):
+				if not enemy in known:
+					known.append(enemy)
+	var box := HFlowContainer.new()
+	box.set_meta(&"extra", true)
+	mode_settings.add_child(box)
+	var label := Label.new()
+	label.text = title + ":"
+	box.add_child(label)
+	for enemy in known:
+		var check := CheckBox.new()
+		check.text = enemy.enemyName
+		check.button_pressed = enemy in current_mode.get(properties[0])
+		check.toggled.connect(func(on: bool):
+			for property in properties:
+				var pool: Array[Enemy] = current_mode.get(property).duplicate() # Ne pas modifier l'original.
+				pool.erase(enemy)
+				if on:
+					pool.append(enemy)
+				current_mode.set(property, pool))
+		box.add_child(check)
+
+
 func _format_value(value: Variant) -> String:
 	if value is bool:
 		return "On" if value else "Off"
@@ -135,6 +175,8 @@ func _format_value(value: Variant) -> String:
 ## Grise les réglages verrouillés, ou sans effet hors du mode endless.
 func _update_locks() -> void:
 	for row in mode_settings.get_children():
+		if row.has_meta(&"extra"):
+			continue
 		var input := row.get_child(1)
 		var disabled: bool = current_mode.locked or (input in _endless_inputs and not current_mode.endless_enable)
 		if input is SpinBox:

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://ccpfct8gu4c1y"]
+
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="1_5up7l"]
+[ext_resource type="AudioStream" uid="uid://cv3w53gncaaqq" path="res://assets/sound/impact-flesh.mp3" id="2_5up7l"]
+[ext_resource type="AudioStream" uid="uid://bykwtn5vjfn8x" path="res://assets/sound/impact-flesh_1.mp3" id="3_8y6h4"]
+[ext_resource type="AudioStream" uid="uid://butjyl2q6jik2" path="res://assets/sound/spear_0.mp3" id="4_qoxsq"]
+[ext_resource type="AudioStream" uid="uid://b2y7k0p5jgv4" path="res://assets/sound/spear_1.mp3" id="5_ha05b"]
+[ext_resource type="AudioStream" uid="uid://552dbu3blcqg" path="res://assets/sound/stick-hit_0.mp3" id="6_8y6h4"]
+[ext_resource type="AudioStream" uid="uid://dxgpi67oiuuqe" path="res://assets/sound/spear_2.mp3" id="6_h881j"]
+[ext_resource type="Texture2D" uid="uid://vkf40hacv5xo" path="res://assets/textures/player/weapons/reinforced_sword.png" id="7_sbwn8"]
+[ext_resource type="AudioStream" uid="uid://fti8ox4nwup4" path="res://assets/sound/spear_3.mp3" id="7_wi5pd"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="8_8y6h4"]
+[ext_resource type="Texture2D" uid="uid://cgs2lapo1k0nt" path="res://assets/textures/player/weapons/spear.png" id="9_8y6h4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6vjrp"]
+radius = 23.0
+height = 124.0
+
+[resource]
+script = ExtResource("1_5up7l")
+weaponName = "Spear"
+weaponIcon = ExtResource("7_sbwn8")
+weaponAnim = "2h_polearm_thrust"
+weaponLSprite = ExtResource("8_8y6h4")
+weaponRSprite = ExtResource("9_8y6h4")
+soundHit = Array[AudioStream]([ExtResource("2_5up7l"), ExtResource("3_8y6h4")])
+soundMiss = Array[AudioStream]([ExtResource("4_qoxsq"), ExtResource("5_ha05b"), ExtResource("6_h881j"), ExtResource("7_wi5pd")])
+soundParry = Array[AudioStream]([ExtResource("6_8y6h4")])
+damageBonus = 12
+attackSpeed = 0.45
+parryCooldown = 0.6
+parryWindow = 0.225
+damageZone = SubResource("CapsuleShape2D_6vjrp")
+zoneOffset = Vector2(-3.2346427e-06, -74)
