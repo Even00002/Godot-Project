@@ -24,3 +24,7 @@ func _on_quit_pressed() -> void:
 
 func _on_shop_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/shop_menu.tscn")
+
+
+func _on_achievements_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/achievements_menu.tscn")

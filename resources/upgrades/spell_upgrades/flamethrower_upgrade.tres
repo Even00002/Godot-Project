@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://epxyyd2dmcbe"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_j7tvt"]
+[ext_resource type="Texture2D" uid="uid://bxket64vikclr" path="res://assets/textures/ui/card_arts/fireball_card.png" id="3_peppa"]
+
+[resource]
+script = ExtResource("1")
+perk = &"flamethrower"
+upgradeName = "Flamethrower"
+upgradeDescription = "Replaces the fireball by tons of fireballs."
+upgradeRarity = 2
+upgradeIcon = ExtResource("3_peppa")
+maxStacks = 1
+isAdvanced = true
+blocksTags = Array[StringName]([&"area_damage"])
+unlocksTags = Array[StringName]([&"flamethrower"])

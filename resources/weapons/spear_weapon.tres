@@ -7,7 +7,6 @@
 [ext_resource type="AudioStream" uid="uid://b2y7k0p5jgv4" path="res://assets/sound/spear_1.mp3" id="5_ha05b"]
 [ext_resource type="AudioStream" uid="uid://552dbu3blcqg" path="res://assets/sound/stick-hit_0.mp3" id="6_8y6h4"]
 [ext_resource type="AudioStream" uid="uid://dxgpi67oiuuqe" path="res://assets/sound/spear_2.mp3" id="6_h881j"]
-[ext_resource type="Texture2D" uid="uid://vkf40hacv5xo" path="res://assets/textures/player/weapons/reinforced_sword.png" id="7_sbwn8"]
 [ext_resource type="AudioStream" uid="uid://fti8ox4nwup4" path="res://assets/sound/spear_3.mp3" id="7_wi5pd"]
 [ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="8_8y6h4"]
 [ext_resource type="Texture2D" uid="uid://cgs2lapo1k0nt" path="res://assets/textures/player/weapons/spear.png" id="9_8y6h4"]
@@ -19,10 +18,12 @@ height = 124.0
 [resource]
 script = ExtResource("1_5up7l")
 weaponName = "Spear"
-weaponIcon = ExtResource("7_sbwn8")
+weaponIcon = ExtResource("9_8y6h4")
 weaponAnim = "2h_polearm_thrust"
+comboAnimations = Array[String](["2h_polearm_thrust"])
 weaponLSprite = ExtResource("8_8y6h4")
 weaponRSprite = ExtResource("9_8y6h4")
+leftHandOffset = Vector2(-3.0000014, -34)
 soundHit = Array[AudioStream]([ExtResource("2_5up7l"), ExtResource("3_8y6h4")])
 soundMiss = Array[AudioStream]([ExtResource("4_qoxsq"), ExtResource("5_ha05b"), ExtResource("6_h881j"), ExtResource("7_wi5pd")])
 soundParry = Array[AudioStream]([ExtResource("6_8y6h4")])

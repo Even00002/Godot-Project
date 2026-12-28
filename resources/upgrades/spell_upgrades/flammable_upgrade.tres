@@ -17,4 +17,5 @@ upgradeDescription = "Increase fire AOE"
 upgradeRarity = 1
 upgradeIcon = ExtResource("3_yda6r")
 upgradeEffects = Array[ExtResource("2_yda6r")]([SubResource("Resource_w4trs")])
+upgradeTags = Array[StringName]([&"area_damage"])
 metadata/_custom_type_script = "uid://busq3meisu4q2"

@@ -94,25 +94,45 @@ func open_crate(crate: Dictionary) -> Cosmetic:
 
 ## Applique l'apparence à un noeud "Visual" (joueur ou aperçu).
 func apply_to(visual: Node2D) -> void:
-	var body: Sprite2D = visual.get_node("CharSprite")
+	var body := visual.get_node("CharSprite") as Sprite2D
 	var skin_id: String = equipped[Cosmetic.Slot.SKIN]
 	body.texture = catalog[skin_id].texture if owns(skin_id) else BODY
 	body.self_modulate = skin
 	for slot in SLOT_NODES.size():
-		var sprite := visual.get_node_or_null(SLOT_NODES[slot]) as Sprite2D
-		if sprite == null: # Pas encore dans la scène (aura).
-			sprite = Sprite2D.new()
-			sprite.name = SLOT_NODES[slot]
-			visual.add_child(sprite)
-		sprite.position = body.position
-		sprite.scale = body.scale
-		sprite.z_index = SLOT_Z[slot]
 		var id: String = equipped[slot]
-		sprite.texture = catalog[id].texture if owns(id) else null
+		var item: Cosmetic = catalog.get(id) if owns(id) else null
+		var node: Node2D = visual.get_node_or_null(SLOT_NODES[slot]) as Node2D
+		if item != null and item.sprite_frames != null:
+			if not node is AnimatedSprite2D:
+				if node != null:
+					visual.remove_child(node)
+					node.free()
+				node = AnimatedSprite2D.new()
+				node.name = SLOT_NODES[slot]
+				visual.add_child(node)
+			var animated := node as AnimatedSprite2D
+			animated.sprite_frames = item.sprite_frames
+			var animation_names := item.sprite_frames.get_animation_names()
+			animated.animation = item.animation_name if item.sprite_frames.has_animation(item.animation_name) else animation_names[0]
+			animated.speed_scale = item.animation_speed
+			animated.play()
+		else:
+			if not node is Sprite2D:
+				if node != null:
+					visual.remove_child(node)
+					node.free()
+				node = Sprite2D.new()
+				node.name = SLOT_NODES[slot]
+				visual.add_child(node)
+			var sprite := node as Sprite2D
+			sprite.texture = item.texture if item != null else null
+		node.position = body.position
+		node.scale = body.scale
+		node.z_index = SLOT_Z[slot]
 		if slot == Cosmetic.Slot.HAIRS:
-			sprite.self_modulate = hair_color
-		elif slot == Cosmetic.Slot.EYES:
+			node.self_modulate = hair_color
+		elif slot == Cosmetic.Slot.EYES and node is Sprite2D:
 			var material := ShaderMaterial.new()
 			material.shader = EYE_SHADER
 			material.set_shader_parameter(&"iris_color", eye_color)
-			sprite.material = material
+			node.material = material

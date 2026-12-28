@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TraderMerchant" format=3 uid="uid://25mhuhi8xwyp"]
+
+[ext_resource type="Script" uid="uid://d1traderres01" path="res://scripts/resources/trader_resource.gd" id="1_58bly"]
+[ext_resource type="Texture2D" uid="uid://bxbkvx58uuf78" path="res://assets/textures/player/Assets_finale_player.png" id="1_twbdu"]
+
+[resource]
+script = ExtResource("1_58bly")
+merchantName = "Arcanist"
+merchantTexture = ExtResource("1_twbdu")
+weight = 0.0
+offerFolders = Array[String](["res://resources/upgrades/spell_upgrades/", "res://resources/upgrades/perks/", "res://resources/projectiles/"])

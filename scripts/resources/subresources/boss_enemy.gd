@@ -4,7 +4,9 @@ extends Enemy
 
 @export var bossName: String ## Displayed in the bossbar
 
-@export var bossDrop: Weapon
+@export var bossDrop: Weapon ## Legacy guaranteed drop, used if weaponPool is empty.
+@export var weaponPool: Array[Weapon] = [] ## Weapons this boss can drop.
+@export var weaponRarityWeights: Array[float] = [60.0, 25.0, 10.0, 4.0, 1.0]
 @export var bossPattern: Array[EnemyAttack]
 @export_category("Animations")
 @export var patternAnims: Array[String]

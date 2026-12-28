@@ -14,6 +14,9 @@
 [ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="9_drop"]
 [ext_resource type="Texture2D" uid="uid://dlnmqpqpt7lat" path="res://assets/textures/projectiles/boulder.png" id="10_k2ix1"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="10_k64jy"]
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="15_nlxbk"]
+[ext_resource type="Resource" uid="uid://csqqbyi1gs6mm" path="res://resources/weapons/wooden_sword_weapon.tres" id="weapon_common"]
+[ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="weapon_uncommon"]
 
 [sub_resource type="Resource" id="Resource_exx4b"]
 script = ExtResource("1_bkmew")
@@ -78,6 +81,8 @@ radius = 35.0
 script = ExtResource("2_wrpuo")
 bossName = "Super Fatty"
 bossDrop = ExtResource("9_drop")
+weaponPool = Array[ExtResource("15_nlxbk")]([ExtResource("weapon_common"), ExtResource("9_drop"), ExtResource("weapon_uncommon")])
+weaponRarityWeights = Array[float]([55.0, 30.0, 12.0, 2.5, 0.5])
 bossPattern = Array[ExtResource("1_bkmew")]([SubResource("Resource_exx4b"), SubResource("Resource_t2i6i"), SubResource("Resource_5ki8n"), SubResource("Resource_xmsor")])
 patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_1", "attack_superfatty_2", "attack_superfatty_2"])
 parts = Array[Texture]([ExtResource("3_exx4b"), ExtResource("3_exx4b")])
@@ -85,6 +90,9 @@ parts_pos = Array[Vector2]([Vector2(-330, -89.999985), Vector2(360, -100.000015)
 enemyName = "Superfatty"
 enemyTier = 5
 enemyXp = 30
+enemyCoinMin = 10
+enemyCoinMax = 15
+spawnWeight = 1.1
 enemyHealth = 450
 enemySpeed = 50
 enemyAttack = SubResource("Resource_d837k")

@@ -12,6 +12,7 @@ var enemySpell = false # Is the projectile cast by the player or an enemy ?
 
 const LIFETIME := 5.0
 const Burn := preload("res://scripts/enemies/burn_effect.gd")
+const GROUND_FIRE_SCRIPT := preload("res://scripts/effects/ground_fire.gd")
 const SplashEffect := preload("res://scripts/splash_effect.gd")
 
 var shooter: Node2D = null ## Ennemi qui a tiré (pour le renvoi).
@@ -22,6 +23,7 @@ var stun_chance: float = 0.0
 var freeze_level: int = 0
 var pierce: bool = false
 var burn_damage: int = 0
+var ground_burn_duration: float = 0.0
 var fork_budget: Dictionary = {"left": 0} ## Partagé entre le projectile et ses copies.
 
 var _damage: float
@@ -29,6 +31,10 @@ var _chains: int = 0
 var _hit: Array = []
 var _target: Node2D = null
 var _spent: bool = false
+var homing := false
+var poison_damage: int = 0
+var poison_duration: float = 0.0
+var source_player: Node = null
 
 
 func _ready() -> void:
@@ -44,6 +50,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var step: float = Spell.projectileSpeed * delta
+	if homing and _target == null:
+		_target = _find_nearest_enemy()
+	if homing and _target != null and is_instance_valid(_target):
+		if not _target.is_in_group("Enemies"):
+			_target = null
 	if _target != null and is_instance_valid(_target) and _target in _hit:
 		_target = _find_next_target() # Une copie l'a déjà touché.
 		if _target == null:
@@ -118,7 +129,17 @@ func _hit_enemy(enemy: Node2D) -> void:
 	if _spent or enemy in _hit:
 		return
 	_hit.append(enemy)
-	enemy.damage(roundi(_damage))
+	enemy.damage(roundi(_damage), _element_name())
+	if Spell.element == Projectile.Element.DARK and enemy.current_health <= 0 and is_instance_valid(source_player):
+		source_player.dark_orb_bonus = source_player.dark_orb_bonus + 0.01
+		if randf() < 0.08:
+			source_player.damage(randi_range(1, 4))
+	_apply_poison(enemy)
+	if ground_burn_duration > 0.0:
+		var ground_fire := GROUND_FIRE_SCRIPT.new()
+		ground_fire.duration = ground_burn_duration
+		get_parent().add_child(ground_fire)
+		ground_fire.global_position = enemy.global_position
 	if randf() < stun_chance:
 		enemy.stun(1.0)
 	_ignite(enemy)
@@ -138,6 +159,38 @@ func _hit_enemy(enemy: Node2D) -> void:
 		_damage *= Spell.chainDamageFactor
 		if fork_budget.left > 0:
 			_fork.call_deferred()
+
+
+func _element_name() -> StringName:
+	match Spell.element:
+		Projectile.Element.FIRE: return &"fire"
+		Projectile.Element.ICE: return &"ice"
+		Projectile.Element.LIGHTNING: return &"lightning"
+		Projectile.Element.DARK: return &"dark"
+		Projectile.Element.POISON: return &"poison"
+		_: return &"physical"
+
+
+func _find_nearest_enemy() -> Node2D:
+	var targets := get_tree().get_nodes_in_group("Enemies")
+	targets.sort_custom(func(a, b): return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
+	return targets[0] if not targets.is_empty() else null
+
+
+func _apply_poison(enemy: Node2D) -> void:
+	var damage := poison_damage if poison_damage > 0 else Spell.poisonDamagePerTick
+	var duration := poison_duration if poison_duration > 0.0 else Spell.poisonDuration
+	if damage <= 0 or duration <= 0.0:
+		return
+	var ticks := maxi(1, ceili(duration))
+	var timer := get_tree().create_timer(1.0, false)
+	timer.timeout.connect(func():
+		if not is_instance_valid(enemy):
+			return
+		for i in ticks:
+			enemy.damage(damage, &"poison")
+			await get_tree().create_timer(1.0, false).timeout
+	, CONNECT_ONE_SHOT)
 
 
 func _ignite(enemy: Node2D) -> void:
@@ -179,7 +232,7 @@ func _splash(direct: Node2D) -> void:
 		var body_radius: float = enemy.get_node("Col").shape.radius
 		var dist := maxf(0.0, center.distance_to(enemy.global_position) - body_radius)
 		if enemy != direct and dist <= radius:
-			enemy.damage(roundi(_damage * lerpf(1.0, Spell.splashMinFactor, dist / radius)))
+			enemy.damage(roundi(_damage * lerpf(1.0, Spell.splashMinFactor, dist / radius)), _element_name())
 			_ignite(enemy)
 
 

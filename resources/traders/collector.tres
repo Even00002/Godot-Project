@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TraderMerchant" format=3 uid="uid://b2ya513mp8gpg"]
+
+[ext_resource type="Script" uid="uid://d1traderres01" path="res://scripts/resources/trader_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bxbkvx58uuf78" path="res://assets/textures/player/Assets_finale_player.png" id="1_2j4ms"]
+
+[resource]
+script = ExtResource("1")
+merchantName = "Collector"
+merchantTexture = ExtResource("1_2j4ms")
+weight = 0.0
+offerFolders = Array[String](["res://resources/trinkets/", "res://resources/upgrades/advanced/", "res://resources/upgrades/perks/"])

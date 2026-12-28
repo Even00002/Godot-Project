@@ -2,11 +2,17 @@ class_name Weapon
 extends Resource
 
 @export var weaponName: String ## The displayed name from the weapon
+@export_enum("Common", "Uncommon", "Rare", "Epic", "Legendary") var rarity: int = 0
 @export var weaponIcon: Texture ## The UI icon of the weapon
 @export var weaponAnim: String ## The attack animation name in PlayerChar/Anim
+@export var comboAnimations: Array[String] = [] ## Attack animations played in order; empty uses weaponAnim.
+@export var traderLocked: bool = false ## True means it cannot be sold by a trader.
+
 @export_group("Sprites")
 @export var weaponLSprite: Texture ## The left-hand texture when the weapon is equipped.
 @export var weaponRSprite: Texture ## The right-hand texture when the weapon is equipped.
+@export var leftHandOffset: Vector2 = Vector2.ZERO
+@export var rightHandOffset: Vector2 = Vector2.ZERO
 @export_group("Sounds")
 @export var soundHit: Array[AudioStream]
 @export var soundMiss: Array[AudioStream]

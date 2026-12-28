@@ -260,9 +260,14 @@ func show_damage(amount):
 	dmg_display.reload_display()
 
 
-func damage(amount):
-	current_health -= amount
-	show_damage(amount)
+func damage(amount, element: StringName = &"physical"):
+	var adjusted: int = amount
+	if element in bossRes.weakElements:
+		adjusted = ceili(float(amount) * 1.25)
+	elif element in bossRes.resistantElements:
+		adjusted = floori(float(amount) * 0.75)
+	current_health -= adjusted
+	show_damage(adjusted)
 	HitFlash.flash([sprite] + parts.get_children())
 
 
@@ -275,10 +280,11 @@ func die():
 	if _dead:
 		return
 	_dead = true
+	Achievements.increment_stat(&"kills")
 	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
 	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
-	player.boss_reward(bossRes)
+	player.boss_reward(bossRes, global_position)
 	queue_free()
 
 

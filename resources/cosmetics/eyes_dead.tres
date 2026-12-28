@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3 uid="uid://cuups26y4e1ut"]
+
+[ext_resource type="Script" uid="uid://byu2aesfx0lap" path="res://scripts/resources/cosmetic_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://whqoow30k0hy" path="res://assets/textures/cosmetics/eyes_dead.png" id="2_xwvuo"]
+
+[resource]
+script = ExtResource("1")
+id = &"eyes_dead"
+displayName = "Dead eyes"
+slot = 2
+rarity = 1
+texture = ExtResource("2_xwvuo")

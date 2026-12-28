@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Projectile" format=3 uid="uid://cmlc0cnxxd1ol"]
+
+[ext_resource type="Texture2D" uid="uid://cunnle0poy3mh" path="res://assets/textures/projectiles/throwing_knife.png" id="1_nd7cc"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_83rw2"]
+
+[resource]
+script = ExtResource("2_83rw2")
+element = 5
+projectileSprite = ExtResource("1_nd7cc")
+projectileSpeed = 750
+projectileDamage = 40
+projectileCost = 1.0
+chainRange = 0.0
+chainDamageFactor = 0.0
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"

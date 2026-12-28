@@ -14,10 +14,13 @@ enum AI_types {
 @export var enemyXp: int ## The amount of xp dropped by the enemy.
 @export var enemyCoinMin: int ## The min amount of coins dropped by the enemy.
 @export var enemyCoinMax: int ## The max amount of coins dropped by the enemy.
+@export_range(0.0, 100.0, 0.1) var spawnWeight: float = 1.0 ## Relative chance when selecting this enemy from a pool.
 
 @export_category("Stats") ## The gameplay properties of the enemy.
 @export var enemyHealth: int = 50 ## The amount of health the enemy has.
 @export var enemySpeed: int = 200 ## The movement speed of the enemy.
+@export var weakElements: Array[StringName] = []
+@export var resistantElements: Array[StringName] = []
 @export_group("Attack") ## The enemy's attacks.
 @export var enemyAttack: EnemyAttack ## The damages that the enemy deals.
 @export_group("AI")

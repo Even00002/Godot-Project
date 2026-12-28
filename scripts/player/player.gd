@@ -27,11 +27,20 @@ var parry_reflects: bool = false ## Upgrade : la parade renvoie les projectiles.
 var can_parry: bool = true
 var _rewards: Array = [] ## Récompenses en attente : niveaux et armes.
 var _reward_open: bool = false
+var blocked_upgrade_tags: Array[StringName] = []
+var unlocked_upgrade_tags: Array[StringName] = []
+var trinkets: Array[Trinket] = []
+var _combo_index: int = 0
+var _combo_queued: bool = false
+var _trinket_visuals: Array[Node2D] = []
+var _trinket_cooldowns: Dictionary = {}
+var _hand_animation_base: Dictionary = {}
 
 var perks: Dictionary = {} ## perk -> nombre de fois pris.
 var spell_textures: Dictionary = {} ## Upgrade.SpellTarget -> texture.
 var thorns: int = 0 ## Dégâts renvoyés aux attaquants de mêlée.
 var _ghost_delay: float = 0.0
+var dark_orb_bonus: float = 0.0
 
 const AUTO_AIM_RANGE := 500.0
 var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
@@ -114,17 +123,20 @@ func _ready() -> void:
 	# Vue de dessus : sans sol, on ne reste plus "accroché" aux ennemis.
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	wall_min_slide_angle = 0.0
+	_cache_hand_animation_tracks()
 	set_weapon()
 	Profile.apply_to($Visual)
 	for hand in [$Visual/LFist, $Visual/RFist]:
 		if hand.texture == hand_sprite:
 			hand.self_modulate = Profile.skin
+	coins = 0 # Monnaie propre à cette partie.
 	current_dash = max_dash
 	dashReloadTimer.wait_time = dash_reload
 	animNode.animation_finished.connect(_on_anim_finished)
 
 
 func _physics_process(delta: float) -> void:
+	_update_trinkets(delta)
 	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
 	
 	if is_dashing:
@@ -194,6 +206,8 @@ func _inputs(move_dir: Vector2) -> void:
 		if can_melee:
 			_play_weapon_sound(weapon.soundMiss)
 			punch()
+		elif is_attacking:
+			_combo_queued = true
 	
 	if _just_pressed("parry") and can_parry:
 		parry()
@@ -212,9 +226,11 @@ func _inputs(move_dir: Vector2) -> void:
 			current_spell = int(len(spellList) - 1)
 		print(current_spell)
 	
-	if _just_pressed("spell_attack"):
-		if can_cast_spell:
-			cast_projectile(spellList[current_spell])
+	var spell_pressed := _just_pressed("spell_attack")
+	var spell_held: bool = bool(touch_actions.get("spell_attack", false)) or Input.is_action_pressed("spell_attack")
+	var flame_held: bool = perks.has(&"flamethrower") and not spellList.is_empty() and spellList[current_spell].splashRadius > 0.0
+	if (spell_pressed or (flame_held and spell_held)) and can_cast_spell:
+		cast_projectile(spellList[current_spell])
 
 
 func start_dash(move_dir: Vector2) -> void:
@@ -258,15 +274,48 @@ func _parry_feedback() -> void:
 	effect.play($PlayerCam)
 
 
+func _cache_hand_animation_tracks() -> void:
+	_hand_animation_base.clear()
+	for animation_name in animNode.get_animation_list():
+		var animation: Animation = animNode.get_animation(animation_name)
+		var tracks := {}
+		for track_idx in animation.get_track_count():
+			var path := String(animation.track_get_path(track_idx))
+			if path != "Visual/LFist:position" and path != "Visual/RFist:position":
+				continue
+			var values: Array[Vector2] = []
+			for key_idx in animation.track_get_key_count(track_idx):
+				values.append(animation.track_get_key_value(track_idx, key_idx))
+			tracks[track_idx] = values
+		_hand_animation_base[animation_name] = tracks
+
+
+func _apply_hand_animation_offsets() -> void:
+	for animation_name in _hand_animation_base:
+		var animation: Animation = animNode.get_animation(animation_name)
+		var tracks: Dictionary = _hand_animation_base[animation_name]
+		for track_idx in tracks:
+			var path := String(animation.track_get_path(track_idx))
+			var offset := weapon.leftHandOffset if path == "Visual/LFist:position" else weapon.rightHandOffset
+			var values: Array = tracks[track_idx]
+			for key_idx in values.size():
+				animation.track_set_key_value(track_idx, key_idx, values[key_idx] + offset)
+
+
 func set_weapon():
 	if weapon.weaponLSprite != null:
 		$Visual/LFist.set_texture(weapon.weaponLSprite)
 	else:
 		$Visual/LFist.set_texture(hand_sprite)
+	$Visual/RFist.set_texture(hand_sprite)
 	if weapon.weaponRSprite != null:
-		$Visual/RFist.set_texture(weapon.weaponRSprite)
+		$Visual/RFist/Weapon.set_texture(weapon.weaponRSprite)
+		$Visual/RFist/Weapon.show()
 	else:
-		$Visual/RFist.set_texture(hand_sprite)
+		$Visual/RFist/Weapon.hide()
+	$Visual/LFist.position = Vector2(-22, -18) + weapon.leftHandOffset
+	$Visual/RFist.position = Vector2(20, -20) + weapon.rightHandOffset
+	_apply_hand_animation_offsets()
 	for hand in [$Visual/LFist, $Visual/RFist]:
 		hand.self_modulate = Profile.skin if hand.texture == hand_sprite else Color.WHITE
 	meleeCooldown.set_wait_time(weapon.attackSpeed)
@@ -312,7 +361,10 @@ func punch(): # Melee attack.
 	can_melee = false
 	
 	is_attacking = true
-	animNode.play(weapon.weaponAnim)
+	var combo = weapon.comboAnimations if not weapon.comboAnimations.is_empty() else [weapon.weaponAnim]
+	var animation_name: String = combo[_combo_index % combo.size()]
+	_combo_index += 1
+	animNode.play(animation_name)
 	
 	var detected = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
 	var targets = []
@@ -332,6 +384,8 @@ func punch(): # Melee attack.
 	
 		if target_hit != null:
 			target_hit.damage(roundi((melee_damage + weapon.damageBonus) * damage_multiplier())) # Apply the damage to the nearest target.
+			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
+				current_mana = minf(max_mana, current_mana + 3.0)
 			_play_weapon_sound(weapon.soundHit)
 		print(target_hit)
 
@@ -339,8 +393,11 @@ func punch(): # Melee attack.
 # <--- AJOUT : déverrouille les animations une fois l'attaque terminée
 # Note : si $Anim est un AnimatedSprite2D, retire "anim_name: StringName" des paramètres
 func _on_anim_finished(anim_name: StringName = &"") -> void:
-	if anim_name == weapon.weaponAnim or anim_name == &"":
+	if anim_name == weapon.weaponAnim or anim_name in weapon.comboAnimations or anim_name == &"":
 		is_attacking = false
+		if _combo_queued and can_melee:
+			_combo_queued = false
+			punch()
 
 
 # Handles player levels
@@ -353,10 +410,50 @@ func level_up(rare_boost: float = 1.0):
 
 
 ## Un boss donne toujours un niveau (upgrades rares favorisées) et son arme.
-func boss_reward(boss: Boss) -> void:
+func boss_reward(boss: Boss, drop_position: Vector2 = Vector2.ZERO) -> void:
 	level_up(BOSS_RARE_BOOST)
-	if boss.bossDrop != null and boss.bossDrop != weapon:
-		_rewards.append({"weapon": boss.bossDrop})
+	var dropped := _roll_boss_weapon(boss)
+	if dropped != null and dropped != weapon:
+		_spawn_weapon_drop(dropped, drop_position)
+
+
+func _roll_boss_weapon(boss: Boss) -> Weapon:
+	var pool := boss.weaponPool
+	if pool.is_empty():
+		return boss.bossDrop
+	var weights := boss.weaponRarityWeights
+	var eligible: Array[Weapon] = []
+	var total := 0.0
+	for item in pool:
+		var weight: float = weights[item.rarity] if item.rarity < weights.size() else 1.0
+		if weight > 0.0:
+			eligible.append(item)
+			total += weight
+	if eligible.is_empty():
+		return null
+	var roll := randf() * total
+	for item in eligible:
+		roll -= weights[item.rarity] if item.rarity < weights.size() else 1.0
+		if roll <= 0.0:
+			return item
+	return eligible.back()
+
+
+func _spawn_weapon_drop(found: Weapon, at_position: Vector2 = Vector2.ZERO) -> void:
+	var drop := preload("res://scenes/pickups/weapon_pickup.tscn").instantiate()
+	drop.weapon_data = found
+	get_parent().add_child(drop)
+	var origin := at_position if at_position != Vector2.ZERO else global_position
+	drop.global_position = origin + Vector2(randf_range(-35, 35), randf_range(-35, 35))
+
+
+func equip_weapon(found: Weapon) -> void:
+	var old_weapon := weapon
+	weapon = found
+	is_attacking = false
+	set_weapon()
+	if old_weapon != null:
+		_spawn_weapon_drop(old_weapon)
 
 
 ## Affiche les récompenses une par une.
@@ -371,7 +468,7 @@ func _next_reward() -> void:
 		menu.decided.connect(_on_weapon_decided.bind(reward.weapon))
 		menu.open(weapon, reward.weapon)
 		return
-	var choices := upgrade_pool.roll(upgrade_choice_count, taken_upgrades, reward.boost)
+	var choices := upgrade_pool.roll(upgrade_choice_count, taken_upgrades, reward.boost, blocked_upgrade_tags, unlocked_upgrade_tags)
 	if choices.is_empty():
 		_next_reward()
 		return
@@ -381,9 +478,7 @@ func _next_reward() -> void:
 
 func _on_weapon_decided(equip: bool, found: Weapon) -> void:
 	if equip:
-		weapon = found
-		is_attacking = false
-		set_weapon()
+		equip_weapon(found)
 	_reward_open = false
 	_next_reward.call_deferred()
 
@@ -396,6 +491,11 @@ func can_reflect() -> bool:
 func damage(amount: int) -> bool:
 	if not can_be_hurt:
 		return false
+	for item in trinkets:
+		if item.effect == Trinket.Effect.AUTO_PARRY and _trinket_cooldowns.get(item, 0.0) <= 0.0:
+			_trinket_cooldowns[item] = item.parryCooldown
+			_parry_feedback()
+			return false
 	if is_parrying:
 		weaponSfx.stream = PARRY_SOUND if weapon.soundParry.is_empty() else weapon.soundParry.pick_random()
 		weaponSfx.play()
@@ -425,9 +525,18 @@ func cast_projectile(spell: Projectile):
 	var element := Upgrade.SpellTarget.FIRE if is_fire else Upgrade.SpellTarget.LIGHTNING if is_lightning else Upgrade.SpellTarget.ICE
 	cast.projectileSprite = spell_textures.get(element, spell_textures.get(Upgrade.SpellTarget.ALL, cast.projectileSprite))
 	var angles: Array = [0.0]
+	var flame_fan := perks.has(&"flamethrower") and is_fire
+	if flame_fan:
+		angles.clear()
+		var count : int = 7 + perks.get(&"flame_count", 0) * 2
+		for i in count:
+			angles.append(randf_range(-8.0, 8.0))
+		cast.projectileSpeed = roundi(cast.projectileSpeed * (0.65 + 0.25 * perks.get(&"flame_range", 0)))
+		cast.splashRadius = 0.0
+		cast.projectileCost *= 0.35
 	var damage_factor := damage_multiplier()
 	
-	if perks.has(&"trinity"):
+	if perks.has(&"trinity") and not flame_fan:
 		angles = [-12.0, 0.0, 12.0]
 		damage_factor *= 0.67
 		cast.projectileCost *= 1.2
@@ -445,23 +554,33 @@ func cast_projectile(spell: Projectile):
 		cast.projectileEffect = null # Plus de ralentissement, mais traverse les ennemis.
 		cast.projectileSpeed = roundi(cast.projectileSpeed * 1.5)
 	
-	if current_mana < cast.projectileCost: # Verify mana cost.
-		return
-	current_mana -= cast.projectileCost
+	if current_mana < cast.projectileCost:
+		if not perks.has(&"blood_power") or current_mana > 0.0:
+			return
+		var health_cost := cast.projectileCost
+		current_health -= health_cost
+		check_health()
+	else:
+		current_mana -= cast.projectileCost
 	spellCooldown.start()
 	can_cast_spell = false
 	
 	for angle in angles:
 		var proj = projectileBase.instantiate()
 		proj.Spell = cast
+		proj.source_player = self
+		if cast.element == Projectile.Element.DARK:
+			proj.damage_factor *= 1.0 + dark_orb_bonus
 		proj.bonus_chain = bonus_chain_targets + perks.get(&"overload", 0)
-		proj.bonus_splash = bonus_splash_radius
-		proj.damage_factor = damage_factor
+		proj.bonus_splash = 0.0 if flame_fan else bonus_splash_radius
+		proj.damage_factor = damage_factor * (0.15 if flame_fan else 1.0)
 		proj.stun_chance = 0.15 * perks.get(&"static_shock", 0) if is_lightning else 0.0
 		proj.freeze_level = perks.get(&"deep_freeze", 0)
 		proj.pierce = crystal
 		proj.burn_damage = 4 * perks.get(&"napalm", 0) if is_fire else 0
+		proj.ground_burn_duration = 2.5 if flame_fan and perks.has(&"flame_scorch") else 0.0
 		proj.fork_budget = {"left": 3 * perks.get(&"fork", 0) if is_lightning else 0}
+		proj.homing = perks.has(&"brutal_motive")
 		get_parent().add_child(proj)
 		proj.global_transform = global_transform
 		proj.global_position = spellSpawn.global_position
@@ -474,6 +593,18 @@ func add_perk(perk: StringName) -> void:
 		health_regen *= 0.5
 	elif perk == &"thorns":
 		thorns += 10
+	elif perk == &"throwing_knives":
+		spellList.clear()
+		spellList.append(load("res://resources/projectiles/throwing_knife.tres"))
+		max_mana = 5.0
+		mana_regen = 1.0
+		current_mana = minf(current_mana, max_mana)
+	elif perk == &"dark_orb":
+		if not spellList.has(load("res://resources/projectiles/dark_orb.tres")):
+			spellList.append(load("res://resources/projectiles/dark_orb.tres"))
+	elif perk == &"poison_dart":
+		if not spellList.has(load("res://resources/projectiles/poison_dart.tres")):
+			spellList.append(load("res://resources/projectiles/poison_dart.tres"))
 
 
 var _run_ended: bool = false
@@ -482,7 +613,19 @@ func game_over():
 	if _run_ended:
 		return
 	_run_ended = true
+	set_physics_process(false)
 	Profile.reward(get_parent().current_wave_idx - 1) # La vague en cours ne compte pas.
+	Achievements.increment_stat(&"coins_earned", Profile.last_reward)
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	get_parent().add_child(layer)
+	var fade := ColorRect.new()
+	fade.color = Color(1, 1, 1, 0)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(fade)
+	var tween := layer.create_tween()
+	tween.tween_property(fade, "color:a", 1.0, 0.55)
+	await tween.finished
 	get_tree().change_scene_to_packed(gameover_scene)
 
 
@@ -520,6 +663,9 @@ func _spawn_ghost() -> void:
 
 func _on_melee_cooldown_end() -> void:
 	can_melee = true
+	if _combo_queued and not is_attacking:
+		_combo_queued = false
+		punch()
 
 
 func _on_spell_cooldown_end() -> void:
@@ -551,6 +697,10 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 		spell_textures[upgrade.projectileTarget] = upgrade.projectileTexture
 	if upgrade.isAdvanced:
 		upgrade._apply_effect(self)
+	for tag in upgrade.blocksTags:
+		if tag not in blocked_upgrade_tags: blocked_upgrade_tags.append(tag)
+	for tag in upgrade.unlocksTags:
+		if tag not in unlocked_upgrade_tags: unlocked_upgrade_tags.append(tag)
 	taken_upgrades[upgrade] = taken_upgrades.get(upgrade, 0) + 1
 	_reward_open = false
 	_next_reward.call_deferred()
@@ -575,3 +725,106 @@ func _on_dash_reload_timeout() -> void:
 		dashReloadTimer.start(dash_reload)
 	else:
 		dashReloadTimer.stop()
+
+
+func add_trinket(item: Trinket) -> bool:
+	if trinkets.size() >= 3 or item == null:
+		return false
+	trinkets.append(item)
+	return true
+
+
+func buy_trader_item(item: Resource) -> bool:
+	if item == null:
+		return false
+	if item is Weapon:
+		equip_weapon(item)
+	elif item is Trinket:
+		if not add_trinket(item):
+			return false
+	elif item is Upgrade:
+		_on_upgrade_chosen(item)
+	elif item is Projectile:
+		if item not in spellList:
+			spellList.append(item)
+	else:
+		return false
+	return true
+
+
+func collect_weapon(weapon_data: Weapon) -> void:
+	if weapon_data != null and weapon_data != weapon:
+		equip_weapon(weapon_data)
+
+
+func _update_trinkets(delta: float) -> void:
+	while _trinket_visuals.size() < trinkets.size():
+		var visual := Sprite2D.new()
+		visual.scale = Vector2(0.35, 0.35)
+		add_child(visual)
+		_trinket_visuals.append(visual)
+	for i in _trinket_visuals.size():
+		var visual := _trinket_visuals[i]
+		if i >= trinkets.size():
+			visual.hide()
+			continue
+		var item := trinkets[i]
+		_trinket_cooldowns[item] = maxf(0.0, _trinket_cooldowns.get(item, 0.0) - delta)
+		visual.show()
+		visual.scale = Vector2(0.025, 0.025)
+		visual.texture = item.trinketSprite
+		var angle := Time.get_ticks_msec() / 1000.0 + TAU * float(i) / maxf(1.0, trinkets.size())
+		visual.position = Vector2(cos(angle), sin(angle)) * 48.0
+		if item.effect in [Trinket.Effect.ORBITAL_SHOTS, Trinket.Effect.COPY_FIRE, Trinket.Effect.COPY_ICE, Trinket.Effect.COPY_LIGHTNING, Trinket.Effect.COPY_CURRENT]:
+			if _trinket_cooldowns[item] <= 0.0:
+				var targets := get_tree().get_nodes_in_group("Enemies")
+				targets.sort_custom(func(a, b): return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
+				if not targets.is_empty() and global_position.distance_to(targets[0].global_position) <= item.range:
+					var direction := global_position.direction_to(targets[0].global_position)
+					var proj = projectileBase.instantiate()
+					proj.Spell = _trinket_spell(item)
+					get_parent().add_child(proj)
+					proj.global_position = global_position
+					proj.rotation = direction.angle()
+					_trinket_cooldowns[item] = item.cooldown
+
+
+func _trinket_spell(item: Trinket) -> Projectile:
+	var source: Projectile = item.projectile
+	match item.effect:
+		Trinket.Effect.COPY_FIRE:
+			source = _find_spell(0)
+		Trinket.Effect.COPY_ICE:
+			source = _find_spell(2)
+		Trinket.Effect.COPY_LIGHTNING:
+			source = _find_spell(1)
+		Trinket.Effect.COPY_CURRENT:
+			source = spellList[current_spell] if not spellList.is_empty() else item.projectile
+	var cast := source.duplicate() if source != null else item.projectile
+	if cast == null:
+		return item.projectile
+	if item.effect == Trinket.Effect.COPY_FIRE and perks.has(&"nuke"):
+		cast.projectileSpeed = roundi(cast.projectileSpeed * 0.6)
+		cast.splashRadius *= 3.0
+	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.FIRE, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_FIRE else cast.projectileSprite
+	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.ICE, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_ICE else cast.projectileSprite
+	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.LIGHTNING, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_LIGHTNING else cast.projectileSprite
+	return cast
+
+
+func _find_spell(kind: int) -> Projectile:
+	for spell in spellList:
+		if kind == 0 and spell.splashRadius > 0.0:
+			return spell
+		if kind == 1 and spell.chainTargets > 0:
+			return spell
+		if kind == 2 and spell.splashRadius <= 0.0 and spell.chainTargets <= 0:
+			return spell
+	return item_projectile_fallback(kind)
+
+
+func item_projectile_fallback(kind: int) -> Projectile:
+	match kind:
+		0: return load("res://resources/projectiles/fireball.tres")
+		1: return load("res://resources/projectiles/lightning_bolt.tres")
+		_: return load("res://resources/projectiles/iceball.tres")

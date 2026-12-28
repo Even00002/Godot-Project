@@ -10,9 +10,9 @@ extends Resource
 
 
 # taken: Dictionary { Upgrade -> nombre de fois prise }
-func roll(count: int, taken: Dictionary, rare_boost: float = 1.0) -> Array[Upgrade]:
+func roll(count: int, taken: Dictionary, rare_boost: float = 1.0, blocked_tags: Array[StringName] = [], unlocked_tags: Array[StringName] = []) -> Array[Upgrade]:
 	var result: Array[Upgrade] = []
-	var available := _get_available(taken)
+	var available := _get_available(taken, blocked_tags, unlocked_tags)
 	
 	for i in count:
 		var by_rarity := _group_by_rarity(available)
@@ -26,12 +26,14 @@ func roll(count: int, taken: Dictionary, rare_boost: float = 1.0) -> Array[Upgra
 	return result
 
 
-func _get_available(taken: Dictionary) -> Array[Upgrade]:
+func _get_available(taken: Dictionary, blocked_tags: Array[StringName] = [], unlocked_tags: Array[StringName] = []) -> Array[Upgrade]:
 	var list: Array[Upgrade] = []
 	for upgrade in upgrades:
 		var times: int = taken.get(upgrade, 0)
-		var blocked := upgrade is PerkUpgrade and taken.keys().any(func(t): return t is PerkUpgrade and t.perk in upgrade.blockedBy)
-		if not blocked and (upgrade.maxStacks == 0 or times < upgrade.maxStacks):
+		var blocked = upgrade is PerkUpgrade and taken.keys().any(func(t): return t is PerkUpgrade and t.perk in upgrade.blockedBy)
+		var tag_blocked = upgrade.upgradeTags.any(func(tag): return tag in blocked_tags)
+		var tag_locked = upgrade.requiresTags.any(func(tag): return tag not in unlocked_tags)
+		if not blocked and not tag_blocked and not tag_locked and (upgrade.maxStacks == 0 or times < upgrade.maxStacks):
 			list.append(upgrade)
 	return list
 

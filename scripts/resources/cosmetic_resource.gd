@@ -12,5 +12,8 @@ enum Rarity { COMMON, RARE, EPIC }
 @export var displayName: String
 @export var slot: Slot
 @export var rarity: Rarity
-@export var texture: Texture2D
+@export var texture: Texture2D ## Static sprite texture.
+@export var sprite_frames: SpriteFrames ## Optional animated cosmetic; takes priority over texture.
+@export var animation_name: StringName = &"default"
+@export var animation_speed: float = 1.0
 @export var unlockedByDefault: bool = false

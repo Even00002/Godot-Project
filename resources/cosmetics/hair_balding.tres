@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3 uid="uid://cxylxmeq1356i"]
+
+[ext_resource type="Script" uid="uid://byu2aesfx0lap" path="res://scripts/resources/cosmetic_resource.gd" id="1_e3csg"]
+[ext_resource type="Texture2D" uid="uid://c6y52frclcxrc" path="res://assets/textures/cosmetics/hair_old.png" id="2_e3csg"]
+
+[resource]
+script = ExtResource("1_e3csg")
+id = &"hair_balding"
+displayName = "Balding"
+slot = 1
+texture = ExtResource("2_e3csg")

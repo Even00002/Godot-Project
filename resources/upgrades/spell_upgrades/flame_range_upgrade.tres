@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://bg4goe2e21ykk"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_j5ypd"]
+[ext_resource type="Texture2D" uid="uid://bxket64vikclr" path="res://assets/textures/ui/card_arts/fireball_card.png" id="3_xshxl"]
+
+[resource]
+script = ExtResource("1")
+perk = &"flame_range"
+upgradeName = "Longer Flame"
+upgradeDescription = "Increases flamethrower projectile speed and effective reach."
+upgradeRarity = 1
+upgradeIcon = ExtResource("3_xshxl")
+maxStacks = 3
+isAdvanced = true
+requiresTags = Array[StringName]([&"flamethrower"])

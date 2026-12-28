@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bogqnj7uqlvqy"]
+
+[ext_resource type="Script" uid="uid://ccxuow026wk1q" path="res://scripts/trader_event.gd" id="1_ogdah"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trader"]
+radius = 105.0
+
+[node name="TraderEvent" type="Node2D" unique_id=2053983178]
+script = ExtResource("1_ogdah")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=144702548]
+scale = Vector2(0.1, 0.1)
+
+[node name="Prompt" type="Label" parent="." unique_id=849013309]
+offset_left = -180.0
+offset_top = -25.0
+offset_right = 180.0
+offset_bottom = -2.0
+text = "TRADER  •  Press E"
+horizontal_alignment = 1
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=756378553]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=252091569]
+shape = SubResource("CircleShape2D_trader")

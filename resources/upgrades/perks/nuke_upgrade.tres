@@ -11,6 +11,7 @@ font_color = Color(0, 0, 0, 1)
 [resource]
 script = ExtResource("1")
 perk = &"nuke"
+blockedBy = Array[StringName]([&"flamethrower"])
 upgradeName = "Nuke"
 upgradeDescription = "Fireball: slower, huge area, double damage."
 upgradeRarity = 4

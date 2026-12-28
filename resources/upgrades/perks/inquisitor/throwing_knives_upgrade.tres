@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://cpb5rjy14scn1"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_4cg18"]
+
+[resource]
+script = ExtResource("1")
+perk = &"throwing_knives"
+upgradeName = "Throwing Knives"
+upgradeDescription = "Replace elemental spells with Throwing Knives. Mana becomes 5 and regenerates at 1."
+isAdvanced = true

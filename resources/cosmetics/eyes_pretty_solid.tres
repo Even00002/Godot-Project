@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3 uid="uid://c78ynijx7kcwi"]
+
+[ext_resource type="Script" uid="uid://byu2aesfx0lap" path="res://scripts/resources/cosmetic_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dkfr8bpe4a5ai" path="res://assets/textures/cosmetics/eyes_pretty_solid.png" id="2_tsqqn"]
+
+[resource]
+script = ExtResource("1")
+id = &"eyes_solid"
+displayName = "Pretty solid eyes"
+slot = 2
+rarity = 2
+texture = ExtResource("2_tsqqn")

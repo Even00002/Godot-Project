@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://c5yv2kovin4k8" path="res://assets/sound/punch-heavy_2.mp3" id="2_als1l"]
 [ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_ouqj3"]
 [ext_resource type="AudioStream" uid="uid://di0kydyejchjm" path="res://assets/sound/punch-heavy_3.mp3" id="4_7wwn4"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="6_lfone"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_isiq3"]
 radius = 25.999998
@@ -15,8 +16,10 @@ script = ExtResource("1_8qgt7")
 weaponName = "Fists"
 weaponIcon = ExtResource("2_ouqj3")
 weaponAnim = "punch"
+comboAnimations = Array[String](["punch", "punch_0", "punch_1", "punch_0"])
+traderLocked = true
 weaponLSprite = ExtResource("2_ouqj3")
-weaponRSprite = ExtResource("2_ouqj3")
+weaponRSprite = ExtResource("6_lfone")
 soundHit = Array[AudioStream]([ExtResource("2_als1l")])
 soundMiss = Array[AudioStream]([ExtResource("2_6a234")])
 soundParry = Array[AudioStream]([ExtResource("4_7wwn4")])

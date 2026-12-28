@@ -20,6 +20,8 @@
 [ext_resource type="AudioStream" uid="uid://0aqtxq6b4uua" path="res://assets/sound/zombie-summon.mp3" id="14_gq7g0"]
 [ext_resource type="Resource" uid="uid://3rym8gx06wtw" path="res://resources/enemies/bosses/minions/electrozombie.tres" id="14_ma2oh"]
 [ext_resource type="Script" uid="uid://dft77ir6rm8hk" path="res://scripts/resources/abilities/summon_ability.gd" id="15_gq7g0"]
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="21_i1f7p"]
+[ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="weapon_rare"]
 
 [sub_resource type="Resource" id="Resource_4heuk"]
 script = ExtResource("4_xevw5")
@@ -31,6 +33,7 @@ metadata/_custom_type_script = "uid://dda0m7qu7fka"
 [sub_resource type="Resource" id="Resource_yye4w"]
 script = ExtResource("2_ldlfw")
 windup = 0.28
+attackDelay = 0.2
 attackSoundMiss = Array[AudioStream]([ExtResource("5_gsx4r"), ExtResource("6_jwcae")])
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_4heuk")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
@@ -41,6 +44,7 @@ attackMelee = true
 meleeDamage = 30
 meleeRange = 1000
 meleeRadius = 85.0
+attackDelay = 0.5
 attackSoundMiss = Array[AudioStream]([ExtResource("5_kak45")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -52,6 +56,7 @@ metadata/_custom_type_script = "uid://bx3uaxjf4tdrh"
 
 [sub_resource type="Resource" id="Resource_rvo7g"]
 script = ExtResource("2_ldlfw")
+attackDelay = 0.3
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_uq4kr")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -73,6 +78,7 @@ metadata/_custom_type_script = "uid://digh4ir7awioy"
 
 [sub_resource type="Resource" id="Resource_ldlfw"]
 script = ExtResource("2_ldlfw")
+attackDelay = 0.2
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_xcjpb")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -86,6 +92,7 @@ metadata/_custom_type_script = "uid://dft77ir6rm8hk"
 
 [sub_resource type="Resource" id="Resource_fkxg1"]
 script = ExtResource("2_ldlfw")
+attackDelay = 0.3
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_o5ppf")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -103,6 +110,8 @@ radius = 35.0
 script = ExtResource("14_8rppu")
 bossName = "Electrolich"
 bossDrop = ExtResource("1_pv7x6")
+weaponPool = Array[ExtResource("21_i1f7p")]([ExtResource("1_pv7x6"), ExtResource("weapon_rare")])
+weaponRarityWeights = Array[float]([50.0, 30.0, 15.0, 4.0, 1.0])
 bossPattern = Array[ExtResource("2_ldlfw")]([SubResource("Resource_yye4w"), SubResource("Resource_7a4vq"), SubResource("Resource_rvo7g"), SubResource("Resource_ldlfw"), SubResource("Resource_fkxg1")])
 patternAnims = Array[String](["attack_electrolich_0", "attack_electrolich_1", "attack_electrolich_2", "attack_electrolich_3", "attack_electrolich_3"])
 parts = Array[Texture]([ExtResource("5_4heuk"), ExtResource("5_4heuk"), ExtResource("7_7a4vq")])
@@ -110,6 +119,8 @@ parts_pos = Array[Vector2]([Vector2(-380, -209.99997), Vector2(390, -210.00002),
 enemyName = "Electrolich"
 enemyTier = 5
 enemyXp = 30
+enemyCoinMin = 10
+enemyCoinMax = 15
 enemyHealth = 300
 enemySpeed = 50
 enemyAttack = SubResource("Resource_d837k")

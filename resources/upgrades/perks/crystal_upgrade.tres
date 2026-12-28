@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://chcuthyyixiub"]
 
 [ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://duo45jup7yadk" path="res://assets/textures/projectiles/ice_crystal.png" id="1_k8qwm"]
 [ext_resource type="Texture2D" uid="uid://bmvwpejn47toj" path="res://assets/textures/ui/card_arts/ice_unique_card.png" id="2"]
 [ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_je5d7"]
 
@@ -17,4 +18,5 @@ upgradeIcon = ExtResource("2")
 upgradeStyle = SubResource("style")
 maxStacks = 1
 isAdvanced = true
+projectileTexture = ExtResource("1_k8qwm")
 projectileTarget = 2

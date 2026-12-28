@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_r48kr")
+element = 2
 projectileSprite = ExtResource("1_dlexq")
 projectileSpeed = 300
 projectileDamage = 15

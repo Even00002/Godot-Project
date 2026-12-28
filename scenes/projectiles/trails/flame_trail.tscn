@@ -12,6 +12,7 @@ offsets = PackedFloat32Array(0, 0.16049382, 0.37654322, 1)
 colors = PackedColorArray(1, 0.7176471, 0, 1, 1, 0.84705883, 0, 0.8509804, 0.42352942, 0.42352942, 0.42352942, 0.93333334, 0.40392157, 0.40392157, 0.40392157, 0.2)
 
 [node name="FlameTrail" type="CPUParticles2D" unique_id=1739630765]
+show_behind_parent = true
 emitting = false
 amount = 64
 randomness = 0.25

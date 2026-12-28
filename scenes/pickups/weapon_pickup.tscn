@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bhfpivai2swik"]
+
+[ext_resource type="Script" uid="uid://2j4brcxs6x8j" path="res://scripts/pickups/weapon_pickup.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgs2lapo1k0nt" path="res://assets/textures/player/weapons/spear.png" id="2_08ttg"]
+
+[sub_resource type="CircleShape2D" id="Circle"]
+radius = 199.99998
+
+[node name="WeaponPickup" type="Area2D" unique_id=1413266717]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1482319683]
+position = Vector2(14.000003, 8.999999)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_08ttg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1665623968]
+scale = Vector2(0.025, 0.025)
+shape = SubResource("Circle")
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=771804851]
+wait_time = 60.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]

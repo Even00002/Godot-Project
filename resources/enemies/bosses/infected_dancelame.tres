@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="Boss" format=3 uid="uid://lgr541g6peta"]
+
+[ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="1_wlqx1"]
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_vqhkn"]
+[ext_resource type="Texture2D" uid="uid://dvx7tn1p6pttp" path="res://assets/textures/enemies/Bosses/InfectedDancelame/InfectedDancelame_body.png" id="3_3lyth"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_fd67e"]
+[ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="3_ko6vq"]
+[ext_resource type="Texture2D" uid="uid://bxxm5g5pmxmfw" path="res://assets/textures/enemies/Bosses/InfectedDancelame/InfectedDancelame_arms.png" id="3_vqhkn"]
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="4_3lyth"]
+[ext_resource type="AudioStream" uid="uid://6kojr14m23o8" path="res://assets/sound/slice_a.mp3" id="4_7vnl5"]
+[ext_resource type="Texture2D" uid="uid://bbclf2cmftm1k" path="res://assets/textures/enemies/Bosses/InfectedDancelame/InfectedDancelame_Scythes.png" id="4_ko6vq"]
+[ext_resource type="AudioStream" uid="uid://bvky7fi74tadq" path="res://assets/sound/slice_b.mp3" id="4_qhm0s"]
+[ext_resource type="Resource" uid="uid://csqqbyi1gs6mm" path="res://resources/weapons/wooden_sword_weapon.tres" id="5_fd67e"]
+[ext_resource type="AudioStream" uid="uid://g46f05sjlque" path="res://assets/sound/knife-throw.mp3" id="6_0xg7p"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="6_3cei4"]
+[ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="6_7vnl5"]
+[ext_resource type="Script" uid="uid://digh4ir7awioy" path="res://scripts/resources/abilities/volley_ability.gd" id="7_0xg7p"]
+[ext_resource type="Texture2D" uid="uid://cunnle0poy3mh" path="res://assets/textures/projectiles/throwing_knife.png" id="7_dcmyl"]
+
+[sub_resource type="Resource" id="Resource_7vnl5"]
+script = ExtResource("2_vqhkn")
+attackMelee = true
+meleeDamage = 30
+meleeRange = 60
+meleeRadius = 70.0
+meleePos = Vector2(35, 0)
+windup = 0.27
+attackDelay = 0.1
+attackSoundHit = Array[AudioStream]([ExtResource("4_qhm0s")])
+attackSoundMiss = Array[AudioStream]([ExtResource("4_7vnl5")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_qhm0s"]
+script = ExtResource("2_vqhkn")
+attackMelee = true
+meleeRange = 40
+meleeRadius = 50.0
+meleePos = Vector2(25, 0)
+windup = 0.2
+attackDelay = 0.3
+attackSoundHit = Array[AudioStream]([ExtResource("4_qhm0s")])
+attackSoundMiss = Array[AudioStream]([ExtResource("4_7vnl5")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_d03yh"]
+script = ExtResource("6_3cei4")
+projectileSprite = ExtResource("7_dcmyl")
+projectileSpeed = 750
+projectileDamage = 20
+projectileCost = 0.0
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_dcmyl"]
+script = ExtResource("7_0xg7p")
+projectile = SubResource("Resource_d03yh")
+count = 1
+spread = 0.0
+anglePerRepeat = 5.0
+repeat = 5
+castSound = ExtResource("6_0xg7p")
+metadata/_custom_type_script = "uid://digh4ir7awioy"
+
+[sub_resource type="Resource" id="Resource_soo7a"]
+script = ExtResource("2_vqhkn")
+windup = 0.1
+attackDelay = 0.2
+abilities = Array[ExtResource("3_fd67e")]([SubResource("Resource_dcmyl")])
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_3lyth"]
+script = ExtResource("2_vqhkn")
+meleeDamage = 0
+meleeRange = 0
+rangedDistance = 0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fd67e"]
+radius = 27.073973
+
+[resource]
+script = ExtResource("3_ko6vq")
+bossName = "Infected Dancelame"
+bossDrop = ExtResource("1_wlqx1")
+weaponPool = Array[ExtResource("4_3lyth")]([ExtResource("5_fd67e"), ExtResource("6_7vnl5"), ExtResource("1_wlqx1")])
+bossPattern = Array[ExtResource("2_vqhkn")]([SubResource("Resource_7vnl5"), SubResource("Resource_qhm0s"), SubResource("Resource_soo7a")])
+patternAnims = Array[String](["attack_dancelame_0", "attack_dancelame_1", "attack_dancelame_2"])
+parts = Array[Texture]([ExtResource("3_vqhkn"), ExtResource("3_vqhkn"), ExtResource("4_ko6vq")])
+parts_pos = Array[Vector2]([Vector2(-300, -119.99998), Vector2(310, -90.000015), Vector2(440.00003, 119.99997)])
+spawnWeight = 0.8
+enemyAttack = SubResource("Resource_3lyth")
+enemySprite = ExtResource("3_3lyth")
+enemyCollider = SubResource("CircleShape2D_fd67e")
+metadata/_custom_type_script = "uid://b5quhpc2k2e31"

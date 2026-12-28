@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3]
+[ext_resource type="Script" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[resource]
+script = ExtResource("1")
+perk = &"poison_dart"
+upgradeName = "Poison dart"
+upgradeDescription = "Add Poison Dart, which applies damage over time."
+isAdvanced = true

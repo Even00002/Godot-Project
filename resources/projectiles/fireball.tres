@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_6xbuf")
+element = 1
 projectileSprite = ExtResource("1_x2knq")
 projectileDamage = 20
 splashRadius = 45.0

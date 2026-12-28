@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/achievement_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"survivor"
+title = "Survivor"
+description = "Clear 10 waves."
+stat = &"waves_cleared"
+target = 10

@@ -18,6 +18,8 @@ const BOSS_SCALE := 1.8
 @export var current_wave: Array[Enemy]
 @export var wave_id: int
 @export var current_wave_idx: int = 0
+@export_range(0.0, 1.0, 0.01) var trader_wave_chance: float = 0.18
+@export var trader_min_wave: int = 2
 
 @onready var enemy_manager = $Enemies
 @onready var level_manager = $Level
@@ -25,6 +27,7 @@ const BOSS_SCALE := 1.8
 @onready var event_sound = $GameSound
 
 var spawner
+var _trader_pending: bool = false
 
 var wave_on_cooldown: bool = true
 var is_spawning: bool = false
@@ -46,13 +49,16 @@ func _ready() -> void:
 		wave_delay.start()
 
 func _process(_delta: float) -> void:
-	print(enemy_manager.get_children())
-	spawner.progress += 10
+	spawner.progress += randi_range(5,25)
 	
 	if not wave_on_cooldown and not is_spawning and _alive_count() == 0:
 		wave_on_cooldown = true
 		_slow_motion()
 		_banner.announce("WAVE %d CLEARED" % current_wave_idx)
+		Achievements.increment_stat(&"waves_cleared")
+		if not _trader_pending and _should_spawn_trader():
+			_spawn_trader()
+			return
 		if load_wave():
 			wave_delay.start()
 
@@ -103,7 +109,7 @@ func load_wave() -> bool:
 			for i in roundi(mob.enemyAmount * gamemode.enemyAmountMultiplier):
 				var type: Enemy = mob.enemyType
 				if (gamemode.randomFromPool or type == null) and not gamemode.enemyPool.is_empty():
-					type = gamemode.enemyPool.pick_random()
+					type = _weighted_pick(gamemode.enemyPool)
 				if type != null:
 					current_wave.append(_make_enemy(type, number))
 		wave_id = wave_data.waveID
@@ -133,13 +139,13 @@ func _build_endless_wave(number: int) -> void:
 			var affordable := pool.filter(func(e: Enemy): return maxi(e.enemyTier, 1) <= budget)
 			if affordable.is_empty():
 				break
-			var picked: Enemy = affordable.pick_random()
+			var picked: Enemy = _weighted_pick(affordable)
 			budget -= maxi(picked.enemyTier, 1)
 			current_wave.append(_make_enemy(picked, number))
 	else:
 		var amount := gamemode.endless_baseAmount * pow(1.0 + gamemode.endless_enemyIncrease, number - 1)
 		for i in mini(roundi(amount * gamemode.enemyAmountMultiplier), MAX_WAVE_SIZE):
-			current_wave.append(_make_enemy(pool.pick_random(), number))
+			current_wave.append(_make_enemy(_weighted_pick(pool), number))
 
 
 ## Copie l'ennemi pour appliquer la difficulté sans modifier le fichier .tres.
@@ -178,10 +184,10 @@ func _add_boss(number: int) -> void:
 	#	pool = gamemode.endless_enemyPool
 	#if pool.is_empty():
 	#	return
-	#var boss := _make_enemy(pool.pick_random(), number)
+	#var boss := _make_enemy(_weighted_pick(pool), number)
 	if pool.is_empty():
 		return
-	var boss := _make_enemy(pool.pick_random(), number)
+	var boss := _make_enemy(_weighted_pick(pool), number)
 	#if gamemode.endless_bossPool.is_empty():
 	#	boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
 	#	boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
@@ -224,6 +230,8 @@ func win() -> void:
 	if current_wave_idx == 0: # Aucune vague configurée.
 		return
 	Profile.reward(current_wave_idx)
+	Achievements.increment_stat(&"coins_earned", Profile.last_reward)
+	Achievements.increment_stat(&"victories")
 	_banner.announce.call_deferred("VICTORY!  +%d coins" % Profile.last_reward)
 	await get_tree().create_timer(3.0, false).timeout
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
@@ -233,3 +241,39 @@ func _on_wave_delay_timeout() -> void:
 	wave_on_cooldown = false
 	_banner.announce("WAVE %d" % current_wave_idx)
 	spawn_enemies()
+
+
+func _weighted_pick(items: Array) -> Variant:
+	var total := 0.0
+	for item in items:
+		var weight := float(item.get("spawnWeight")) if item.get("spawnWeight") != null else 1.0
+		total += maxf(0.0, weight)
+	if total <= 0.0:
+		return items.pick_random() if not items.is_empty() else null
+	var roll := randf() * total
+	for item in items:
+		roll -= maxf(0.0, float(item.get("spawnWeight")) if item.get("spawnWeight") != null else 1.0)
+		if roll <= 0.0:
+			return item
+	return items.back()
+
+
+func _should_spawn_trader() -> bool:
+	# Une vague marchande remplace environ une vague sur cinq, jamais la première.
+	return current_wave_idx >= trader_min_wave and randf() < trader_wave_chance
+
+
+func _spawn_trader() -> void:
+	_trader_pending = true
+	var trader = preload("res://scenes/npc/trader.tscn").instantiate()
+	trader.player = player_node
+	trader.game_logic = self
+	trader.global_position = level_manager.get_child(0).global_position + Vector2(1024, 512)
+	add_child(trader)
+	trader.finished.connect(_on_trader_finished)
+
+
+func _on_trader_finished() -> void:
+	_trader_pending = false
+	if load_wave():
+		wave_delay.start()

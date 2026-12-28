@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://de021shhwke15"]
+
+[ext_resource type="Script" uid="uid://la4myrahypru" path="res://scripts/resources/achievement_resource.gd" id="1_82ypw"]
+
+[resource]
+script = ExtResource("1_82ypw")
+id = &"monster_hunter"
+title = "Purifier"
+description = "Defeat 50 enemies."
+stat = &"kills"
+target = 50

@@ -4,6 +4,8 @@
 class_name Projectile
 extends Resource
 
+enum Element { NONE, FIRE, ICE, LIGHTNING, DARK, PHYSICAL, POISON }
+@export var element: Element = Element.NONE
 @export var projectileSprite: Texture ## The projectile's texture.
 
 @export var projectileSpeed: int = 400 ## The projectile's speed.
@@ -22,3 +24,7 @@ extends Resource
 @export var trailParticles: PackedScene ## Replace later, what does the particles look like.
 "script"
 @export var projectileEffect: PackedScene
+
+@export_group("Status")
+@export var poisonDamagePerTick: int = 0
+@export var poisonDuration: float = 0.0

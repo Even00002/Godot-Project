@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3 uid="uid://dui5omhqqxx7m"]
+
+[ext_resource type="Script" uid="uid://byu2aesfx0lap" path="res://scripts/resources/cosmetic_resource.gd" id="1_jiffc"]
+[ext_resource type="Texture2D" uid="uid://b33q63bm151fh" path="res://assets/textures/cosmetics/hair_bun_b.png" id="2_jiffc"]
+
+[resource]
+script = ExtResource("1_jiffc")
+id = &"hair_bun_b"
+displayName = "Bun (b)"
+slot = 1
+texture = ExtResource("2_jiffc")

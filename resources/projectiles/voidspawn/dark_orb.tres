@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Projectile" format=3 uid="uid://lfuye74caud2"]
+
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwhyo5sqo23p8" path="res://assets/textures/projectiles/lightningball.png" id="1_sdadv"]
+
+[resource]
+script = ExtResource("1")
+element = 4
+projectileSprite = ExtResource("1_sdadv")
+projectileSpeed = 260
+projectileDamage = 24
+projectileCost = 8.0
