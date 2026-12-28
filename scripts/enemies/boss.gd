@@ -277,6 +277,7 @@ func die():
 	_dead = true
 	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
+	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
 	player.boss_reward(bossRes)
 	queue_free()
 

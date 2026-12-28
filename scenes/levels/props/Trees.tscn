@@ -16,3 +16,6 @@ shape = SubResource("CircleShape2D_c6smh")
 position = Vector2(77, 6)
 scale = Vector2(0.22091733, 0.22123429)
 texture = ExtResource("1_t0m75")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1382480611]
+radius = 25.0

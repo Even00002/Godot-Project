@@ -2011,9 +2011,9 @@ terrain_set_0/terrain_3/color = Color(0.009151749, 0.55567855, 3.85046e-07, 1)
 sources/0 = SubResource("TileSetAtlasSource_4tcl0")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_bfxgj"]
-vertices = PackedVector2Array(1480.0781, -350, 1489.9063, 840.03906, -622.0625, 848.9531, -629.9297, -351.9922)
+vertices = PackedVector2Array(1480.0781, -350, 1489.9063, 840, -618.09375, 840.9922, -629.8906, -351.9922)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(1490, -360, 1500, 850, -632, 859, -640, -362)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1490, -360, 1500, 850, -628, 851, -640, -362)])
 
 [sub_resource type="Curve2D" id="Curve2D_dywbp"]
 _data = {

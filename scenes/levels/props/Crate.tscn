@@ -15,3 +15,7 @@ shape = SubResource("RectangleShape2D_853w4")
 position = Vector2(-1, 21.000002)
 scale = Vector2(0.06915323, 0.06915323)
 texture = ExtResource("1_6200u")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1207138204]
+radius = 5.0
+vertices = PackedVector2Array(-31, -34, 33, -34, 33, 31, -32, 31)

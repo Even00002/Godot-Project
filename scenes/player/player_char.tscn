@@ -282,6 +282,9 @@ position = Vector2(20, -20)
 scale = Vector2(0.075, 0.075)
 texture = ExtResource("12_6vjrp")
 
+[node name="Weapon" type="Sprite2D" parent="Visual/RFist" unique_id=1492802546]
+texture = ExtResource("12_6vjrp")
+
 [node name="MeleeArea" type="Area2D" parent="." unique_id=422299645]
 rotation = 1.5707964
 

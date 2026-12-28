@@ -12,6 +12,8 @@ enum AI_types {
 @export var enemyName: String ## The enemy name.
 @export_range(1, 5) var enemyTier: int
 @export var enemyXp: int ## The amount of xp dropped by the enemy.
+@export var enemyCoinMin: int ## The min amount of coins dropped by the enemy.
+@export var enemyCoinMax: int ## The max amount of coins dropped by the enemy.
 
 @export_category("Stats") ## The gameplay properties of the enemy.
 @export var enemyHealth: int = 50 ## The amount of health the enemy has.

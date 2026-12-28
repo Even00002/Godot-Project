@@ -162,6 +162,7 @@ func die():
 	get_parent().get_parent().add_child(death)
 	death.global_position = global_position
 	player.on_kill()
+	player.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
 	player.add_xp(enemyRes.enemyXp)
 	queue_free()
 

@@ -54,6 +54,11 @@ var _dash_timer: float = 0.0
 @export_group("Upgrades")
 @export_range(1, 5) var upgrade_choice_count: int = 3 ## Number of upgrades offered on level up (max 5).
 
+
+@export_group("Trinkets")
+
+
+
 @export_group("Mana")
 @export var max_mana = 100.0
 @export var mana_regen = 5.0
@@ -67,6 +72,9 @@ var current_health = 100.0
 @export_group("Weapons")
 @export var weapon: Weapon
 @export var hand_sprite: Texture
+
+@export_group("Money")
+@export var coins: int = 0 ## Currency to buy from traders
 
 # Defines scene paths
 @onready var playerSkin = $Visual/CharSprite
@@ -281,6 +289,10 @@ func add_xp(quantity):
 	while xp >= xp_to_next_level:
 		xp -= xp_to_next_level
 		level_up()
+
+
+func add_coins(quantity):
+	coins += quantity
 
 
 func add_modif(stat: String, ope: int, value: float):
