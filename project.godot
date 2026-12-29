@@ -22,6 +22,7 @@ Settings="*res://scripts/autoload/settings.gd"
 Profile="*res://scripts/autoload/profile.gd"
 Achievements="*res://scripts/autoload/achievements.gd"
 Music="*res://scripts/autoload/music.gd"
+DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
 
 [display]
 

@@ -411,7 +411,8 @@ func punch(): # Melee attack.
 		if target_hit != null:
 			var crit := randf() < crit_chance
 			var amount: float = (melee_damage + weapon.damageBonus) * damage_multiplier() * (crit_power if crit else 1.0)
-			target_hit.damage(roundi(amount), crit) # Apply the damage to the nearest target.
+			var element_name := StringName(Weapon.Element.keys()[weapon.weaponElement])
+			target_hit.damage(roundi(amount), element_name, crit)
 			if crit:
 				HitFlash.flash([target_hit.sprite], Color.RED)
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
@@ -612,6 +613,7 @@ func cast_projectile(spell: Projectile):
 		proj.ground_burn_duration = 2.5 if flame_fan and perks.has(&"flame_scorch") else 0.0
 		proj.fork_budget = {"left": 3 * perks.get(&"fork", 0) if is_lightning else 0}
 		proj.homing = perks.has(&"brutal_motive")
+		proj.random_homing = perks.has(&"collateral_damage")
 		proj.crit_chance = crit_chance
 		proj.crit_power = crit_power
 		get_parent().add_child(proj)
@@ -818,7 +820,7 @@ func _update_trinkets(delta: float) -> void:
 					var direction := global_position.direction_to(targets[0].global_position)
 					var proj = projectileBase.instantiate()
 					proj.Spell = _trinket_spell(item)
-					proj.damage_factor = damage_multiplier()
+					_configure_trinket_projectile(proj, item)
 					proj.crit_chance = crit_chance
 					proj.crit_power = crit_power
 					get_parent().add_child(proj)
@@ -841,13 +843,54 @@ func _trinket_spell(item: Trinket) -> Projectile:
 	var cast := source.duplicate() if source != null else item.projectile
 	if cast == null:
 		return item.projectile
-	if item.effect == Trinket.Effect.COPY_FIRE and perks.has(&"nuke"):
+	var is_fire: bool = cast.element == Projectile.Element.FIRE or cast.splashRadius > 0.0
+	var is_lightning: bool = cast.element == Projectile.Element.LIGHTNING or cast.chainTargets > 0
+	var is_ice: bool = not is_fire and not is_lightning
+	if is_fire and perks.has(&"nuke"):
 		cast.projectileSpeed = roundi(cast.projectileSpeed * 0.6)
 		cast.splashRadius *= 3.0
-	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.FIRE, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_FIRE else cast.projectileSprite
-	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.ICE, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_ICE else cast.projectileSprite
-	cast.projectileSprite = spell_textures.get(Upgrade.SpellTarget.LIGHTNING, cast.projectileSprite) if item.effect == Trinket.Effect.COPY_LIGHTNING else cast.projectileSprite
+	if is_fire and perks.has(&"flamethrower"):
+		cast.projectileSpeed = roundi(cast.projectileSpeed * (0.65 + 0.25 * perks.get(&"flame_range", 0)))
+		cast.splashRadius = 0.0
+	if is_lightning:
+		cast.chainDamageFactor = minf(1.0, cast.chainDamageFactor + 0.1 * perks.get(&"conductor", 0))
+	if is_ice and perks.has(&"crystal"):
+		cast.projectileEffect = null
+		cast.projectileSpeed = roundi(cast.projectileSpeed * 1.5)
+	var target := Upgrade.SpellTarget.FIRE if is_fire else Upgrade.SpellTarget.LIGHTNING if is_lightning else Upgrade.SpellTarget.ICE
+	cast.projectileSprite = spell_textures.get(target, spell_textures.get(Upgrade.SpellTarget.ALL, cast.projectileSprite))
 	return cast
+
+
+func _configure_trinket_projectile(proj, item: Trinket) -> void:
+	var spell: Projectile = proj.Spell
+	var is_fire: bool = spell.element == Projectile.Element.FIRE or spell.splashRadius > 0.0
+	var is_lightning: bool = spell.element == Projectile.Element.LIGHTNING or spell.chainTargets > 0
+	var factor := damage_multiplier()
+	if is_fire and perks.has(&"nuke"):
+		factor *= 2.0
+	if perks.has(&"trinity") and not (is_fire and perks.has(&"flamethrower")):
+		factor *= 0.67
+	if is_fire and perks.has(&"flamethrower"):
+		factor *= 0.15
+	if is_lightning:
+		factor *= pow(0.75, perks.get(&"overload", 0))
+	proj.damage_factor = factor
+	proj.bonus_chain = bonus_chain_targets + perks.get(&"overload", 0)
+	proj.bonus_splash = bonus_splash_radius
+	proj.stun_chance = 0.15 * perks.get(&"static_shock", 0) if is_lightning else 0.0
+	proj.freeze_level = perks.get(&"deep_freeze", 0)
+	proj.pierce = is_ice_spell(spell) and perks.has(&"crystal")
+	proj.burn_damage = 4 * perks.get(&"napalm", 0) if is_fire else 0
+	proj.ground_burn_duration = 2.5 if is_fire and perks.has(&"flame_scorch") else 0.0
+	proj.fork_budget = {"left": 3 * perks.get(&"fork", 0) if is_lightning else 0}
+	proj.homing = perks.has(&"brutal_motive")
+	proj.random_homing = perks.has(&"collateral_damage")
+	proj.source_player = self
+
+
+func is_ice_spell(spell: Projectile) -> bool:
+	return spell.element == Projectile.Element.ICE or (spell.splashRadius <= 0.0 and spell.chainTargets <= 0)
 
 
 func _find_spell(kind: int) -> Projectile:

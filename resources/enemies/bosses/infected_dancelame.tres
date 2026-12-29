@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="6_7vnl5"]
 [ext_resource type="AudioStream" uid="uid://b2y7k0p5jgv4" path="res://assets/sound/spear_1.mp3" id="10_qwynd"]
 [ext_resource type="Script" uid="uid://bcuubyduj6lsk" path="res://scripts/resources/abilities/lunge_ability.gd" id="10_soo7a"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="11_0xg7p"]
 
 [sub_resource type="Resource" id="Resource_qhm0s"]
 script = ExtResource("2_vqhkn")
@@ -66,8 +67,8 @@ bossDrop = ExtResource("1_wlqx1")
 weaponPool = Array[ExtResource("4_3lyth")]([ExtResource("5_fd67e"), ExtResource("6_7vnl5"), ExtResource("1_wlqx1")])
 bossPattern = Array[ExtResource("2_vqhkn")]([SubResource("Resource_qhm0s"), SubResource("Resource_7vnl5"), SubResource("Resource_mg34k"), SubResource("Resource_7vnl5")])
 patternAnims = Array[String](["attack_dancelame_0", "attack_dancelame_1", "attack_dancelame_3", "attack_dancelame_1"])
-parts = Array[Texture]([ExtResource("3_vqhkn"), ExtResource("3_vqhkn"), ExtResource("4_ko6vq")])
-parts_pos = Array[Vector2]([Vector2(-300, -119.99998), Vector2(310, -90.000015), Vector2(440.00003, 119.99997)])
+parts = Array[Texture]([ExtResource("3_vqhkn"), ExtResource("3_vqhkn"), ExtResource("4_ko6vq"), ExtResource("11_0xg7p"), ExtResource("11_0xg7p"), ExtResource("11_0xg7p")])
+parts_pos = Array[Vector2]([Vector2(-300, -119.99998), Vector2(310, -90.000015), Vector2(440.00003, 119.99997), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 enemyName = "Infected Dancelame"
 enemyTier = 5
 enemyXp = 35

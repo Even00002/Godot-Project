@@ -322,7 +322,7 @@ func damage(amount, element: StringName = &"physical", critical = false):
 	elif element in bossRes.resistantElements:
 		adjusted = floori(float(amount) * 0.75)
 	current_health -= adjusted
-	show_damage(adjusted)
+	show_damage(adjusted, critical)
 	HitFlash.flash([sprite] + parts.get_children())
 
 

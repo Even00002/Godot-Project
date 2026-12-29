@@ -4,6 +4,7 @@ extends CanvasLayer
 
 const REASON := &"pause_menu"
 const OptionsScene := preload("res://scenes/ui/options_menu.tscn")
+const AbandonAttack := preload("res://scenes/abandon_attack.tscn")
 
 var _options: Control
 
@@ -52,6 +53,21 @@ func close() -> void:
 
 func _on_resume_pressed() -> void:
 	close()
+
+
+func _on_abandon_pressed() -> void:
+	var confirmation := ConfirmationDialog.new()
+	confirmation.process_mode = Node.PROCESS_MODE_ALWAYS
+	confirmation.dialog_text = "This will end your run. Confirm?"
+	confirmation.confirmed.connect(func():
+		confirmation.queue_free()
+		close()
+		var attack = AbandonAttack.instantiate()
+		attack.player = get_parent().get_node("PlayerChar")
+		get_parent().add_child(attack)
+	)
+	add_child(confirmation)
+	confirmation.popup_centered()
 
 
 func _on_back_to_menu_pressed() -> void:

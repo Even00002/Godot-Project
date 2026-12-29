@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dsmg7myp3jph0"]
+
+[ext_resource type="Script" uid="uid://87vkr137yl5h" path="res://scripts/abandon_attack.gd" id="1"]
+
+[node name="AbandonAttack" type="Node2D" unique_id=234178295]
+script = ExtResource("1")
+
+[node name="Warning" type="ColorRect" parent="." unique_id=1097366288]
+color = Color(0.8, 0.02, 0.02, 0.45)
+
+[node name="Timer" type="Timer" parent="." unique_id=341993200]
+wait_time = 1.5
+one_shot = true

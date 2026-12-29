@@ -131,22 +131,24 @@ func reload_sprite():
 	sprite.set_texture(enemyRes.enemySprite)
 
 
-func show_damage(amount):
+func show_damage(amount, critical = false):
 	var dmg_display = damageIndicator.instantiate()
 	get_parent().add_child(dmg_display)
+	if critical == true:
+		dmg_display.label_settings.font_color = Color(0.78, 0.0, 0.0, 1.0)
 	dmg_display.global_position = global_position
 	dmg_display.display_nb = amount
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical"):
+func damage(amount, element: StringName = &"physical", critical = false):
 	var adjusted: int = amount
 	if element in enemyRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
 	elif element in enemyRes.resistantElements:
 		adjusted = floori(float(amount) * 0.75)
 	current_health -= adjusted
-	show_damage(adjusted)
+	show_damage(adjusted, critical)
 	HitFlash.flash([sprite])
 
 

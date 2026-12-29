@@ -50,11 +50,19 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	frame.texture = upgrade.upgradeIcon
 	name_label.label_settings = upgrade.upgradeStyle
 	desc_label.label_settings = upgrade.upgradeStyle
+
+	_place(name_label, NAME_RECT)
+	_place(icon_rect, ICON_RECT)
+	_place(desc_label, DESC_RECT)
+	name_label.clip_text = false
+	desc_label.clip_text = false
+	name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	desc_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	
 	# La police suit la taille de la carte.
 	for label: Label in [name_label, desc_label]:
 		var base_size := label.get_theme_font_size("font_size")
-		label.add_theme_font_size_override("font_size", maxi(8, roundi(base_size * card_scale)))
+		label.add_theme_font_size_override("font_size", maxi(10, roundi(base_size * card_scale)))
 	
 	var rarity := int(upgrade.upgradeRarity)
 	if rarity < rarity_frames.size() and rarity_frames[rarity] != null:

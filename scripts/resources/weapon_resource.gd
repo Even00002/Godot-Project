@@ -1,12 +1,15 @@
 class_name Weapon
 extends Resource
 
+
+enum Element { NONE, FIRE, ICE, LIGHTNING, DARK, PHYSICAL, POISON }
 @export var weaponName: String ## The displayed name from the weapon
 @export_enum("Common", "Uncommon", "Rare", "Epic", "Legendary") var rarity: int = 0
 @export var weaponIcon: Texture ## The UI icon of the weapon
 @export var weaponAnim: String ## The attack animation name in PlayerChar/Anim
 @export var comboAnimations: Array[String] = [] ## Attack animations played in order; empty uses weaponAnim.
 @export var traderLocked: bool = false ## True means it cannot be sold by a trader.
+@export var weaponElement: Element = Element.PHYSICAL
 
 @export_group("Sprites")
 @export var weaponLSprite: Texture ## The left-hand texture when the weapon is equipped.

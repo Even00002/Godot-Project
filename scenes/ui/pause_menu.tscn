@@ -18,6 +18,10 @@ font = ExtResource("2_8uki6")
 [sub_resource type="LabelSettings" id="LabelSettings_4inpj"]
 font = ExtResource("2_8uki6")
 
+[sub_resource type="LabelSettings" id="LabelSettings_vrasc"]
+font = ExtResource("2_8uki6")
+font_color = Color(1, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_8fwbo"]
 font = ExtResource("2_8uki6")
 
@@ -106,6 +110,26 @@ label_settings = SubResource("LabelSettings_4inpj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Abandon" type="TextureButton" parent="VBoxContainer" unique_id=1167067625]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_f6eus")
+texture_pressed = ExtResource("3_8uki6")
+texture_hover = ExtResource("3_8uki6")
+texture_focused = ExtResource("3_8uki6")
+
+[node name="Label" type="Label" parent="VBoxContainer/Abandon" unique_id=699931818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ABANDON"
+label_settings = SubResource("LabelSettings_vrasc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Quit" type="TextureButton" parent="VBoxContainer" unique_id=1642196795]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -129,4 +153,5 @@ vertical_alignment = 1
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/Abandon" to="." method="_on_abandon_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

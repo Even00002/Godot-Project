@@ -82,7 +82,7 @@ metadata/_custom_type_script = "uid://d034yai68ox78"
 
 [sub_resource type="Resource" id="Resource_sqhv5"]
 script = ExtResource("2_4hfxn")
-modeName = "Classic"
+modeName = "Classic (WIP)"
 modeIcon = ExtResource("5_d837k")
 buttonName = "Classic"
 locked = true
@@ -107,7 +107,7 @@ metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_custm"]
 script = ExtResource("2_4hfxn")
-modeName = "Custom"
+modeName = "Custom (WIP - except endless)"
 modeIcon = ExtResource("14_1kxcp")
 buttonName = "Custom"
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])

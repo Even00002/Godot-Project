@@ -32,6 +32,7 @@ var _hit: Array = []
 var _target: Node2D = null
 var _spent: bool = false
 var homing := false
+var random_homing := false
 var crit_chance: float = 0.0
 var crit_power: float = 1.5
 var poison_damage: int = 0
@@ -53,7 +54,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var step: float = Spell.projectileSpeed * delta
 	if homing and _target == null:
-		_target = _find_nearest_enemy()
+		_target = _find_random_enemy() if random_homing else _find_nearest_enemy()
 	if homing and _target != null and is_instance_valid(_target):
 		if not _target.is_in_group("Enemies"):
 			_target = null
@@ -180,6 +181,11 @@ func _find_nearest_enemy() -> Node2D:
 	var targets := get_tree().get_nodes_in_group("Enemies")
 	targets.sort_custom(func(a, b): return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
 	return targets[0] if not targets.is_empty() else null
+
+
+func _find_random_enemy() -> Node2D:
+	var targets := get_tree().get_nodes_in_group("Enemies")
+	return targets.pick_random() if not targets.is_empty() else null
 
 
 func _apply_poison(enemy: Node2D) -> void:
