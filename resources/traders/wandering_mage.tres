@@ -7,5 +7,6 @@
 script = ExtResource("2_82125")
 merchantName = "Inquisitor"
 merchantTexture = ExtResource("1_l5oaa")
-weight = 60.0
+weight = 0.7
+greetings = Array[String](["Hello Traveller !", "Do you need anything ?"])
 offerFolders = Array[String](["res://resources/trinkets/", "res://resources/upgrades/perks/wanderer/"])

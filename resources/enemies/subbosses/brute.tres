@@ -17,8 +17,7 @@
 [sub_resource type="Resource" id="Resource_exx4b"]
 script = ExtResource("1_bkmew")
 attackMelee = true
-meleeDamage = 15
-meleeRadius = 80.0
+meleeRadius = 40.0
 windup = 0.4
 attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
@@ -29,8 +28,8 @@ metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 [sub_resource type="Resource" id="Resource_5ki8n"]
 script = ExtResource("1_bkmew")
 attackMelee = true
-meleeDamage = 30
-meleeRadius = 80.0
+meleeDamage = 20
+meleeRadius = 40.0
 windup = 0.4
 attackDelay = 3.0
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])

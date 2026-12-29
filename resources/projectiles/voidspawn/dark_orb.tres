@@ -8,5 +8,3 @@ script = ExtResource("1")
 element = 4
 projectileSprite = ExtResource("1_sdadv")
 projectileSpeed = 260
-projectileDamage = 24
-projectileCost = 8.0

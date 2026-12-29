@@ -3,6 +3,9 @@
 
 extends Control
 
+signal closed
+
+var wardrobe_only := false
 var _root: HBoxContainer
 var _preview: Node2D
 var _message: String = ""
@@ -50,14 +53,15 @@ func _build() -> void:
 	for child in _root.get_children():
 		child.queue_free()
 	
-	var shop := _column()
-	_label(shop, "COINS: %d" % Profile.coins)
-	for crate in Profile.CRATES:
-		var left := Profile.crate_loot(crate).size()
-		var button := _button(shop, "%s - %d coins (%d left)" % [crate.name, crate.price, left], _on_buy.bind(crate))
-		button.disabled = left == 0 or Profile.coins < crate.price
-	_label(shop, _message)
-	_button(shop, "BACK", _on_back)
+	if not wardrobe_only:
+		var shop := _column()
+		_label(shop, "COINS: %d" % Profile.coins)
+		for crate in Profile.CRATES:
+			var left := Profile.crate_loot(crate).size()
+			var button := _button(shop, "%s - %d coins (%d left)" % [crate.name, crate.price, left], _on_buy.bind(crate))
+			button.disabled = left == 0 or Profile.coins < crate.price
+		_label(shop, _message)
+		_button(shop, "BACK", _on_back)
 	
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -106,4 +110,7 @@ func _on_buy(crate: Dictionary) -> void:
 
 func _on_back() -> void:
 	Profile.save()
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	if wardrobe_only:
+		closed.emit()
+	else:
+		get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

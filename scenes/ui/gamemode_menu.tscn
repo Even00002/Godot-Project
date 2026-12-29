@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="20_x4nws"]
 [ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="26_cwcv5"]
 [ext_resource type="Resource" uid="uid://c5indxu3ak7fe" path="res://resources/enemies/subbosses/brute.tres" id="sb_brute"]
+[ext_resource type="Resource" path="res://resources/enemies/subbosses/paladin.tres" id="sb_paladin"]
 
 [sub_resource type="Resource" id="Resource_0dyxj"]
 script = ExtResource("6_776de")
@@ -89,7 +90,7 @@ locked = true
 enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
 bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2"), SubResource("Resource_dc8lt")])
-miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute"), ExtResource("sb_paladin")])
 editable = 1605576
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
@@ -101,7 +102,7 @@ buttonName = "Endless"
 endless_enable = true
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
 endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo"), ExtResource("14_cgwdr")])
-miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute"), ExtResource("sb_paladin")])
 editable = 1638399
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
@@ -117,7 +118,7 @@ bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("
 allowPresets = true
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2")])
 bossWaves = Array[int]([1])
-miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute"), ExtResource("sb_paladin")])
 editable = 2097151
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 

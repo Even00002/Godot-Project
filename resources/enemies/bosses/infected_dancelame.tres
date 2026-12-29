@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Boss" format=3 uid="uid://lgr541g6peta"]
 
 [ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="1_wlqx1"]
+[ext_resource type="AudioStream" uid="uid://jbw11brs6ddb" path="res://assets/music/danselame-loop.ogg" id="2_dcmyl"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_vqhkn"]
 [ext_resource type="Texture2D" uid="uid://dvx7tn1p6pttp" path="res://assets/textures/enemies/Bosses/InfectedDancelame/InfectedDancelame_body.png" id="3_3lyth"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_fd67e"]
@@ -43,7 +44,7 @@ metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_qwynd"]
 script = ExtResource("10_soo7a")
-distance = 600.0
+distance = 400.0
 windup = 0.5
 startDelay = 0.5
 castSound = ExtResource("10_qwynd")
@@ -55,6 +56,7 @@ trailColor = Color(0.93, 0.887685, 0.8649, 0.78039217)
 trailDuration = 0.5
 abilities = Array[ExtResource("3_fd67e")]([SubResource("Resource_qwynd")])
 triggerRange = 500.0
+followUp = 1
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fd67e"]
@@ -62,14 +64,15 @@ radius = 27.073973
 
 [resource]
 script = ExtResource("3_ko6vq")
-bossName = "Infected Dancelame"
+bossName = "Infected Danselame"
+bossMusic = ExtResource("2_dcmyl")
 bossDrop = ExtResource("1_wlqx1")
 weaponPool = Array[ExtResource("4_3lyth")]([ExtResource("5_fd67e"), ExtResource("6_7vnl5"), ExtResource("1_wlqx1")])
 bossPattern = Array[ExtResource("2_vqhkn")]([SubResource("Resource_qhm0s"), SubResource("Resource_7vnl5"), SubResource("Resource_mg34k"), SubResource("Resource_7vnl5")])
 patternAnims = Array[String](["attack_dancelame_0", "attack_dancelame_1", "attack_dancelame_3", "attack_dancelame_1"])
 parts = Array[Texture]([ExtResource("3_vqhkn"), ExtResource("3_vqhkn"), ExtResource("4_ko6vq"), ExtResource("11_0xg7p"), ExtResource("11_0xg7p"), ExtResource("11_0xg7p")])
 parts_pos = Array[Vector2]([Vector2(-300, -119.99998), Vector2(310, -90.000015), Vector2(440.00003, 119.99997), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
-enemyName = "Infected Dancelame"
+enemyName = "Infected Danselame"
 enemyTier = 5
 enemyXp = 35
 enemyCoinMin = 15

@@ -136,12 +136,14 @@ func show_damage(amount, critical = false):
 	get_parent().add_child(dmg_display)
 	if critical == true:
 		dmg_display.label_settings.font_color = Color(0.78, 0.0, 0.0, 1.0)
+	else:
+		dmg_display.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
 	dmg_display.global_position = global_position
 	dmg_display.display_nb = amount
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical", critical = false):
+func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null):
 	var adjusted: int = amount
 	if element in enemyRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
@@ -169,6 +171,7 @@ func die():
 		death = death_scene_nogore.instantiate()
 	get_parent().get_parent().add_child(death)
 	death.global_position = global_position
+	player.add_ground_blood(global_position)
 	player.on_kill()
 	player.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
 	player.add_xp(enemyRes.enemyXp)

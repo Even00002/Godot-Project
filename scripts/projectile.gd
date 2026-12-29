@@ -12,6 +12,7 @@ var enemySpell = false # Is the projectile cast by the player or an enemy ?
 
 const LIFETIME := 5.0
 const Burn := preload("res://scripts/enemies/burn_effect.gd")
+const Poison := preload("res://scripts/enemies/poison_effect.gd")
 const GROUND_FIRE_SCRIPT := preload("res://scripts/effects/ground_fire.gd")
 const SplashEffect := preload("res://scripts/splash_effect.gd")
 
@@ -38,6 +39,10 @@ var crit_power: float = 1.5
 var poison_damage: int = 0
 var poison_duration: float = 0.0
 var source_player: Node = null
+var parry_stuns_boss := false
+var parry_stun_duration := 0.5
+var player_movement_stun := 0.0
+var player_knockback := 0.0
 
 
 func _ready() -> void:
@@ -98,7 +103,12 @@ func _on_body_hit(body: Node2D) -> void:
 	if enemySpell:
 		if body.is_in_group("Player"):
 			var reflected: bool = body.can_reflect()
-			body.damage(Spell.projectileDamage) # Gère aussi la parade.
+			var damaged: bool = body.damage(Spell.projectileDamage) # Gère aussi la parade.
+			if body.last_damage_parried and parry_stuns_boss and is_instance_valid(shooter):
+				shooter.stun(parry_stun_duration)
+			if damaged:
+				var away := shooter.global_position.direction_to(body.global_position) if is_instance_valid(shooter) else global_position.direction_to(body.global_position)
+				body.apply_movement_hit(player_movement_stun, away, player_knockback)
 			if reflected:
 				_reflect()
 			else:
@@ -133,7 +143,7 @@ func _hit_enemy(enemy: Node2D) -> void:
 		return
 	_hit.append(enemy)
 	var crit := randf() < crit_chance
-	enemy.damage(roundi(_damage * (crit_power if crit else 1.0)), _element_name())
+	enemy.damage(roundi(_damage * (crit_power if crit else 1.0)), _element_name(), false, source_player)
 	if crit:
 		HitFlash.flash([enemy.sprite], Color.RED)
 	if Spell.element == Projectile.Element.DARK and enemy.current_health <= 0 and is_instance_valid(source_player):
@@ -193,15 +203,7 @@ func _apply_poison(enemy: Node2D) -> void:
 	var duration := poison_duration if poison_duration > 0.0 else Spell.poisonDuration
 	if damage <= 0 or duration <= 0.0:
 		return
-	var ticks := maxi(1, ceili(duration))
-	var timer := get_tree().create_timer(1.0, false)
-	timer.timeout.connect(func():
-		if not is_instance_valid(enemy):
-			return
-		for i in ticks:
-			enemy.damage(damage, &"poison")
-			await get_tree().create_timer(1.0, false).timeout
-	, CONNECT_ONE_SHOT)
+	Poison.apply(enemy, damage, duration)
 
 
 func _ignite(enemy: Node2D) -> void:
@@ -243,7 +245,7 @@ func _splash(direct: Node2D) -> void:
 		var body_radius: float = enemy.get_node("Col").shape.radius
 		var dist := maxf(0.0, center.distance_to(enemy.global_position) - body_radius)
 		if enemy != direct and dist <= radius:
-			enemy.damage(roundi(_damage * lerpf(1.0, Spell.splashMinFactor, dist / radius)), _element_name())
+			enemy.damage(roundi(_damage * lerpf(1.0, Spell.splashMinFactor, dist / radius)), _element_name(), false, source_player)
 			_ignite(enemy)
 
 

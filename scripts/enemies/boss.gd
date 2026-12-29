@@ -6,6 +6,8 @@ extends CharacterBody2D
 const AfterImage := preload("res://scripts/effects/after_image.gd")
 const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
 const CHASE_TIME := 3.0 ## Poursuite avant de pouvoir relancer la même attaque.
+const BOSS_SCENE := preload("res://scenes/enemies/boss.tscn")
+const PHASE_LIGHT := preload("res://assets/textures/utils/light.png")
 
 
 @onready var sprite = $Visual/Sprite
@@ -41,6 +43,7 @@ var _last_attack: int = -1
 var _chase_time: float = 0.0 ## Temps passé sans attaque disponible.
 var _cooldowns: Dictionary = {} ## index d'attaque -> secondes restantes.
 var _forced: int = -1 ## Enchaînement imposé par l'attaque précédente.
+var _phase2_spawned: bool = false
 
 
 func _ready() -> void:
@@ -51,6 +54,8 @@ func _ready() -> void:
 	$Visual.scale *= bossRes.visualScale
 	reload_sprite()
 	current_health = bossRes.enemyHealth
+	if bossRes.isPaladin:
+		_create_shield()
 
 
 func _physics_process(delta: float) -> void:
@@ -98,6 +103,8 @@ func _can_start_attack() -> bool:
 func _pick_attack() -> int:
 	var distance := global_position.distance_to(player.global_position)
 	var count := bossRes.bossPattern.size()
+	if count == 0:
+		return -1
 	if _forced >= 0:
 		if distance <= _reach(bossRes.bossPattern[_forced]):
 			return _forced
@@ -114,7 +121,9 @@ func _pick_attack() -> int:
 	return -1
 
 
-func _next_attack() -> EnemyAttack:
+func _next_attack() -> Variant:
+	if bossRes.bossPattern.is_empty():
+		return null
 	if _forced >= 0:
 		return bossRes.bossPattern[_forced]
 	var count := bossRes.bossPattern.size()
@@ -141,8 +150,12 @@ func navigation(): # Navigation AI
 		return
 	
 	# Attaque à distance à venir : inutile d'approcher plus que sa portée.
-	var next := _next_attack()
-	var is_melee := next.attackMelee and next.abilities.is_empty()
+	var next: Variant = _next_attack()
+	if next == null:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	var is_melee: bool = next.attackMelee and next.abilities.is_empty()
 	if not is_melee and global_position.distance_to(player.global_position) <= _reach(next) - 10.0:
 		velocity = Vector2.ZERO
 		return
@@ -188,7 +201,7 @@ func attack():
 			is_attacking = true
 			anim.play(anim_name)
 		if c_attack.attackRanged:
-			shoot(c_attack.rangedProjectile, global_rotation)
+			shoot(c_attack.rangedProjectile, global_rotation, c_attack)
 	_cooldowns[used] = c_attack.cooldown # Compté à partir de la fin de l'attaque.
 	if c_attack.followUp >= 0 and c_attack.followUp < bossRes.bossPattern.size():
 		_forced = c_attack.followUp
@@ -198,11 +211,16 @@ func attack():
 		can_attack = true
 
 
-func shoot(data: Projectile, angle: float) -> void:
+func shoot(data: Projectile, angle: float, attack: EnemyAttack = null) -> void:
 	var projectile = projectileScene.instantiate()
 	projectile.Spell = data
 	projectile.enemySpell = true
 	projectile.shooter = self
+	if attack != null:
+		projectile.parry_stuns_boss = attack.parryStunsBoss
+		projectile.parry_stun_duration = attack.parryStunDuration
+		projectile.player_movement_stun = attack.playerMovementStun
+		projectile.player_knockback = attack.playerKnockback
 	get_parent().get_parent().add_child(projectile) # Hors de "Enemies" : ne compte pas dans la vague.
 	projectile.global_position = global_position
 	projectile.rotation = angle
@@ -282,6 +300,9 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 			if player.thorns > 0:
 				damage(player.thorns)
 			_play_random(c_attack.attackSoundHit)
+			player.apply_movement_hit(c_attack.playerMovementStun, global_position.direction_to(player.global_position), c_attack.playerKnockback)
+		elif player.last_damage_parried and c_attack.parryStunsBoss:
+			stun(c_attack.parryStunDuration)
 	marker.queue_free()
 	_winding_up = false
 
@@ -309,21 +330,38 @@ func show_damage(amount, critical = false):
 	var dmg_display = damageIndicator.instantiate()
 	get_parent().add_child(dmg_display)
 	if critical == true:
-		dmg_display.self_modulate(Color(0.78, 0.0, 0.0, 1.0))
+		dmg_display.label_settings.font_color = Color(0.78, 0.0, 0.0, 1.0)
+	else:
+		dmg_display.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
+
 	dmg_display.global_position = global_position
 	dmg_display.display_nb = amount
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical", critical = false):
+func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null):
 	var adjusted: int = amount
 	if element in bossRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
 	elif element in bossRes.resistantElements:
 		adjusted = floori(float(amount) * 0.75)
+	if bossRes.isPaladin and source != null:
+		var from_source := source.global_position - global_position
+		if from_source.dot(global_transform.x) > 0.0:
+			adjusted = floori(float(adjusted) * (1.0 - bossRes.shieldResistance))
 	current_health -= adjusted
 	show_damage(adjusted, critical)
 	HitFlash.flash([sprite] + parts.get_children())
+
+
+func _create_shield() -> void:
+	var shield := Polygon2D.new()
+	shield.name = "PaladinShield"
+	shield.polygon = PackedVector2Array([Vector2(-12, -28), Vector2(20, -28), Vector2(28, 0), Vector2(20, 28), Vector2(-12, 28)])
+	shield.position = Vector2(42, 0)
+	shield.color = Color(0.35, 0.48, 0.65)
+	shield.z_index = 3
+	$Visual.add_child(shield)
 
 
 func stun(duration: float) -> void:
@@ -335,13 +373,62 @@ func die():
 	if _dead:
 		return
 	_dead = true
+	if not _phase2_spawned and bossRes.phase2 != null:
+		_spawn_phase2()
+		queue_free()
+		return
 	Achievements.increment_stat(&"kills")
+	player.add_ground_blood(global_position)
 	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
 	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
 	if not bossRes.isSubBoss:
 		player.boss_reward(bossRes, global_position)
 	queue_free()
+
+
+func _spawn_phase2() -> void:
+	_phase2_spawned = true
+	var phase2_res: Boss = bossRes.phase2.duplicate()
+	if phase2_res.enemyAttack != null:
+		phase2_res.enemyAttack = phase2_res.enemyAttack.duplicate()
+	var pattern: Array[EnemyAttack] = []
+	for attack in phase2_res.bossPattern:
+		var copy: EnemyAttack = attack.duplicate()
+		pattern.append(copy)
+	phase2_res.bossPattern = pattern
+	var next = BOSS_SCENE.instantiate()
+	next.bossRes = phase2_res
+	next.player = player
+	next.global_position = global_position
+	get_parent().add_child(next)
+	_phase_effect()
+
+
+func _phase_effect() -> void:
+	var particles := GPUParticles2D.new()
+	particles.texture = PHASE_LIGHT
+	particles.one_shot = true
+	particles.explosiveness = 0.95
+	particles.amount = 64
+	particles.lifetime = 0.75
+	particles.position = global_position
+	particles.z_index = 10
+	var material := ParticleProcessMaterial.new()
+	material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	material.emission_sphere_radius = 42.0
+	material.direction = Vector3(0.0, 0.0, 0.0)
+	material.spread = 180.0
+	material.initial_velocity_min = 80.0
+	material.initial_velocity_max = 180.0
+	material.gravity = Vector3.ZERO
+	material.scale_min = 0.05
+	material.scale_max = 0.14
+	material.color = Color(1.0, 0.18, 0.08)
+	particles.process_material = material
+	get_parent().add_child(particles)
+	particles.emitting = true
+	get_tree().create_timer(1.0, false).timeout.connect(particles.queue_free)
 
 
 func _on_attack_speed_timeout() -> void:

@@ -2,9 +2,9 @@ class_name UpgradeCard
 extends Button
 
 
-const NAME_RECT := Rect2(0.12, 0.0, 0.76, 0.093)
-const ICON_RECT := Rect2(0.15, 0.27, 0.70, 0.22)
-const DESC_RECT := Rect2(0.073, 0.505, 0.85, 0.447)
+const NAME_RECT := Rect2(0.08, 0.02, 0.84, 0.10)
+const ICON_RECT := Rect2(0.15, 0.22, 0.70, 0.24)
+const DESC_RECT := Rect2(0.09, 0.50, 0.82, 0.44)
 #const NAME_RECT := Rect2(0.085, 0.023, 0.0168, 0.025)
 #const ICON_RECT := Rect2(0.15, 0.27, 0.70, 0.22)
 #const DESC_RECT := Rect2(0.090, 0.0166, 0.0157, 0.0127)
@@ -21,13 +21,8 @@ const DESC_RECT := Rect2(0.073, 0.505, 0.85, 0.447)
 
 
 func _ready() -> void:
-	print(name_label.get_rect())
-	print(desc_label.get_rect())
-	print(icon_rect.get_rect())
-	
-	#_place(name_label, NAME_RECT)
-	#_place(icon_rect, ICON_RECT)
-	#_place(desc_label, DESC_RECT)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _place(node: Control, rect: Rect2) -> void:
@@ -56,13 +51,13 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	_place(desc_label, DESC_RECT)
 	name_label.clip_text = false
 	desc_label.clip_text = false
-	name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	desc_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_CHAR
+	desc_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_CHAR
 	
 	# La police suit la taille de la carte.
 	for label: Label in [name_label, desc_label]:
 		var base_size := label.get_theme_font_size("font_size")
-		label.add_theme_font_size_override("font_size", maxi(10, roundi(base_size * card_scale)))
+		label.add_theme_font_size_override("font_size", maxi(9, roundi(base_size * card_scale)))
 	
 	var rarity := int(upgrade.upgradeRarity)
 	if rarity < rarity_frames.size() and rarity_frames[rarity] != null:

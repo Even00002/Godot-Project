@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_bkmew"]
 [ext_resource type="Texture2D" uid="uid://2ioqloky8h6r" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_body.png" id="2_exx4b"]
+[ext_resource type="AudioStream" uid="uid://boouqg2j0u5xj" path="res://assets/music/superfatty-loop.ogg" id="2_fr3gf"]
 [ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="2_wrpuo"]
 [ext_resource type="AudioStream" uid="uid://bmf2ganrj5ewm" path="res://assets/sound/punch-heavy_0.mp3" id="2_x17p6"]
 [ext_resource type="Texture2D" uid="uid://c3a7apr83b18u" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_arms.png" id="3_exx4b"]
@@ -89,6 +90,7 @@ radius = 35.0
 [resource]
 script = ExtResource("2_wrpuo")
 bossName = "Super Fatty"
+bossMusic = ExtResource("2_fr3gf")
 bossDrop = ExtResource("9_drop")
 weaponPool = Array[ExtResource("15_nlxbk")]([ExtResource("weapon_common"), ExtResource("9_drop"), ExtResource("weapon_uncommon")])
 weaponRarityWeights = Array[float]([55.0, 30.0, 12.0, 2.5, 0.5])

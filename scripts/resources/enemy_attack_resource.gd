@@ -33,5 +33,10 @@ extends Resource
 @export var triggerRange: float = 0.0 ## Distance at which the attack starts. 0 = automatic.
 @export var cooldown: float = 0.0 ## Seconds before THIS attack can be used again.
 @export var followUp: int = -1 ## Index in bossPattern of the attack used right after this one. -1 = none.
+@export_group("Counterplay")
+@export var parryStunsBoss: bool = false ## The boss is stunned when this attack is parried.
+@export var parryStunDuration: float = 0.5
+@export var playerMovementStun: float = 0.0 ## Short movement-only stun when the attack hits.
+@export var playerKnockback: float = 0.0 ## Slight knockback when the attack hits.
 
 var damageMultiplier: float = 1.0 ## Réglé par la difficulté (game_logic).

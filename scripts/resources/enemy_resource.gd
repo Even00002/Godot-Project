@@ -10,7 +10,7 @@ enum AI_types {
 }
 
 @export var enemyName: String ## The enemy name.
-@export_range(1, 5) var enemyTier: int
+@export_range(1, 12) var enemyTier: int ## The enemy tier. 1-2 are basic enemies, 4 are sub-bosses and very strong enemies, 5 are the starter bosses, 6-11 are bosses, 12 is a very strong, endgame boss.
 @export var enemyXp: int ## The amount of xp dropped by the enemy.
 @export var enemyCoinMin: int ## The min amount of coins dropped by the enemy.
 @export var enemyCoinMax: int ## The max amount of coins dropped by the enemy.

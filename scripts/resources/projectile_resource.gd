@@ -7,6 +7,7 @@ extends Resource
 enum Element { NONE, FIRE, ICE, LIGHTNING, DARK, PHYSICAL, POISON }
 @export var element: Element = Element.NONE
 @export var projectileSprite: Texture ## The projectile's texture.
+@export var traderLocked: bool = false
 
 @export var projectileSpeed: int = 400 ## The projectile's speed.
 @export var projectileDamage: int = 10 ## The projectile's damage.

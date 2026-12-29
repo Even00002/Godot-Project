@@ -114,12 +114,14 @@ func load_wave() -> bool:
 					current_wave.append(_make_enemy(type, number))
 		wave_id = wave_data.waveID
 	
-	if _is_boss_wave(number):
+	var boss_wave := _is_boss_wave(number)
+	if boss_wave:
 		event_sound.stream = preload("res://assets/sound/boss-wave.mp3")
 		event_sound.play()
 		_add_boss(number)
 	
-	_add_sub_bosses(number)
+	if not boss_wave:
+		_add_sub_bosses(number)
 	
 	current_wave_idx = number
 	return true
@@ -178,7 +180,7 @@ func _is_boss_wave(number: int) -> bool:
 	return number in gamemode.bossWaves
 
 
-func _add_boss(number: int) -> void:
+func _add_boss(number: int) -> bool:
 	var pool := gamemode.endless_bossPool
 	if not gamemode.endless_enable and not gamemode.bossPool.is_empty():
 		pool = gamemode.bossPool
@@ -188,14 +190,16 @@ func _add_boss(number: int) -> void:
 	#	return
 	#var boss := _make_enemy(_weighted_pick(pool), number)
 	if pool.is_empty():
-		return
+		return false
 	var boss := _make_enemy(_weighted_pick(pool), number)
 	#if gamemode.endless_bossPool.is_empty():
 	#	boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
 	#	boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
 	#	boss.enemyXp = roundi(boss.enemyXp * BOSS_XP)
 	boss.set_meta(&"is_boss", true)
+	current_wave.clear()
 	current_wave.append(boss)
+	return true
 
 
 ## Sous-boss : mêlés aux ennemis de la vague, pas à chaque vague.
@@ -210,6 +214,8 @@ func _add_sub_bosses(number: int) -> void:
 			continue
 		var sub_boss := _make_enemy(source, number)
 		sub_boss.set_meta(&"is_boss", true) # Utilise la scène des boss.
+		if current_wave.is_empty() or not current_wave[0].has_meta(&"is_boss"):
+			current_wave.clear()
 		current_wave.insert(randi_range(0, current_wave.size()), sub_boss)
 
 

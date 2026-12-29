@@ -6,9 +6,11 @@
 
 [sub_resource type="Resource" id="a"]
 script = ExtResource("2")
+hitRadius = 40.0
 
 [resource]
 script = ExtResource("1")
 attackDelay = 2.0
 trailParts = 3
 abilities = Array[ExtResource("1_y6e1o")]([SubResource("a")])
+cooldown = 5.0

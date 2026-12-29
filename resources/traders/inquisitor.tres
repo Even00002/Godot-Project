@@ -7,5 +7,6 @@
 script = ExtResource("2_ksldj")
 merchantName = "Inquisitor"
 merchantTexture = ExtResource("1_2ups3")
-weight = 30.0
+weight = 0.25
+greetings = Array[String](["Avoid magic, it's dangerous..."])
 offerFolders = Array[String](["res://resources/upgrades/perks/inquisitor/", "res://resources/weapons/"])

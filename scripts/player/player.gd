@@ -43,6 +43,11 @@ var spell_textures: Dictionary = {} ## Upgrade.SpellTarget -> texture.
 var thorns: int = 0 ## Dégâts renvoyés aux attaquants de mêlée.
 var _ghost_delay: float = 0.0
 var dark_orb_bonus: float = 0.0
+var last_damage_parried := false
+var _movement_stun := 0.0
+var blood_level: int = 0
+var _blood_decals: Array[Sprite2D] = []
+var _ground_blood_decals: Array[Sprite2D] = []
 
 const AUTO_AIM_RANGE := 500.0
 var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
@@ -149,8 +154,14 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_update_trinkets(delta)
 	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
+	_movement_stun = maxf(0.0, _movement_stun - delta)
+	if _movement_stun > 0.0:
+		direction = Vector2.ZERO
+		velocity = velocity.move_toward(Vector2.ZERO, 1000.0 * delta)
 	
-	if is_dashing:
+	if _movement_stun > 0.0 and is_dashing:
+		is_dashing = false
+	if is_dashing and _movement_stun <= 0.0:
 		_dash_timer -= delta
 		velocity = _dash_dir * dash_speed
 		_ghost_delay -= delta
@@ -214,7 +225,7 @@ func _inputs(move_dir: Vector2) -> void:
 		if target != null:
 			target.interact(self) # Un seul objet par appui.
 	
-	if _just_pressed("dash"):
+	if _just_pressed("dash") and _movement_stun <= 0.0:
 		if current_dash > 0 and not is_dashing:
 			start_dash(move_dir)
 
@@ -412,7 +423,9 @@ func punch(): # Melee attack.
 			var crit := randf() < crit_chance
 			var amount: float = (melee_damage + weapon.damageBonus) * damage_multiplier() * (crit_power if crit else 1.0)
 			var element_name := StringName(Weapon.Element.keys()[weapon.weaponElement])
-			target_hit.damage(roundi(amount), element_name, crit)
+			if perks.has(&"backstab") and _is_behind(target_hit):
+				amount *= 1.5
+			target_hit.damage(roundi(amount), element_name, crit, self)
 			if crit:
 				HitFlash.flash([target_hit.sprite], Color.RED)
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
@@ -519,6 +532,7 @@ func can_reflect() -> bool:
 
 ## Renvoie true si les dégâts ont été subis.
 func damage(amount: int) -> bool:
+	last_damage_parried = false
 	if not can_be_hurt:
 		return false
 	for item in trinkets:
@@ -527,6 +541,7 @@ func damage(amount: int) -> bool:
 			_parry_feedback()
 			return false
 	if is_parrying:
+		last_damage_parried = true
 		weaponSfx.stream = PARRY_SOUND if weapon.soundParry.is_empty() else weapon.soundParry.pick_random()
 		weaponSfx.play()
 		_parry_feedback()
@@ -676,6 +691,57 @@ func damage_multiplier() -> float:
 
 func on_kill() -> void:
 	current_health = minf(max_health, current_health + 2.0 * perks.get(&"blood_thirst", 0))
+	if Settings.blood_enabled:
+		blood_level = mini(12, blood_level + 1)
+		_update_blood_overlay()
+
+
+func apply_movement_hit(duration: float, away_from: Vector2, knockback: float) -> void:
+	_movement_stun = maxf(_movement_stun, duration)
+	if knockback > 0.0:
+		velocity += away_from * knockback
+
+
+func _is_behind(target: Node2D) -> bool:
+	var to_player := global_position - target.global_position
+	return to_player.dot(target.global_transform.x) < -0.1
+
+
+func _update_blood_overlay() -> void:
+	var blood_texture := load("res://assets/textures/utils/light.png") as Texture2D
+	var targets: Array[Node] = [$Visual/CharSprite, $Visual/RFist/Weapon]
+	for target in targets:
+		var layer := target.get_node_or_null("BloodLayer")
+		if layer == null:
+			layer = Node2D.new()
+			layer.name = "BloodLayer"
+			target.add_child(layer)
+		for child in layer.get_children():
+			child.queue_free()
+		for i in blood_level:
+			var decal := Sprite2D.new()
+			decal.texture = blood_texture
+			decal.modulate = Color(0.55, 0.02, 0.02, 0.28)
+			decal.z_index = 2
+			decal.position = Vector2(randf_range(-16.0, 16.0), randf_range(-16.0, 16.0))
+			decal.scale = Vector2(randf_range(0.025, 0.065), randf_range(0.025, 0.065))
+			layer.add_child(decal)
+
+
+func add_ground_blood(position: Vector2) -> void:
+	if not Settings.blood_enabled:
+		return
+	if _ground_blood_decals.size() >= 80:
+		_ground_blood_decals.pop_front().queue_free()
+	var decal := Sprite2D.new()
+	decal.texture = load("res://assets/textures/utils/light.png")
+	decal.modulate = Color(0.45, 0.02, 0.02, randf_range(0.18, 0.32))
+	decal.z_index = -2
+	decal.position = position
+	decal.scale = Vector2(randf_range(0.08, 0.18), randf_range(0.08, 0.18))
+	decal.rotation = randf_range(-PI, PI)
+	get_parent().add_child(decal)
+	_ground_blood_decals.append(decal)
 
 
 ## Image rémanente laissée pendant le dash.
@@ -784,6 +850,7 @@ func buy_trader_item(item: Resource) -> bool:
 	elif item is Projectile:
 		if item not in spellList:
 			spellList.append(item)
+			print("New Spell: ", item)
 	else:
 		return false
 	return true

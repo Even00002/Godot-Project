@@ -1,8 +1,12 @@
-[gd_resource type="Resource" script_class="PerkUpgrade" format=3]
-[ext_resource type="Script" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://d2dgkelks7br6"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_fucf2"]
+
 [resource]
 script = ExtResource("1")
 perk = &"dark_orb"
 upgradeName = "Orb of darkness"
 upgradeDescription = "Add Dark Orb. It gains 1% damage per enemy killed, with a chance to hurt you."
+traderLocked = true
 isAdvanced = true
