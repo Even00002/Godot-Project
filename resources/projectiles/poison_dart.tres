@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Projectile" format=3 uid="uid://bikravdfc2fmg"]
 
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cufcfndphjpl4" path="res://scenes/projectiles/trails/poison_trail.tscn" id="1_vdcua"]
 [ext_resource type="Texture2D" uid="uid://gtmdtn036bgv" path="res://assets/textures/projectiles/poison_dart.png" id="1_wd568"]
 
 [resource]
@@ -8,7 +9,8 @@ script = ExtResource("1")
 element = 6
 projectileSprite = ExtResource("1_wd568")
 projectileSpeed = 550
-projectileDamage = 8
 projectileCost = 4.0
+trailEnable = true
+trailParticles = ExtResource("1_vdcua")
 poisonDamagePerTick = 5
 poisonDuration = 5.0

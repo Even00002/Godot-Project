@@ -20,7 +20,8 @@ var _prices: Array[int] = []
 var _ui: CanvasLayer
 
 func _ready() -> void:
-	$Prompt.text = "TRADER  •  Press F"
+	add_to_group("Interactables")
+	$Prompt.text = "TRADER  •  " + ("Tap USE" if Settings.touch_controls else "Press F")
 	$InteractionArea.body_entered.connect(func(body):
 		if body == player:
 			_near_player = true
@@ -32,9 +33,11 @@ func _ready() -> void:
 	_roll_offers()
 	sprite.set_texture(merchant.merchantTexture)
 
-func _process(_delta: float) -> void:
-	if _near_player and not _opened and Input.is_action_just_pressed("interact"):
-		_open_shop()
+func can_interact(who: Node2D) -> bool:
+	return who == player and _near_player and not _opened
+
+func interact(_who: Node2D) -> void:
+	_open_shop()
 
 func _roll_offers() -> void:
 	var merchants: Array[TraderMerchant] = []

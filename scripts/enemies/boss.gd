@@ -39,17 +39,24 @@ var minions: Array = []
 var _casting: bool = false
 var _last_attack: int = -1
 var _chase_time: float = 0.0 ## Temps passé sans attaque disponible.
+var _cooldowns: Dictionary = {} ## index d'attaque -> secondes restantes.
+var _forced: int = -1 ## Enchaînement imposé par l'attaque précédente.
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	wall_min_slide_angle = 0.0
-	add_to_group(&"Bosses") # Pour la barre de vie.
+	if not bossRes.isSubBoss:
+		add_to_group(&"Bosses") # Barre de vie et musique.
+	$Visual.scale *= bossRes.visualScale
 	reload_sprite()
 	current_health = bossRes.enemyHealth
 
 
 func _physics_process(delta: float) -> void:
+	for idx in _cooldowns:
+		_cooldowns[idx] = maxf(0.0, _cooldowns[idx] - delta)
+	
 	if stun_time > 0.0 and current_health > 0:
 		stun_time -= delta
 		return
@@ -91,9 +98,15 @@ func _can_start_attack() -> bool:
 func _pick_attack() -> int:
 	var distance := global_position.distance_to(player.global_position)
 	var count := bossRes.bossPattern.size()
+	if _forced >= 0:
+		if distance <= _reach(bossRes.bossPattern[_forced]):
+			return _forced
+		if _chase_time < CHASE_TIME:
+			return -1 # On se rapproche pour placer l'enchaînement.
+		_forced = -1
 	for offset in count:
 		var idx := (current_attack + offset) % count
-		if distance > _reach(bossRes.bossPattern[idx]):
+		if _cooldowns.get(idx, 0.0) > 0.0 or distance > _reach(bossRes.bossPattern[idx]):
 			continue
 		if offset > 0 and idx == _last_attack and _chase_time < CHASE_TIME:
 			continue
@@ -102,6 +115,13 @@ func _pick_attack() -> int:
 
 
 func _next_attack() -> EnemyAttack:
+	if _forced >= 0:
+		return bossRes.bossPattern[_forced]
+	var count := bossRes.bossPattern.size()
+	for offset in count:
+		var idx := (current_attack + offset) % count
+		if _cooldowns.get(idx, 0.0) <= 0.0:
+			return bossRes.bossPattern[idx]
 	return bossRes.bossPattern[current_attack]
 
 
@@ -150,7 +170,9 @@ func attack():
 		return
 	var c_attack = bossRes.bossPattern[current_attack]
 	var anim_name: String = bossRes.patternAnims[current_attack] if current_attack < bossRes.patternAnims.size() else ""
-	_last_attack = current_attack
+	var used: int = current_attack
+	_last_attack = used
+	_forced = -1
 	current_attack = (current_attack + 1) % len(bossRes.bossPattern)
 	can_attack = false
 	
@@ -167,6 +189,9 @@ func attack():
 			anim.play(anim_name)
 		if c_attack.attackRanged:
 			shoot(c_attack.rangedProjectile, global_rotation)
+	_cooldowns[used] = c_attack.cooldown # Compté à partir de la fin de l'attaque.
+	if c_attack.followUp >= 0 and c_attack.followUp < bossRes.bossPattern.size():
+		_forced = c_attack.followUp
 	if c_attack.attackDelay > 0.0:
 		attackSpeed.start(c_attack.attackDelay)
 	else: # Un Timer refuse une durée nulle.
@@ -280,15 +305,17 @@ func reload_sprite():
 		sprite_parts[idx].set_texture(bossRes.parts[idx])
 
 
-func show_damage(amount):
+func show_damage(amount, critical = false):
 	var dmg_display = damageIndicator.instantiate()
 	get_parent().add_child(dmg_display)
+	if critical == true:
+		dmg_display.self_modulate(Color(0.78, 0.0, 0.0, 1.0))
 	dmg_display.global_position = global_position
 	dmg_display.display_nb = amount
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical"):
+func damage(amount, element: StringName = &"physical", critical = false):
 	var adjusted: int = amount
 	if element in bossRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
@@ -312,7 +339,8 @@ func die():
 	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
 	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
-	player.boss_reward(bossRes, global_position)
+	if not bossRes.isSubBoss:
+		player.boss_reward(bossRes, global_position)
 	queue_free()
 
 

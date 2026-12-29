@@ -119,6 +119,8 @@ func load_wave() -> bool:
 		event_sound.play()
 		_add_boss(number)
 	
+	_add_sub_bosses(number)
+	
 	current_wave_idx = number
 	return true
 
@@ -194,6 +196,21 @@ func _add_boss(number: int) -> void:
 	#	boss.enemyXp = roundi(boss.enemyXp * BOSS_XP)
 	boss.set_meta(&"is_boss", true)
 	current_wave.append(boss)
+
+
+## Sous-boss : mêlés aux ennemis de la vague, pas à chaque vague.
+func _add_sub_bosses(number: int) -> void:
+	if number < gamemode.miniBossMinWave or gamemode.miniBossPool.is_empty():
+		return
+	for i in gamemode.miniBossMax:
+		if randf() >= gamemode.miniBossChance:
+			break
+		var source: Enemy = _weighted_pick(gamemode.miniBossPool)
+		if not source is Boss:
+			continue
+		var sub_boss := _make_enemy(source, number)
+		sub_boss.set_meta(&"is_boss", true) # Utilise la scène des boss.
+		current_wave.insert(randi_range(0, current_wave.size()), sub_boss)
 
 
 func build_level():

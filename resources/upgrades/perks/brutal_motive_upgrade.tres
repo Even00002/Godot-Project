@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="PerkUpgrade" format=3]
-[ext_resource type="Script" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[gd_resource type="Resource" script_class="PerkUpgrade" format=3 uid="uid://bux0n2esvx8a4"]
+
+[ext_resource type="Script" uid="uid://bsnfs6t5yddag" path="res://scripts/resources/subresources/perk_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2_ucnoa"]
+[ext_resource type="Texture2D" uid="uid://bm0dr0qj3142f" path="res://assets/textures/ui/card_arts/special_card.png" id="3_1xh3x"]
+
 [resource]
 script = ExtResource("1")
 perk = &"brutal_motive"
 upgradeName = "Brutal Motive"
 upgradeDescription = "Your spells home in on enemies."
+upgradeIcon = ExtResource("3_1xh3x")
+maxStacks = 1
 isAdvanced = true

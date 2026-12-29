@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="19_krlu1"]
 [ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="20_2w2q5"]
 [ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="20_x4nws"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="26_cwcv5"]
+[ext_resource type="Resource" uid="uid://c5indxu3ak7fe" path="res://resources/enemies/subbosses/brute.tres" id="sb_brute"]
 
 [sub_resource type="Resource" id="Resource_0dyxj"]
 script = ExtResource("6_776de")
@@ -87,7 +89,8 @@ locked = true
 enemyPool = Array[ExtResource("3_776de")]([ExtResource("7_0dyxj"), ExtResource("10_clrfx"), ExtResource("11_pv66r"), ExtResource("9_wmdgk")])
 bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo")])
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2"), SubResource("Resource_dc8lt")])
-editable = 32712
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+editable = 1605576
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_endls"]
@@ -98,7 +101,8 @@ buttonName = "Endless"
 endless_enable = true
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
 endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo"), ExtResource("14_cgwdr")])
-editable = 65535
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+editable = 1638399
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_custm"]
@@ -113,7 +117,8 @@ bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("
 allowPresets = true
 waves = Array[ExtResource("4_0dyxj")]([SubResource("Resource_4hfxn"), SubResource("Resource_w2")])
 bossWaves = Array[int]([1])
-editable = 524287
+miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute")])
+editable = 2097151
 metadata/_custom_type_script = "uid://6fvvde87ymfu"
 
 [sub_resource type="Resource" id="Resource_1lbkw"]
@@ -131,6 +136,9 @@ levelIcon = ExtResource("18_def4u")
 buttonName = "Ruins"
 levelScene = ExtResource("5_sqhv5")
 metadata/_custom_type_script = "uid://do46igarr1rqo"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ba6uk"]
+font = ExtResource("26_cwcv5")
 
 [node name="GamemodeMenu" type="Control" unique_id=1836011273]
 layout_mode = 3
@@ -188,9 +196,11 @@ alignment = 1
 
 [node name="SelectedMode" type="Label" parent="Selection" unique_id=1025419890]
 layout_mode = 2
+label_settings = SubResource("LabelSettings_ba6uk")
 
 [node name="SelectedMap" type="Label" parent="Selection" unique_id=961424384]
 layout_mode = 2
+label_settings = SubResource("LabelSettings_ba6uk")
 
 [node name="Confirm" type="TextureButton" parent="Selection" unique_id=1845605748]
 layout_mode = 2
@@ -207,6 +217,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "CONFIRM"
+label_settings = SubResource("LabelSettings_ba6uk")
 horizontal_alignment = 1
 vertical_alignment = 1
 

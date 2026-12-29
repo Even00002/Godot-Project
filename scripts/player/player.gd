@@ -209,6 +209,11 @@ func _aim_point() -> Vector2:
 
 
 func _inputs(move_dir: Vector2) -> void:
+	if _just_pressed("interact"):
+		var target := nearest_interactable()
+		if target != null:
+			target.interact(self) # Un seul objet par appui.
+	
 	if _just_pressed("dash"):
 		if current_dash > 0 and not is_dashing:
 			start_dash(move_dir)
@@ -242,6 +247,15 @@ func _inputs(move_dir: Vector2) -> void:
 	var flame_held: bool = perks.has(&"flamethrower") and not spellList.is_empty() and spellList[current_spell].splashRadius > 0.0
 	if (spell_pressed or (flame_held and spell_held)) and can_cast_spell:
 		cast_projectile(spellList[current_spell])
+
+
+## Objet ou marchand à portée le plus proche (null : aucun).
+func nearest_interactable() -> Node2D:
+	var best: Node2D = null
+	for node in get_tree().get_nodes_in_group("Interactables"):
+		if node.can_interact(self) and (best == null or global_position.distance_squared_to(node.global_position) < global_position.distance_squared_to(best.global_position)):
+			best = node
+	return best
 
 
 func start_dash(move_dir: Vector2) -> void:
@@ -397,7 +411,7 @@ func punch(): # Melee attack.
 		if target_hit != null:
 			var crit := randf() < crit_chance
 			var amount: float = (melee_damage + weapon.damageBonus) * damage_multiplier() * (crit_power if crit else 1.0)
-			target_hit.damage(roundi(amount)) # Apply the damage to the nearest target.
+			target_hit.damage(roundi(amount), crit) # Apply the damage to the nearest target.
 			if crit:
 				HitFlash.flash([target_hit.sprite], Color.RED)
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
@@ -406,7 +420,6 @@ func punch(): # Melee attack.
 		print(target_hit)
 
 
-# <--- AJOUT : déverrouille les animations une fois l'attaque terminée
 # Note : si $Anim est un AnimatedSprite2D, retire "anim_name: StringName" des paramètres
 func _on_anim_finished(anim_name: StringName = &"") -> void:
 	if anim_name == weapon.weaponAnim or anim_name in weapon.comboAnimations or anim_name == &"":

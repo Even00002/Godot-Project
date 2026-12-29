@@ -4,6 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_1g8jr"]
 [ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="2_fe2o3"]
 [ext_resource type="Texture2D" uid="uid://cxffmsrg3ppac" path="res://assets/textures/ui/backgrounds/main_menu_v1png.png" id="4_m1kxf"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_x2yvf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m1kxf"]
+font = ExtResource("5_x2yvf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhagc"]
+font = ExtResource("5_x2yvf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_x2yvf"]
+font = ExtResource("5_x2yvf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_btxxm"]
+font = ExtResource("5_x2yvf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_wb0q5"]
+font = ExtResource("5_x2yvf")
 
 [node name="MainMenu" type="Control" unique_id=1687038667]
 layout_mode = 3
@@ -49,6 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "PLAY"
+label_settings = SubResource("LabelSettings_m1kxf")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -68,10 +85,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "OPTIONS"
+label_settings = SubResource("LabelSettings_uhagc")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Shop" type="TextureButton" parent="VBoxContainer"]
+[node name="Shop" type="TextureButton" parent="VBoxContainer" unique_id=901454464]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("2_1g8jr")
@@ -79,7 +97,7 @@ texture_pressed = ExtResource("2_fe2o3")
 texture_hover = ExtResource("2_fe2o3")
 texture_focused = ExtResource("2_fe2o3")
 
-[node name="Label" type="Label" parent="VBoxContainer/Shop"]
+[node name="Label" type="Label" parent="VBoxContainer/Shop" unique_id=2056872241]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -87,10 +105,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "SHOP"
+label_settings = SubResource("LabelSettings_x2yvf")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Achievements" type="TextureButton" parent="VBoxContainer"]
+[node name="Achievements" type="TextureButton" parent="VBoxContainer" unique_id=1451020072]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("2_1g8jr")
@@ -98,7 +117,7 @@ texture_pressed = ExtResource("2_fe2o3")
 texture_hover = ExtResource("2_fe2o3")
 texture_focused = ExtResource("2_fe2o3")
 
-[node name="Label" type="Label" parent="VBoxContainer/Achievements"]
+[node name="Label" type="Label" parent="VBoxContainer/Achievements" unique_id=308596071]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,6 +125,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "ACHIEVEMENTS"
+label_settings = SubResource("LabelSettings_btxxm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -125,11 +145,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "QUIT"
+label_settings = SubResource("LabelSettings_wb0q5")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/Option" to="." method="_on_option_pressed"]
-[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="VBoxContainer/Shop" to="." method="_on_shop_pressed"]
 [connection signal="pressed" from="VBoxContainer/Achievements" to="." method="_on_achievements_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

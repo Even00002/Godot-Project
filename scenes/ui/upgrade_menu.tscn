@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cxn7tti34gglg" path="res://scripts/ui/upgrade_menu.gd" id="1_211cs"]
 [ext_resource type="PackedScene" uid="uid://rvxghscmaqm2" path="res://scenes/ui/upgrade_card.tscn" id="2_j2skl"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="3_b03nv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xhqnf"]
+font = ExtResource("3_b03nv")
 font_size = 32
 
 [node name="UpgradeMenu" type="CanvasLayer" unique_id=746171473]

@@ -31,7 +31,8 @@ func _execute(boss, _iteration: int, damage_multiplier: float) -> void:
 	marker.global_position = boss.global_position
 	marker.create_tween().tween_property(marker, "progress", 1.0, windup)
 	var alive: bool = await wait(boss, windup)
-	marker.queue_free()
+	if is_instance_valid(marker):
+		marker.queue_free()
 	if not alive:
 		return
 	

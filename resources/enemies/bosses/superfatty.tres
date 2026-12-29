@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dlnmqpqpt7lat" path="res://assets/textures/projectiles/boulder.png" id="10_k2ix1"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="10_k64jy"]
 [ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="15_nlxbk"]
-[ext_resource type="Resource" path="res://resources/enemies/attacks/lunge.tres" id="ab_lunge"]
+[ext_resource type="Resource" uid="uid://bvjmwh2glwgvo" path="res://resources/enemies/attacks/lunge.tres" id="ab_lunge"]
 [ext_resource type="Resource" uid="uid://csqqbyi1gs6mm" path="res://resources/weapons/wooden_sword_weapon.tres" id="weapon_common"]
 [ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="weapon_uncommon"]
 

@@ -90,7 +90,7 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id="Animation_jc8i4"]
 resource_name = "attack_dancelame_0"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -154,7 +154,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_cbm28"]
 resource_name = "attack_dancelame_1"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

@@ -3,10 +3,17 @@
 [ext_resource type="Script" uid="uid://c6pmkw4j1yxaf" path="res://scripts/ui/options_menu.gd" id="1_opt"]
 [ext_resource type="Texture2D" uid="uid://vl7u8dkyej1h" path="res://assets/textures/ui/buttons/toggle_off.png" id="2_0ejsc"]
 [ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="2_hb1yv"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="3_ovlcw"]
 [ext_resource type="Texture2D" uid="uid://b78qao3ywhk2d" path="res://assets/textures/ui/buttons/toggle_on.png" id="3_snsgv"]
 [ext_resource type="BitMap" uid="uid://mib0i537qepg" path="res://assets/textures/ui/buttons/toggle_mask.png" id="4_snsgv"]
 [ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="5_snsgv"]
 [ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="6_hb1yv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vfrx6"]
+font = ExtResource("3_ovlcw")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ovlcw"]
+font = ExtResource("3_ovlcw")
 
 [node name="OptionsMenu" type="Control" unique_id=1942679953]
 layout_mode = 3
@@ -41,6 +48,7 @@ layout_mode = 2
 [node name="VolumeLabel" type="Label" parent="Center/VBox" unique_id=1581807760]
 layout_mode = 2
 text = "VOLUME"
+label_settings = SubResource("LabelSettings_vfrx6")
 
 [node name="Volume" type="HSlider" parent="Center/VBox" unique_id=875151334]
 layout_mode = 2
@@ -69,5 +77,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "DONE"
+label_settings = SubResource("LabelSettings_ovlcw")
 horizontal_alignment = 1
 vertical_alignment = 1

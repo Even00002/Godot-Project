@@ -3,6 +3,8 @@ extends Enemy
 
 
 @export var bossName: String ## Displayed in the bossbar
+@export var isSubBoss: bool = false ## Spawns among normal enemies: no boss bar, boss music or boss reward.
+@export var visualScale: float = 1.0
 
 @export var bossDrop: Weapon ## Legacy guaranteed drop, used if weaponPool is empty.
 @export var weaponPool: Array[Weapon] = [] ## Weapons this boss can drop.

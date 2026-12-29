@@ -15,5 +15,5 @@ upgradeDescription = "Fire sets enemies ablaze."
 upgradeRarity = 2
 upgradeIcon = ExtResource("2")
 upgradeStyle = SubResource("style")
-maxStacks = 2
+maxStacks = 3
 isAdvanced = true

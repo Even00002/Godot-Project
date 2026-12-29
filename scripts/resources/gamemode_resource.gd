@@ -32,6 +32,12 @@ extends Resource
 @export var winWave: int = -1 ## -1 is actual endless, no end wave. Other values defines the wave chosen to be "the last".
 
 
+@export_group("Sub Bosses", "miniBoss")
+@export var miniBossPool: Array[Enemy] ## Boss resources with isSubBoss enabled.
+@export_range(0.0, 1.0, 0.05) var miniBossChance: float = 0.25 ## Chance per wave.
+@export var miniBossMax: int = 1 ## Maximum per wave.
+@export var miniBossMinWave: int = 3
+
 @export_group("Difficulty")
 @export var enemyAmountMultiplier: float = 1.0
 @export var enemyHealthMultiplier: float = 1.0
@@ -47,4 +53,4 @@ extends Resource
 
 
 @export_category("Input Settings")
-@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase", "Endless Toggle", "Random From Pool", "Enemy Pools") var editable: int
+@export_flags("Enemy Increase", "Use Tier", "Tier Increase", "Wave Delay", "Boss Waves", "Wave Amount", "Enemy Health", "Enemy Speed", "Enemy Damage", "Enemy Amount", "XP Gain", "Player Health", "Mana Regen", "Upgrade Choices", "Spawn Interval", "Health Increase", "Endless Toggle", "Random From Pool", "Enemy Pools", "Sub Boss Chance", "Sub Boss Max") var editable: int

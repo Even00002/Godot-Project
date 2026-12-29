@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://dabf1of868v7k"]
 
 [ext_resource type="Script" uid="uid://cy8vufaf23umv" path="res://scripts/ui/pause_menu.gd" id="1_6tw0m"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="2_8uki6"]
 [ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_f6eus"]
 [ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="3_8uki6"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_6tw0m"]
-font_size = 64
+[sub_resource type="LabelSettings" id="LabelSettings_2rlsb"]
+font = ExtResource("2_8uki6")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_8uki6"]
+font = ExtResource("2_8uki6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0bnpd"]
+font = ExtResource("2_8uki6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4inpj"]
+font = ExtResource("2_8uki6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8fwbo"]
+font = ExtResource("2_8uki6")
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=204760611]
 script = ExtResource("1_6tw0m")
@@ -29,7 +43,7 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=379791152]
 layout_mode = 2
 text = "PAUSED"
-label_settings = SubResource("LabelSettings_6tw0m")
+label_settings = SubResource("LabelSettings_2rlsb")
 horizontal_alignment = 1
 
 [node name="Resume" type="TextureButton" parent="VBoxContainer" unique_id=1534057699]
@@ -48,10 +62,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "RESUME"
+label_settings = SubResource("LabelSettings_8uki6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Options" type="TextureButton" parent="VBoxContainer"]
+[node name="Options" type="TextureButton" parent="VBoxContainer" unique_id=282662921]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("2_f6eus")
@@ -59,7 +74,7 @@ texture_pressed = ExtResource("3_8uki6")
 texture_hover = ExtResource("3_8uki6")
 texture_focused = ExtResource("3_8uki6")
 
-[node name="Label" type="Label" parent="VBoxContainer/Options"]
+[node name="Label" type="Label" parent="VBoxContainer/Options" unique_id=469813612]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,6 +82,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "OPTIONS"
+label_settings = SubResource("LabelSettings_0bnpd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -86,6 +102,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "QUIT TO MENU"
+label_settings = SubResource("LabelSettings_4inpj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -105,10 +122,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "QUIT GAME"
+label_settings = SubResource("LabelSettings_8fwbo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]

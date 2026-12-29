@@ -3,6 +3,8 @@ extends Control
 
 ## Réglages affichables. "bit" correspond à l'ordre des flags de GameMode.editable.
 const SETTINGS := [
+	{"bit": 19, "property": &"miniBossChance", "label": "Sub-boss chance per wave", "min": 0, "max": 1, "step": 0.05},
+	{"bit": 20, "property": &"miniBossMax", "label": "Max sub-bosses per wave", "min": 0, "max": 5, "step": 1},
 	{"bit": 17, "property": &"randomFromPool", "label": "Random enemies from pool"},
 	{"bit": 16, "property": &"endless_enable", "label": "Endless mode"},
 	{"bit": 5, "property": &"winWave", "label": "Wave amount (-1 = endless)", "min": -1, "max": 300, "step": 1},

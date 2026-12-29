@@ -31,5 +31,7 @@ extends Resource
 @export_group("Advanced")
 @export var abilities: Array[AttackAbility] ## Custom attacks. If not empty, replaces melee/ranged.
 @export var triggerRange: float = 0.0 ## Distance at which the attack starts. 0 = automatic.
+@export var cooldown: float = 0.0 ## Seconds before THIS attack can be used again.
+@export var followUp: int = -1 ## Index in bossPattern of the attack used right after this one. -1 = none.
 
 var damageMultiplier: float = 1.0 ## Réglé par la difficulté (game_logic).

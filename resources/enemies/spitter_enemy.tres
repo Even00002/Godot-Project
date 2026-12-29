@@ -10,7 +10,8 @@
 [sub_resource type="Resource" id="Resource_cnftp"]
 script = ExtResource("2_y0hx4")
 projectileSprite = ExtResource("1_06a8b")
-projectileDamage = 20
+projectileSpeed = 300
+projectileDamage = 15
 projectileCost = 0.0
 metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
 

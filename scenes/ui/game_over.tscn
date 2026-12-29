@@ -3,9 +3,20 @@
 [ext_resource type="Script" uid="uid://blrttci2lggmu" path="res://scripts/ui/game_over.gd" id="1_60xr3"]
 [ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_fu4wh"]
 [ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="3_x6o8e"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="4_vfrx6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_c6smh"]
+font = ExtResource("4_vfrx6")
 font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_o6b8n"]
+font = ExtResource("4_vfrx6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_yldbh"]
+font = ExtResource("4_vfrx6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_vfrx6"]
+font = ExtResource("4_vfrx6")
 
 [node name="GameOver" type="Control" unique_id=1029917164]
 layout_mode = 3
@@ -48,6 +59,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "NEW GAME"
+label_settings = SubResource("LabelSettings_o6b8n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -67,6 +79,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "MAIN MENU"
+label_settings = SubResource("LabelSettings_yldbh")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -86,6 +99,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "QUIT"
+label_settings = SubResource("LabelSettings_vfrx6")
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -17,6 +17,7 @@ const BUTTONS := {
 	&"dash": {"pos": Vector2(-215, -210), "radius": 42.0, "label": "DASH"},
 	&"parry": {"pos": Vector2(-90, -255), "radius": 42.0, "label": "PARRY"},
 	&"next_spell": {"pos": Vector2(-315, -185), "radius": 34.0, "label": "NEXT"},
+	&"interact": {"pos": Vector2(-215, -315), "radius": 42.0, "label": "USE", "context": true},
 	&"pause": {"pos": Vector2(-50, 50), "radius": 32.0, "label": "II", "top": true},
 }
 
@@ -105,7 +106,7 @@ func _input(event: InputEvent) -> void:
 func _press(index: int, point: Vector2) -> void:
 	for action in BUTTONS:
 		var data: Dictionary = BUTTONS[action]
-		if point.distance_to(_button_center(data)) > data.radius * 1.15:
+		if not _is_shown(data) or point.distance_to(_button_center(data)) > data.radius * 1.15:
 			continue
 		if action == &"pause":
 			_open_pause()
@@ -168,7 +169,13 @@ func _draw() -> void:
 	draw_arc(center, STICK_RADIUS, 0.0, TAU, 48, Color(1, 1, 1, 0.4), 3.0, true)
 	draw_circle(center + _stick_offset, 34.0, Color(1, 1, 1, 0.45))
 	for action in BUTTONS:
-		_draw_button(action, BUTTONS[action])
+		if _is_shown(BUTTONS[action]):
+			_draw_button(action, BUTTONS[action])
+
+
+## Les boutons "context" n'apparaissent que près d'un objet ou d'un marchand.
+func _is_shown(data: Dictionary) -> bool:
+	return not data.has("context") or player.nearest_interactable() != null
 
 
 func _draw_button(action: StringName, data: Dictionary) -> void:
