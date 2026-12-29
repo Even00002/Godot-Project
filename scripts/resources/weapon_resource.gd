@@ -18,6 +18,7 @@ extends Resource
 @export var soundMiss: Array[AudioStream]
 @export var soundParry: Array[AudioStream]
 
+@export var trailColor: Color = Color(0.8, 0.9, 1.0, 0.5) ## Attack trail. Alpha 0 disables it.
 @export_group("Gameplay")
 @export var damageBonus: int ## The damage that this weapon adds to the player melee damage
 @export var attackSpeed: float ## The cooldown between attacks.

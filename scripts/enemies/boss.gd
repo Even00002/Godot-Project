@@ -3,6 +3,7 @@
 
 extends CharacterBody2D
 
+const AfterImage := preload("res://scripts/effects/after_image.gd")
 const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
 const CHASE_TIME := 3.0 ## Poursuite avant de pouvoir relancer la même attaque.
 
@@ -153,6 +154,9 @@ func attack():
 	current_attack = (current_attack + 1) % len(bossRes.bossPattern)
 	can_attack = false
 	
+	if not c_attack.attackMelee or not c_attack.abilities.is_empty():
+		_start_trail(c_attack, anim_name)
+	
 	if not c_attack.abilities.is_empty():
 		await _cast_abilities(c_attack, anim_name)
 	elif c_attack.attackMelee:
@@ -194,6 +198,17 @@ func _cast_abilities(c_attack: EnemyAttack, anim_name: String) -> void:
 	_casting = false
 
 
+func _start_trail(c_attack: EnemyAttack, anim_name: String) -> void:
+	var sprites: Array = []
+	for i in parts.get_child_count():
+		if c_attack.trailParts & (1 << i):
+			sprites.append(parts.get_child(i))
+	var duration := c_attack.trailDuration
+	if duration <= 0.0 and anim.has_animation(anim_name):
+		duration = anim.get_animation(anim_name).length
+	AfterImage.start(self, sprites, maxf(duration, 0.2), c_attack.trailColor, get_parent().get_parent())
+
+
 ## Annonce la zone, puis frappe exactement cette zone.
 func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	_winding_up = true # Le boss ne bouge et ne tourne plus : on peut esquiver.
@@ -205,11 +220,23 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 		return
 	var animation: Animation = anim.get_animation(anim_name)
 	var track := animation.find_track(^"AttackZone/Col:position", Animation.TYPE_VALUE)
-	var hit_delay: float = animation.track_get_key_time(track, 1)
+	var keys := animation.track_get_key_count(track) if track >= 0 else 0
+	# Sans trajet dans l'animation : la zone est placée sur meleePos (ou sur la zone d'attaque).
+	var from: Vector2 = c_attack.meleePos
+	if from == Vector2.ZERO:
+		from = $AttackZone/Col.position
+	var to := from
+	var hit_delay := 0.15
+	if keys > 0:
+		from = animation.track_get_key_value(track, 0)
+		to = from
+	if keys > 1:
+		to = animation.track_get_key_value(track, 1)
+		hit_delay = animation.track_get_key_time(track, 1)
 	
 	var marker := AttackMarker.new()
-	marker.from = animation.track_get_key_value(track, 0)
-	marker.to = animation.track_get_key_value(track, 1)
+	marker.from = from
+	marker.to = to
 	marker.radius = c_attack.meleeRadius
 	marker.z_index = 1 # Au-dessus du boss, sinon la zone est cachée.
 	add_child(marker)
@@ -217,9 +244,10 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	_tint(Color(1.0, 0.55, 0.55))
 	
 	await get_tree().create_timer(c_attack.windup, false).timeout
-	_tint(Color.WHITE)
+	_tint(Color.WHITE) 
 	is_attacking = true
 	anim.play(anim_name)
+	_start_trail(c_attack, anim_name)
 	_play_random(c_attack.attackSoundMiss)
 	
 	await get_tree().create_timer(hit_delay, false).timeout

@@ -13,7 +13,12 @@ enum PLAYERSTATS {
 	movement_speed,
 	melee_damage,
 	bonus_chain_targets,
-	bonus_splash_radius
+	bonus_splash_radius,
+	damage_bonus,
+	damage_resistance,
+	spell_cooldown_speed,
+	crit_chance,
+	crit_power
 }
 
 enum OPERATORS {

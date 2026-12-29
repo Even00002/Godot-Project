@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://bvjmwh2glwgvo"]
+
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_y6e1o"]
+[ext_resource type="Script" uid="uid://bcuubyduj6lsk" path="res://scripts/resources/abilities/lunge_ability.gd" id="2"]
+
+[sub_resource type="Resource" id="a"]
+script = ExtResource("2")
+
+[resource]
+script = ExtResource("1")
+attackDelay = 2.0
+trailParts = 3
+abilities = Array[ExtResource("1_y6e1o")]([SubResource("a")])

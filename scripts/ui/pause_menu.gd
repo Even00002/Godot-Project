@@ -3,6 +3,9 @@
 extends CanvasLayer
 
 const REASON := &"pause_menu"
+const OptionsScene := preload("res://scenes/ui/options_menu.tscn")
+
+var _options: Control
 
 
 func _ready() -> void:
@@ -14,7 +17,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("pause"):
 		return
 	
-	if visible:
+	if is_instance_valid(_options):
+		_close_options()
+	elif visible:
 		close()
 	elif not PauseManager.is_paused(): # Ne s'ouvre pas par-dessus un autre menu (upgrades...).
 		open()
@@ -26,7 +31,21 @@ func open() -> void:
 	PauseManager.request_pause(REASON)
 
 
+func _on_options_pressed() -> void:
+	_options = OptionsScene.instantiate()
+	_options.as_overlay = true
+	add_child(_options)
+
+
+func _close_options() -> void:
+	if is_instance_valid(_options):
+		Settings.save()
+		_options.queue_free()
+		_options = null
+
+
 func close() -> void:
+	_close_options()
 	hide()
 	PauseManager.release_pause(REASON)
 

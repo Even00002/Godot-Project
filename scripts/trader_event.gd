@@ -56,6 +56,7 @@ func _roll_offers() -> void:
 		if roll <= 0.0:
 			selected = merchant
 			break
+	merchant = selected # Sinon l'image serait celle du dernier fichier chargé.
 	var pool: Array[Resource] = []
 	for folder in selected.offerFolders:
 		for file in ResourceLoader.list_directory(folder):
@@ -91,6 +92,12 @@ func _open_shop() -> void:
 	var title := Label.new()
 	title.text = "TRADER — Coins : %d" % player.coins
 	column.add_child(title)
+	if not merchant.greetings.is_empty():
+		var line := Label.new()
+		line.text = "%s: \"%s\"" % [merchant.merchantName, merchant.greetings.pick_random()]
+		line.custom_minimum_size.x = 480
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(line)
 	for i in _offers.size():
 		var item := _offers[i]
 		var button := Button.new()

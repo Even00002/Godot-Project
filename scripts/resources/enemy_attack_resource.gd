@@ -23,6 +23,11 @@ extends Resource
 @export var attackSoundHit: Array[AudioStream]
 @export var attackSoundMiss: Array[AudioStream]
 
+@export_group("Trail")
+@export_flags("Part 1", "Part 2", "Part 3", "Part 4", "Part 5", "Part 6") var trailParts: int = 0 ## Boss parts that leave a trail.
+@export var trailColor: Color = Color(1.0, 0.3, 0.2, 0.6)
+@export var trailDuration: float = 0.0 ## 0 = length of the attack animation.
+
 @export_group("Advanced")
 @export var abilities: Array[AttackAbility] ## Custom attacks. If not empty, replaces melee/ranged.
 @export var triggerRange: float = 0.0 ## Distance at which the attack starts. 0 = automatic.

@@ -18,6 +18,8 @@ var current_spell = 0
 var bonus_chain_targets: int = 0 ## Upgrades : cibles de rebond en plus.
 var bonus_splash_radius: float = 0.0 ## Upgrades : rayon de zone en plus.
 
+const AfterImage := preload("res://scripts/effects/after_image.gd")
+const MAX_RESISTANCE := 0.75
 const BOSS_RARE_BOOST := 3.0
 const ParryEffect := preload("res://scripts/player/parry_effect.gd")
 const PARRY_SOUND := preload("res://assets/sound/parry_0.mp3")
@@ -49,6 +51,14 @@ var touch_aim: Vector2 = Vector2.ZERO ## Direction visée au doigt (ZERO : visé
 # Defines variables
 @export var movement_speed = 100.0
 @export var melee_damage = 10.0
+
+@export_group("Combat stats")
+@export var damage_bonus: float = 1.0 ## Multiplies all damage.
+@export var damage_resistance: float = 0.0 ## Part of the damage ignored (max 0.75).
+@export var spell_cooldown_speed: float = 1.0
+@export var crit_chance: float = 0.0
+@export var crit_power: float = 1.5 ## Damage multiplier of a critical hit.
+var _spell_cooldown_base: float = 0.25
 
 @export_group("Dash")
 @export var max_dash: int = 3
@@ -123,6 +133,7 @@ func _ready() -> void:
 	# Vue de dessus : sans sol, on ne reste plus "accroché" aux ennemis.
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	wall_min_slide_angle = 0.0
+	_spell_cooldown_base = spellCooldown.wait_time
 	_cache_hand_animation_tracks()
 	set_weapon()
 	Profile.apply_to($Visual)
@@ -365,6 +376,7 @@ func punch(): # Melee attack.
 	var animation_name: String = combo[_combo_index % combo.size()]
 	_combo_index += 1
 	animNode.play(animation_name)
+	AfterImage.start(self, [$Visual/RFist/Weapon], animNode.get_animation(animation_name).length, weapon.trailColor, get_parent())
 	
 	var detected = meleeZone.get_overlapping_bodies() # Detects all enemies in the MeleeArea node.
 	var targets = []
@@ -383,7 +395,11 @@ func punch(): # Melee attack.
 		var target_hit = targets[idx]
 	
 		if target_hit != null:
-			target_hit.damage(roundi((melee_damage + weapon.damageBonus) * damage_multiplier())) # Apply the damage to the nearest target.
+			var crit := randf() < crit_chance
+			var amount: float = (melee_damage + weapon.damageBonus) * damage_multiplier() * (crit_power if crit else 1.0)
+			target_hit.damage(roundi(amount)) # Apply the damage to the nearest target.
+			if crit:
+				HitFlash.flash([target_hit.sprite], Color.RED)
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
 				current_mana = minf(max_mana, current_mana + 3.0)
 			_play_weapon_sound(weapon.soundHit)
@@ -501,6 +517,8 @@ func damage(amount: int) -> bool:
 		weaponSfx.play()
 		_parry_feedback()
 		return false
+	if amount > 0:
+		amount = maxi(1, roundi(amount * (1.0 - clampf(damage_resistance, -1.0, MAX_RESISTANCE))))
 	current_health -= amount
 	check_health()
 	can_be_hurt = false
@@ -562,7 +580,7 @@ func cast_projectile(spell: Projectile):
 		check_health()
 	else:
 		current_mana -= cast.projectileCost
-	spellCooldown.start()
+	spellCooldown.start(_spell_cooldown_base / maxf(0.2, spell_cooldown_speed))
 	can_cast_spell = false
 	
 	for angle in angles:
@@ -581,6 +599,8 @@ func cast_projectile(spell: Projectile):
 		proj.ground_burn_duration = 2.5 if flame_fan and perks.has(&"flame_scorch") else 0.0
 		proj.fork_budget = {"left": 3 * perks.get(&"fork", 0) if is_lightning else 0}
 		proj.homing = perks.has(&"brutal_motive")
+		proj.crit_chance = crit_chance
+		proj.crit_power = crit_power
 		get_parent().add_child(proj)
 		proj.global_transform = global_transform
 		proj.global_position = spellSpawn.global_position
@@ -636,7 +656,7 @@ func damage_multiplier() -> float:
 		bonus += 0.5 * perks.get(&"last_stand", 0)
 	if velocity.length() < 1.0:
 		bonus += 0.25 * perks.get(&"focus", 0)
-	return bonus
+	return bonus * maxf(0.1, damage_bonus)
 
 
 func on_kill() -> void:
@@ -691,6 +711,8 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			effect.modOperator,
 			effect.modValue
 			)
+	current_health = minf(current_health, max_health)
+	current_mana = minf(current_mana, max_mana)
 	if upgrade.projectileTexture != null:
 		if upgrade.projectileTarget == Upgrade.SpellTarget.ALL:
 			spell_textures.clear()
@@ -783,6 +805,9 @@ func _update_trinkets(delta: float) -> void:
 					var direction := global_position.direction_to(targets[0].global_position)
 					var proj = projectileBase.instantiate()
 					proj.Spell = _trinket_spell(item)
+					proj.damage_factor = damage_multiplier()
+					proj.crit_chance = crit_chance
+					proj.crit_power = crit_power
 					get_parent().add_child(proj)
 					proj.global_position = global_position
 					proj.rotation = direction.angle()

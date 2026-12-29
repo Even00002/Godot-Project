@@ -232,6 +232,58 @@ tracks/0/keys = {
 "values": [Vector2(-300, -159.99997), Vector2(-290, 70.000015), Vector2(-250.00003, -410), Vector2(-300, -159.99997)]
 }
 
+[sub_resource type="Animation" id="Animation_xueda"]
+resource_name = "attack_dancelame_3"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Parts/PartSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.26, 0.44, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-300, -159.99997), Vector2(180, -370), Vector2(290, -260), Vector2(290, -260), Vector2(283.4025, -153.40248)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Parts/PartSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.26, 0.43333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(310, -170.00002), Vector2(-120, -390), Vector2(-270, -279.99997), Vector2(-270, -279.99997), Vector2(-276.5975, -173.40245)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/Parts/PartSprite3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [3.5244305, -1.4829533, -2.1070921]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/Parts/PartSprite3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.26, 0.43, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(440, 49.99999), Vector2(-239.99997, -230.00006), Vector2(-310, -39.99999), Vector2(-310, -39.99999), Vector2(-316.5975, 66.597534)]
+}
+
 [sub_resource type="Animation" id="Animation_uq4kr"]
 resource_name = "attack_electrolich_0"
 tracks/0/type = "value"
@@ -513,6 +565,7 @@ _data = {
 &"attack_dancelame_0": SubResource("Animation_jc8i4"),
 &"attack_dancelame_1": SubResource("Animation_cbm28"),
 &"attack_dancelame_2": SubResource("Animation_3e6u2"),
+&"attack_dancelame_3": SubResource("Animation_xueda"),
 &"attack_electrolich_0": SubResource("Animation_uq4kr"),
 &"attack_electrolich_1": SubResource("Animation_7dnpc"),
 &"attack_electrolich_2": SubResource("Animation_h1cus"),

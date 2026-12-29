@@ -32,6 +32,8 @@ var _hit: Array = []
 var _target: Node2D = null
 var _spent: bool = false
 var homing := false
+var crit_chance: float = 0.0
+var crit_power: float = 1.5
 var poison_damage: int = 0
 var poison_duration: float = 0.0
 var source_player: Node = null
@@ -129,7 +131,10 @@ func _hit_enemy(enemy: Node2D) -> void:
 	if _spent or enemy in _hit:
 		return
 	_hit.append(enemy)
-	enemy.damage(roundi(_damage), _element_name())
+	var crit := randf() < crit_chance
+	enemy.damage(roundi(_damage * (crit_power if crit else 1.0)), _element_name())
+	if crit:
+		HitFlash.flash([enemy.sprite], Color.RED)
 	if Spell.element == Projectile.Element.DARK and enemy.current_health <= 0 and is_instance_valid(source_player):
 		source_player.dark_orb_bonus = source_player.dark_orb_bonus + 0.01
 		if randf() < 0.08:
@@ -207,7 +212,7 @@ func _fork() -> void:
 		return
 	fork_budget.left -= 1
 	var copy = load(scene_file_path).instantiate()
-	for property in ["Spell", "stun_chance", "bonus_splash", "fork_budget"]:
+	for property in ["Spell", "stun_chance", "bonus_splash", "fork_budget", "crit_chance", "crit_power"]:
 		copy.set(property, get(property))
 	get_parent().add_child(copy)
 	copy.global_transform = global_transform

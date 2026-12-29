@@ -21,6 +21,7 @@ PauseManager="*uid://bew666vbforrb"
 Settings="*res://scripts/autoload/settings.gd"
 Profile="*res://scripts/autoload/profile.gd"
 Achievements="*res://scripts/autoload/achievements.gd"
+Music="*res://scripts/autoload/music.gd"
 
 [display]
 

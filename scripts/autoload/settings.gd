@@ -7,6 +7,7 @@ extends Node
 const PATH := "user://settings.cfg"
 
 var volume: float = 1.0 ## 0.0 à 1.0, appliqué au bus Master.
+var music_enabled: bool = true
 var blood_enabled: bool = true ## À consulter dans les fonctions de dégâts : Settings.blood_enabled
 var touch_controls: bool = OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
@@ -15,6 +16,7 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) == OK:
 		volume = cfg.get_value("audio", "volume", volume)
+		music_enabled = cfg.get_value("audio", "music", music_enabled)
 		blood_enabled = cfg.get_value("game", "blood", blood_enabled)
 		touch_controls = cfg.get_value("game", "touch_controls", touch_controls)
 	set_volume(volume)
@@ -28,6 +30,7 @@ func set_volume(value: float) -> void:
 func save() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "volume", volume)
+	cfg.set_value("audio", "music", music_enabled)
 	cfg.set_value("game", "blood", blood_enabled)
 	cfg.set_value("game", "touch_controls", touch_controls)
 	cfg.save(PATH)

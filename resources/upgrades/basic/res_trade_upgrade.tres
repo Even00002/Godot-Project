@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bcmod5pjn8ewc"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="m"]
+[ext_resource type="Texture2D" uid="uid://c1fssr8bmfen1" path="res://assets/textures/ui/card_arts/common_card.png" id="t"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("m")
+targetStat = 9
+modValue = 0.12
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("m")
+targetStat = 4
+modOperator = 3
+modValue = 0.9
+
+[sub_resource type="LabelSettings" id="style"]
+font_color = Color(0, 0, 0, 1)
+
+[resource]
+script = ExtResource("1")
+upgradeName = "Iron Body"
+upgradeDescription = "+12% resistance, -10% movement speed"
+upgradeRarity = 1
+upgradeIcon = ExtResource("t")
+upgradeStyle = SubResource("style")
+upgradeEffects = Array[ExtResource("m")]([SubResource("r0"), SubResource("r1")])
