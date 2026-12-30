@@ -12,11 +12,14 @@ var _message: String = ""
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_root = HBoxContainer.new()
+	_root.process_mode = Node.PROCESS_MODE_ALWAYS
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 40)
 	_root.add_theme_constant_override("separation", 60)
 	add_child(_root)
 	_preview = Node2D.new()
+	_preview.process_mode = Node.PROCESS_MODE_ALWAYS
 	_preview.name = "Visual"
 	var body := Sprite2D.new()
 	body.name = "CharSprite"
@@ -86,7 +89,10 @@ func _build() -> void:
 		option.item_selected.connect(func(index: int):
 			Profile.equipped[slot] = option.get_item_metadata(index)
 			Profile.apply_to(_preview))
+		option.get_popup().process_mode = Node.PROCESS_MODE_ALWAYS
 		wardrobe.add_child(option)
+	if wardrobe_only:
+		_button(wardrobe, "CLOSE", _on_back)
 	Profile.apply_to(_preview)
 
 
@@ -99,6 +105,10 @@ func _color_picker(parent: Node, title: String, property: StringName) -> void:
 	picker.color_changed.connect(func(color: Color):
 		Profile.set(property, color)
 		Profile.apply_to(_preview))
+	var picker_popup := picker.get_picker().get_parent()
+	if picker_popup != null:
+		picker_popup.process_mode = Node.PROCESS_MODE_ALWAYS
+	picker.get_picker().process_mode = Node.PROCESS_MODE_ALWAYS
 	parent.add_child(picker)
 
 

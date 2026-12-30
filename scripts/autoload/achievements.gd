@@ -11,6 +11,7 @@ signal achievement_unlocked(achievement: Achievement)
 var catalog: Dictionary = {}
 var stats: Dictionary = {}
 var unlocked: Dictionary = {}
+var return_to_shop := false
 
 
 func _ready() -> void:
@@ -55,6 +56,9 @@ func progress(achievement: Achievement) -> float:
 
 
 func save() -> void:
+	if Profile.active_slot >= 0:
+		Profile.save_slot(Profile.active_slot)
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("achievements", "stats", stats)
 	cfg.set_value("achievements", "unlocked", unlocked)

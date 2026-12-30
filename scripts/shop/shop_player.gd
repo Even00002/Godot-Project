@@ -12,6 +12,7 @@ var touch_interact := false
 
 
 func _physics_process(_delta: float) -> void:
+	look_at(get_global_mouse_position())
 	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
 	if touch_move != Vector2.ZERO:
 		direction = touch_move
@@ -20,10 +21,13 @@ func _physics_process(_delta: float) -> void:
 	var target := nearest_interactable()
 	prompt.text = "E - " + target.prompt if target != null else ""
 	prompt.visible = target != null
-	if Input.is_action_just_pressed("interact") or touch_interact:
+	var can_interact := not DialogueManager.is_recently_closed()
+	if can_interact and (Input.is_action_just_pressed("interact") or touch_interact):
 		touch_interact = false
 		if target != null:
 			target.interact()
+	elif touch_interact and not can_interact:
+		touch_interact = false
 
 
 func nearest_interactable() -> Node:

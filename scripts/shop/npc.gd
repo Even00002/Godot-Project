@@ -5,15 +5,20 @@ extends Area2D
 
 @export var npc_name: String = "NPC"
 @export var dialogue_pool: DialoguePool
+@export var npc_resource: NPCData
 @export var prompt: String = "Parler"
 
 
 func _ready() -> void:
 	add_to_group(&"ShopInteractable")
+	if npc_resource != null:
+		npc_name = npc_resource.npcName
+		dialogue_pool = npc_resource.dialoguePool
+		$Visual.texture = npc_resource.sprite
 
 
 func interact() -> void:
 	if dialogue_pool == null or dialogue_pool.dialogues.is_empty():
 		return
 	var dialogue: Dialogue = dialogue_pool.dialogues.pick_random()
-	DialogueManager.show_dialogue(dialogue)
+	DialogueManager.show_dialogue(dialogue, npc_name, npc_resource.dialogueSprite if npc_resource != null else null)

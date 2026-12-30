@@ -52,6 +52,8 @@ var _ground_blood_decals: Array[Sprite2D] = []
 const AUTO_AIM_RANGE := 500.0
 var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
 var touch_aim: Vector2 = Vector2.ZERO ## Direction visée au doigt (ZERO : visée automatique).
+var touch_move: Vector2 = Vector2.ZERO
+var touch_interact: bool = false
 
 # Defines variables
 @export var movement_speed = 100.0
@@ -154,6 +156,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_update_trinkets(delta)
 	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
+	if touch_move != Vector2.ZERO:
+		direction = touch_move
 	_movement_stun = maxf(0.0, _movement_stun - delta)
 	if _movement_stun > 0.0:
 		direction = Vector2.ZERO
@@ -220,10 +224,14 @@ func _aim_point() -> Vector2:
 
 
 func _inputs(move_dir: Vector2) -> void:
-	if _just_pressed("interact"):
+	if (_just_pressed("interact") or touch_interact) and not DialogueManager.is_recently_closed():
+		touch_interact = false
 		var target := nearest_interactable()
 		if target != null:
-			target.interact(self) # Un seul objet par appui.
+			if target.is_in_group(&"ShopInteractable"):
+				target.interact()
+			else:
+				target.interact(self)
 	
 	if _just_pressed("dash") and _movement_stun <= 0.0:
 		if current_dash > 0 and not is_dashing:
@@ -263,8 +271,11 @@ func _inputs(move_dir: Vector2) -> void:
 ## Objet ou marchand à portée le plus proche (null : aucun).
 func nearest_interactable() -> Node2D:
 	var best: Node2D = null
+	for node in get_tree().get_nodes_in_group(&"ShopInteractable"):
+		if is_instance_valid(node) and global_position.distance_to(node.global_position) <= 95.0 and (best == null or global_position.distance_squared_to(node.global_position) < global_position.distance_squared_to(best.global_position)):
+			best = node
 	for node in get_tree().get_nodes_in_group("Interactables"):
-		if node.can_interact(self) and (best == null or global_position.distance_squared_to(node.global_position) < global_position.distance_squared_to(best.global_position)):
+		if is_instance_valid(node) and node.can_interact(self) and (best == null or global_position.distance_squared_to(node.global_position) < global_position.distance_squared_to(best.global_position)):
 			best = node
 	return best
 

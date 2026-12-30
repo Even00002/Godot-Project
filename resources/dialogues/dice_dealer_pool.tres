@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialoguePool" format=3 uid="uid://cqmy2ictqwd5b"]
+
+[ext_resource type="Script" uid="uid://btosjyi4him78" path="res://scripts/resources/dialogue_pool_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://djk0hggfmdblo" path="res://scripts/resources/dialogue_resource.gd" id="2"]
+[ext_resource type="Script" uid="uid://dnd1jm4tpgh8m" path="res://scripts/resources/dialogue_line_resource.gd" id="3"]
+
+[sub_resource type="Resource" id="Line1"]
+script = ExtResource("3")
+speaker = "Dice Dealer"
+text = "Five coins. Roll well."
+
+[sub_resource type="Resource" id="Dialogue1"]
+script = ExtResource("2")
+lines = Array[ExtResource("3")]([SubResource("Line1")])
+
+[sub_resource type="Resource" id="Line2"]
+script = ExtResource("3")
+speaker = "Dice Dealer"
+text = "Win and you leave with ten."
+
+[sub_resource type="Resource" id="Dialogue2"]
+script = ExtResource("2")
+lines = Array[ExtResource("3")]([SubResource("Line2")])
+
+[resource]
+script = ExtResource("1")
+dialogues = Array[ExtResource("2")]([SubResource("Dialogue1"), SubResource("Dialogue2")])

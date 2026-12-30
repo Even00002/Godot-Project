@@ -10,6 +10,7 @@ const EXTENSIONS := ["ogg", "mp3", "wav"]
 const BUS := &"Music"
 const VOLUME_DB := -6.0 ## Marge pour ne pas saturer avec les bruitages.
 const FADE := 0.8
+const SLOT_RESOURCE := preload("res://resources/global/music_slots.tres")
 
 var current: StringName = &""
 var _players: Array[AudioStreamPlayer] = []
@@ -17,7 +18,7 @@ var _active: int = 0
 var _tween: Tween
 var _boss_stream: AudioStream
 var _slot_players: Array[AudioStreamPlayer] = []
-var _slot_index := {&"calm": 0, &"base": 1, &"intense": 2, &"location": 3}
+var _slot_index := {&"calm": 0, &"normal": 1, &"base": 1, &"intense": 2, &"shop": 3, &"location": 3, &"game_over": 4}
 
 
 func _ready() -> void:
@@ -32,7 +33,7 @@ func _ready() -> void:
 		player.finished.connect(player.play) # Boucle.
 		add_child(player)
 		_players.append(player)
-	for i in 4:
+	for i in 5:
 		var slot := AudioStreamPlayer.new()
 		slot.bus = BUS
 		slot.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -69,7 +70,7 @@ func _wanted_track() -> StringName:
 		"game_over.tscn":
 			return &"game_over"
 		"shop_menu.tscn":
-			return &"location"
+			return &"shop"
 	return &"menu"
 
 
@@ -97,10 +98,16 @@ func play(track: StringName) -> void:
 
 
 func set_slot(slot: StringName, stream: AudioStream) -> void:
+	if slot == &"location":
+		slot = &"shop"
+	if slot == &"base":
+		slot = &"normal"
 	if slot not in _slot_index:
 		push_warning("Unknown music slot: %s" % slot)
 		return
 	_slot_players[_slot_index[slot]].stream = stream
+	SLOT_RESOURCE.set(String(slot), stream)
+	ResourceSaver.save(SLOT_RESOURCE)
 	if current == slot:
 		play(slot)
 
@@ -120,7 +127,8 @@ func _find_stream(track: StringName) -> AudioStream:
 
 
 func _set_default_slots() -> void:
-	_slot_players[0].stream = _find_stream(&"calm") if _find_stream(&"calm") != null else _find_stream(&"game")
-	_slot_players[1].stream = _find_stream(&"game")
-	_slot_players[2].stream = _find_stream(&"boss") if _find_stream(&"boss") != null else _find_stream(&"game")
-	_slot_players[3].stream = _find_stream(&"shop") if _find_stream(&"shop") != null else _find_stream(&"menu")
+	_slot_players[0].stream = SLOT_RESOURCE.calm if SLOT_RESOURCE.calm != null else _find_stream(&"calm") if _find_stream(&"calm") != null else _find_stream(&"game")
+	_slot_players[1].stream = SLOT_RESOURCE.normal if SLOT_RESOURCE.normal != null else _find_stream(&"game")
+	_slot_players[2].stream = SLOT_RESOURCE.intense if SLOT_RESOURCE.intense != null else _find_stream(&"boss") if _find_stream(&"boss") != null else _find_stream(&"game")
+	_slot_players[3].stream = SLOT_RESOURCE.shop if SLOT_RESOURCE.shop != null else _find_stream(&"shop") if _find_stream(&"shop") != null else _find_stream(&"menu")
+	_slot_players[4].stream = SLOT_RESOURCE.game_over if SLOT_RESOURCE.game_over != null else _find_stream(&"game_over") if _find_stream(&"game_over") != null else _find_stream(&"menu")

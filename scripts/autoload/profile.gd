@@ -26,6 +26,7 @@ var hair_color: Color = Color(0.3, 0.21, 0.0)
 var eye_color: Color = Color(0.25, 0.15, 0.05)
 var last_reward: int = 0
 var catalog: Dictionary = {} ## id -> Cosmetic
+var active_slot: int = -1
 
 
 func _ready() -> void:
@@ -46,6 +47,9 @@ func _ready() -> void:
 
 
 func save() -> void:
+	if active_slot >= 0:
+		save_slot(active_slot)
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "coins", coins)
 	cfg.set_value("profile", "owned", owned)
@@ -54,6 +58,97 @@ func save() -> void:
 	cfg.set_value("profile", "hair_color", hair_color)
 	cfg.set_value("profile", "eye_color", eye_color)
 	cfg.save(PATH)
+
+
+func slot_path(index: int) -> String:
+	return "user://save_%d.cfg" % index
+
+
+func slot_exists(index: int) -> bool:
+	return FileAccess.file_exists(slot_path(index))
+
+
+func list_slots() -> Array[int]:
+	var result: Array[int] = []
+	for i in 5:
+		if slot_exists(i):
+			result.append(i)
+	return result
+
+
+func latest_slot() -> int:
+	var latest := -1
+	var modified := -1.0
+	for i in list_slots():
+		var time := FileAccess.get_modified_time(slot_path(i))
+		if time > modified:
+			modified = time
+			latest = i
+	return latest
+
+
+func save_slot(index: int) -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("profile", "coins", coins)
+	cfg.set_value("profile", "owned", owned)
+	cfg.set_value("profile", "equipped", equipped)
+	cfg.set_value("profile", "skin", skin)
+	cfg.set_value("profile", "hair_color", hair_color)
+	cfg.set_value("profile", "eye_color", eye_color)
+	cfg.set_value("achievements", "stats", Achievements.stats)
+	cfg.set_value("achievements", "unlocked", Achievements.unlocked)
+	cfg.save(slot_path(index))
+	active_slot = index
+
+
+func load_slot(index: int) -> bool:
+	var cfg := ConfigFile.new()
+	if cfg.load(slot_path(index)) != OK:
+		return false
+	coins = cfg.get_value("profile", "coins", 0)
+	owned = cfg.get_value("profile", "owned", [])
+	equipped = cfg.get_value("profile", "equipped", ["", "hair_base", "eyes_base", "", ""])
+	skin = cfg.get_value("profile", "skin", Color.WHITE)
+	hair_color = cfg.get_value("profile", "hair_color", Color(0.3, 0.21, 0.0))
+	eye_color = cfg.get_value("profile", "eye_color", Color(0.25, 0.15, 0.05))
+	Achievements.stats = cfg.get_value("achievements", "stats", {})
+	Achievements.unlocked = cfg.get_value("achievements", "unlocked", {})
+	active_slot = index
+	Achievements._check_all()
+	while equipped.size() < Cosmetic.Slot.size():
+		equipped.append("")
+	return true
+
+
+func create_slot(index: int) -> bool:
+	if index < 0 or index >= 5 or slot_exists(index):
+		return false
+	coins = 0
+	owned = []
+	equipped = ["", "hair_base", "eyes_base", "", ""]
+	skin = Color.WHITE
+	hair_color = Color(0.3, 0.21, 0.0)
+	eye_color = Color(0.25, 0.15, 0.05)
+	Achievements.stats = {}
+	Achievements.unlocked = {}
+	Achievements._check_all()
+	active_slot = index
+	save_slot(index)
+	return true
+
+
+func delete_slot(index: int) -> bool:
+	if not slot_exists(index):
+		return false
+	DirAccess.remove_absolute(slot_path(index))
+	if active_slot == index:
+		active_slot = -1
+	return true
+
+
+func load_latest() -> bool:
+	var index := latest_slot()
+	return index >= 0 and load_slot(index)
 
 
 func reward(waves_survived: int) -> void:

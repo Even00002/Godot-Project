@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MusicSlots" format=3 uid="uid://dm4xpwllepyh1"]
+
+[ext_resource type="Script" uid="uid://bhvu6dnsj8gvc" path="res://scripts/resources/music_slots_resource.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://t7dmxobmkt7u" path="res://assets/music/main-theme-calm-before-the-storm.ogg" id="1_5ukyo"]
+[ext_resource type="AudioStream" uid="uid://ck10s1f8nhajj" path="res://assets/music/this-is-how-it-ends.ogg" id="2_l5000"]
+[ext_resource type="AudioStream" uid="uid://cq0xkdgy4mkp6" path="res://assets/music/main-theme-horde.ogg" id="3_ml448"]
+[ext_resource type="AudioStream" uid="uid://dwnsn5qy7od2b" path="res://assets/music/wave-theme-normal.ogg" id="4_sii1v"]
+[ext_resource type="AudioStream" uid="uid://cgdcnpqwwayfi" path="res://assets/music/limbo-cafe.ogg" id="6_lul56"]
+
+[resource]
+script = ExtResource("1")
+calm = ExtResource("1_5ukyo")
+normal = ExtResource("4_sii1v")
+intense = ExtResource("3_ml448")
+shop = ExtResource("6_lul56")
+game_over = ExtResource("2_l5000")

@@ -46,5 +46,11 @@ func _ready() -> void:
 		card_column.add_child(progress)
 	var back := Button.new()
 	back.text = "BACK"
-	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn"))
+	back.pressed.connect(func():
+		if Achievements.return_to_shop:
+			Achievements.return_to_shop = false
+			get_tree().change_scene_to_file("res://scenes/ui/shop_menu.tscn")
+		else:
+			get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	)
 	column.add_child(back)
