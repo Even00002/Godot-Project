@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://di2xynnpaw7jk"]
+
+[ext_resource type="Script" uid="uid://b5jyws6pnwpj8" path="res://scripts/shop/book.gd" id="1_y1ejq"]
+[ext_resource type="Texture2D" uid="uid://bhyd3jg64usn6" path="res://assets/textures/props/counter.png" id="2_70jrx"]
+[ext_resource type="Texture2D" uid="uid://r7knvlu3w5s3" path="res://assets/textures/props/book_open.png" id="2_y38wt"]
+
+[sub_resource type="RectangleShape2D" id="BookShape"]
+size = Vector2(55, 45)
+
+[node name="Book" type="Area2D" unique_id=1383023876]
+script = ExtResource("1_y1ejq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1464178877]
+shape = SubResource("BookShape")
+
+[node name="Counter" type="Sprite2D" parent="." unique_id=548014743]
+position = Vector2(0, -7)
+scale = Vector2(0.119260676, 0.119260676)
+texture = ExtResource("2_70jrx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1865774614]
+position = Vector2(0, -9.000002)
+scale = Vector2(0.15851234, 0.15851234)
+texture = ExtResource("2_y38wt")

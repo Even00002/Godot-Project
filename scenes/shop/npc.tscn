@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://co7dhhhjniop4"]
 
-[ext_resource type="Script" path="res://scripts/shop/npc.gd" id="1"]
+[ext_resource type="Script" uid="uid://bl28avvjqjga8" path="res://scripts/shop/npc.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="Interact"]
 radius = 34.0
 
-[node name="NPC" type="Area2D"]
+[node name="NPC" type="Area2D" unique_id=1834256366]
 script = ExtResource("1")
 
-[node name="Visual" type="Sprite2D" parent="."]
+[node name="Visual" type="Sprite2D" parent="." unique_id=1424503533]
 scale = Vector2(0.12, 0.12)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968683932]
 shape = SubResource("Interact")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://btosjyi4him78" path="res://scripts/resources/dialogue_pool_resource.gd" id="1"]
 [ext_resource type="Script" uid="uid://djk0hggfmdblo" path="res://scripts/resources/dialogue_resource.gd" id="2"]
 [ext_resource type="Script" uid="uid://dnd1jm4tpgh8m" path="res://scripts/resources/dialogue_line_resource.gd" id="3"]
+[ext_resource type="Script" uid="uid://bhmipiaxd68ae" path="res://scripts/resources/dialogue_option_resource.gd" id="3_l6vw5"]
 
 [sub_resource type="Resource" id="Line1"]
 script = ExtResource("3")

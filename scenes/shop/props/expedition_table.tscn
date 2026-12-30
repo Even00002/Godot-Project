@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://v7r8a7womxp6"]
+
+[ext_resource type="Script" uid="uid://b7hiy5v2d1tqu" path="res://scripts/shop/shop_door.gd" id="1_qt6b1"]
+[ext_resource type="Texture2D" uid="uid://bvqvoeledn2ef" path="res://assets/textures/props/expedition_table.png" id="2_xsywn"]
+[ext_resource type="Texture2D" uid="uid://bmk0meyl6857o" path="res://assets/textures/props/map.png" id="3_kjbb7"]
+[ext_resource type="Texture2D" uid="uid://b28itp2ymuhyr" path="res://assets/textures/props/dagger.png" id="4_ieyye"]
+[ext_resource type="Texture2D" uid="uid://duoo5mot5p4nf" path="res://assets/textures/props/letter.png" id="5_blpe4"]
+[ext_resource type="Texture2D" uid="uid://dkmy10v3kqtcq" path="res://assets/textures/props/candle_a.png" id="6_x1ons"]
+[ext_resource type="Texture2D" uid="uid://bpnrm44lh27er" path="res://assets/textures/props/candle_b.png" id="7_afem4"]
+
+[sub_resource type="RectangleShape2D" id="WardrobeShape"]
+size = Vector2(124, 83)
+
+[node name="GamemodeDoor" type="Area2D" unique_id=1400540879]
+script = ExtResource("1_qt6b1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418535593]
+position = Vector2(0, 8.5)
+shape = SubResource("WardrobeShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=608289949]
+position = Vector2(0, -1)
+scale = Vector2(0.20049661, 0.20049661)
+texture = ExtResource("2_xsywn")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1650375261]
+position = Vector2(-1, 4)
+rotation = 0.06190422
+scale = Vector2(0.25514868, 0.25514868)
+texture = ExtResource("3_kjbb7")
+
+[node name="Dagger" type="Sprite2D" parent="." unique_id=684666642]
+position = Vector2(41.000008, 8.000004)
+rotation = -0.7224122
+scale = Vector2(0.19859287, 0.19859287)
+texture = ExtResource("4_ieyye")
+
+[node name="Letter" type="Sprite2D" parent="." unique_id=709072588]
+position = Vector2(-30, -15)
+rotation = -0.30612442
+scale = Vector2(0.21410665, 0.21410665)
+texture = ExtResource("5_blpe4")
+
+[node name="Letter2" type="Sprite2D" parent="." unique_id=449597822]
+position = Vector2(-30, -18)
+rotation = -0.05371803
+scale = Vector2(0.21410665, 0.21410665)
+texture = ExtResource("5_blpe4")
+
+[node name="Letter3" type="Sprite2D" parent="." unique_id=750954434]
+position = Vector2(-21, -18)
+rotation = 0.22086412
+scale = Vector2(0.21410665, 0.21410665)
+texture = ExtResource("5_blpe4")
+
+[node name="CandleA" type="Sprite2D" parent="." unique_id=1227100178]
+position = Vector2(44.999996, -25)
+scale = Vector2(0.15443143, 0.15443143)
+texture = ExtResource("6_x1ons")
+
+[node name="CandleB" type="Sprite2D" parent="." unique_id=1550828308]
+position = Vector2(52.999992, -25)
+rotation = 0.68441033
+scale = Vector2(0.18708323, 0.18708323)
+texture = ExtResource("7_afem4")
