@@ -283,6 +283,7 @@ script = ExtResource("1_5j26u")
 gameover_scene = ExtResource("2_3viir")
 projectileBase = ExtResource("2_nio48")
 spellList = Array[ExtResource("2_xh0c1")]([ExtResource("4_xao2d"), ExtResource("5_5epw5"), ExtResource("6_isiq3")])
+crit_chance = 1.0
 dash_reload = 2.0
 dash_speed = 600.0
 mana_regen = 2.0

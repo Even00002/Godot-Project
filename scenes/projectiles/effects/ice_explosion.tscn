@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bihjg1f5nv7vt" path="res://scripts/ice_explosion.gd" id="1_7plhe"]
 [ext_resource type="Script" uid="uid://dv6hh5gkdy8gb" path="res://scripts/resources/subresources/slowed_effect.gd" id="2_k3jui"]
+[ext_resource type="Texture2D" uid="uid://c0iyghfqkng48" path="res://assets/textures/utils/snowflake.png" id="3_wp0x6"]
 
 [sub_resource type="Resource" id="Resource_wp0x6"]
 script = ExtResource("2_k3jui")
@@ -9,9 +10,14 @@ eff_duration = 2.5
 eff_value = 0.5
 metadata/_custom_type_script = "uid://dv6hh5gkdy8gb"
 
-[sub_resource type="Curve" id="Curve_xhqnf"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.712766, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_wp0x6"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99999, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_wp0x6"]
+offsets = PackedFloat32Array(0.47567567, 0.7135135, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5647059, 1, 1, 1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6ny5x"]
 radius = 56.008926
@@ -23,8 +29,8 @@ effect = SubResource("Resource_wp0x6")
 [node name="IceExplosion" type="Area2D" parent="." unique_id=142366337]
 
 [node name="Particles" type="CPUParticles2D" parent="IceExplosion" unique_id=417983114]
-emitting = false
 amount = 100
+texture = ExtResource("3_wp0x6")
 one_shot = true
 explosiveness = 1.0
 emission_shape = 1
@@ -34,11 +40,16 @@ spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 1.0
 initial_velocity_max = 100.0
+orbit_velocity_max = 1.0
 angle_max = 180.0
-scale_amount_min = 5.0
-scale_amount_max = 15.0
-scale_amount_curve = SubResource("Curve_xhqnf")
+angle_curve = SubResource("Curve_wp0x6")
+scale_amount_min = 0.02
+scale_amount_max = 0.04
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
 color = Color(0.7529412, 1, 1, 1)
+color_ramp = SubResource("Gradient_wp0x6")
 
 [node name="Col" type="CollisionShape2D" parent="IceExplosion" unique_id=910540681]
 shape = SubResource("CircleShape2D_6ny5x")

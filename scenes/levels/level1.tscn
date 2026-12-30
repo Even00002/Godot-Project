@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://brncfaevdglv6" path="res://assets/textures/levels/mapPack_tilesheet_2X.png" id="1_x6ivy"]
 [ext_resource type="PackedScene" uid="uid://bn0s8146rh0o8" path="res://scenes/levels/props/Trees.tscn" id="2_4tcl0"]
-[ext_resource type="Texture2D" uid="uid://dgb5kf1jtkp2d" path="res://assets/textures/props/Shrub_V0.2.0.png" id="3_dd0lh"]
+[ext_resource type="Texture2D" uid="uid://clw3uqpbpuic8" path="res://assets/textures/props/tree_b.png" id="3_1seuy"]
+[ext_resource type="Texture2D" uid="uid://2jrfsvbcfroc" path="res://assets/textures/props/tree_c.png" id="4_2r1tl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4tcl0"]
 texture = ExtResource("1_x6ivy")
@@ -2038,64 +2039,46 @@ tile_set = SubResource("TileSet_853w4")
 
 [node name="Tree" parent="." unique_id=1188920204 instance=ExtResource("2_4tcl0")]
 position = Vector2(1080, 185)
+scale = Vector2(0.8019461, 0.8019461)
+selected_texture = ExtResource("3_1seuy")
+selected_flip_h = true
 
 [node name="Tree2" parent="." unique_id=796653290 instance=ExtResource("2_4tcl0")]
 position = Vector2(207, 300)
+scale = Vector2(1.0400037, 1.0400037)
+selected_texture = ExtResource("4_2r1tl")
+selected_flip_h = true
 
 [node name="Tree7" parent="." unique_id=1855376401 instance=ExtResource("2_4tcl0")]
 position = Vector2(1768, 169)
 rotation = 1.1492482
+scale = Vector2(0.8095965, 0.8095965)
+selected_texture = ExtResource("3_1seuy")
+selected_flip_h = true
 
 [node name="Tree3" parent="." unique_id=1065762795 instance=ExtResource("2_4tcl0")]
 position = Vector2(1612, 785)
 rotation = 0.7033589
+scale = Vector2(0.9037834, 0.9037834)
+selected_texture = ExtResource("4_2r1tl")
 
 [node name="Tree5" parent="." unique_id=328226842 instance=ExtResource("2_4tcl0")]
 position = Vector2(338.99997, 884)
 rotation = 1.4692838
-scale = Vector2(0.6856284, 0.6856284)
+scale = Vector2(0.9926825, 0.9926825)
+selected_texture = ExtResource("4_2r1tl")
 
 [node name="Tree6" parent="." unique_id=1814267535 instance=ExtResource("2_4tcl0")]
 position = Vector2(1134.0001, 792.9999)
 rotation = 2.1756916
-scale = Vector2(0.6856284, 0.6856284)
+scale = Vector2(1.0762475, 1.0762475)
+selected_texture = ExtResource("4_2r1tl")
+selected_flip_h = true
 
 [node name="Tree4" parent="." unique_id=613040634 instance=ExtResource("2_4tcl0")]
 position = Vector2(700, 417)
-
-[node name="ShrubV0_2_0" type="Sprite2D" parent="." unique_id=1464007225]
-z_index = -1
-position = Vector2(675, 179.00006)
-scale = Vector2(0.15826614, 0.15826614)
-texture = ExtResource("3_dd0lh")
-
-[node name="ShrubV0_2_1" type="Sprite2D" parent="." unique_id=868652665]
-z_index = -1
-position = Vector2(1533, 388.99997)
-rotation = 0.31530976
-scale = Vector2(0.16451614, 0.16451614)
-texture = ExtResource("3_dd0lh")
-
-[node name="ShrubV0_2_2" type="Sprite2D" parent="." unique_id=466495978]
-z_index = -1
-position = Vector2(1623, 471.99997)
-rotation = 0.7726038
-scale = Vector2(0.16451614, 0.16451614)
-texture = ExtResource("3_dd0lh")
-
-[node name="ShrubV0_2_3" type="Sprite2D" parent="." unique_id=600536783]
-z_index = -1
-position = Vector2(1538, 511.00003)
-rotation = 0.7726038
-scale = Vector2(0.16451614, 0.16451614)
-texture = ExtResource("3_dd0lh")
-
-[node name="ShrubV0_2_4" type="Sprite2D" parent="." unique_id=1068713553]
-z_index = -1
-position = Vector2(770, 264)
-rotation = 0.7726038
-scale = Vector2(0.16451614, 0.16451614)
-texture = ExtResource("3_dd0lh")
+scale = Vector2(1.057863, 1.057863)
+selected_texture = ExtResource("3_1seuy")
 
 [node name="Nav" type="NavigationRegion2D" parent="." unique_id=1920875289]
 position = Vector2(599, 318)

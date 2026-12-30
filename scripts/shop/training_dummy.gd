@@ -1,9 +1,10 @@
-# Titre: Mannequin d entrainement
-# Auteur: ClaudeAI
+# Titre: Training Dummy
+# Auteur: Kayros Steelhand (Louan Baconnier)
 
 extends CharacterBody2D
 
 var current_health := 1000
+var speed_factor := 0.0
 var sprite: Sprite2D
 
 
@@ -14,6 +15,7 @@ func _ready() -> void:
 
 func damage(amount: int, _element: StringName = &"physical", _critical := false, _source: Node2D = null) -> void:
 	current_health -= amount
+	HitFlash.flash([sprite])
 	if current_health <= 0:
 		current_health = 1000
 

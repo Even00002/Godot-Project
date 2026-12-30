@@ -21,6 +21,11 @@ const BOSS_SCALE := 1.8
 @export_range(0.0, 1.0, 0.01) var trader_wave_chance: float = 0.18
 @export var trader_min_wave: int = 2
 
+@export_group("Event Sounds")
+@export var waveBossSound: AudioStream
+@export var waveNewSound: AudioStream
+@export var waveTraderSound: AudioStream
+
 @onready var enemy_manager = $Enemies
 @onready var level_manager = $Level
 @onready var wave_delay = $WaveDelay
@@ -116,11 +121,11 @@ func load_wave() -> bool:
 	
 	var boss_wave := _is_boss_wave(number)
 	if boss_wave:
-		event_sound.stream = preload("res://assets/sound/boss-wave.mp3")
+		event_sound.stream = waveBossSound
 		event_sound.play()
 		_add_boss(number)
-	
 	if not boss_wave:
+		event_sound.stream = waveNewSound
 		_add_sub_bosses(number)
 	
 	current_wave_idx = number
@@ -214,8 +219,6 @@ func _add_sub_bosses(number: int) -> void:
 			continue
 		var sub_boss := _make_enemy(source, number)
 		sub_boss.set_meta(&"is_boss", true) # Utilise la scène des boss.
-		if current_wave.is_empty() or not current_wave[0].has_meta(&"is_boss"):
-			current_wave.clear()
 		current_wave.insert(randi_range(0, current_wave.size()), sub_boss)
 
 
@@ -282,11 +285,12 @@ func _weighted_pick(items: Array) -> Variant:
 
 
 func _should_spawn_trader() -> bool:
-	# Une vague marchande remplace environ une vague sur cinq, jamais la première.
 	return current_wave_idx >= trader_min_wave and randf() < trader_wave_chance
 
 
 func _spawn_trader() -> void:
+	event_sound.stream = waveTraderSound
+	event_sound.play()
 	_trader_pending = true
 	var trader = preload("res://scenes/npc/trader.tscn").instantiate()
 	trader.player = player_node

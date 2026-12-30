@@ -8,6 +8,8 @@ signal finished
 
 @export var trader_pool_folder: String = "res://resources/traders/"
 
+const OFFER_SCENE := preload("res://scenes/ui/trader_offer.tscn")
+
 @onready var sprite = $Sprite
 
 var player: Variant
@@ -103,7 +105,7 @@ func _open_shop() -> void:
 		column.add_child(line)
 	for i in _offers.size():
 		var item := _offers[i]
-		var button := Button.new()
+		var button := OFFER_SCENE.instantiate() as Button
 		button.text = "%s — %d coins" % [_item_name(item), _prices[i]]
 		button.disabled = player.coins < _prices[i] or (item is Trinket and player.trinkets.size() >= 3)
 		button.pressed.connect(_buy.bind(i))

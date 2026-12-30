@@ -1,13 +1,14 @@
-[gd_resource type="Resource" script_class="Trinket" format=3]
-[ext_resource type="Script" path="res://scripts/resources/trinket_resource.gd" id="1"]
-[ext_resource type="Resource" path="res://resources/projectiles/iceball.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/projectiles/iceball.png" id="3"]
+[gd_resource type="Resource" script_class="Trinket" format=3 uid="uid://dosgljhlclt7e"]
+
+[ext_resource type="Script" uid="uid://c3mlgv1cgxijf" path="res://scripts/resources/trinket_resource.gd" id="1"]
+[ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://jewbj801e3tu" path="res://assets/textures/player/trinkets/sapphire_eye.png" id="3_4tvn2"]
+
 [resource]
 script = ExtResource("1")
 trinketName = "Saphir Eye"
+trinketSprite = ExtResource("3_4tvn2")
 trinketPrice = 35
-trinketSprite = ExtResource("3")
 effect = 3
 projectile = ExtResource("2")
 cooldown = 2.5
-range = 250.0

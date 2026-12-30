@@ -30,3 +30,10 @@ enum AI_types {
 @export_category("Visual") ## The visual properties of the enemy.
 @export var enemySprite: Texture ## The texture used to display the enemy.
 @export var enemyCollider: Shape2D ## The size of the enemy's collider.
+@export_category("Death Scene")
+@export_color_no_alpha var bloodColor: Color = Color(0.63, 0.0, 0.01, 0.671)
+@export var bloodSprite:Texture = preload("res://assets/textures/utils/blood_decal.png")
+@export_group("Ragdoll", "")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "ragdoll") var has_ragdoll: bool = false
+@export var ragdollScene: PackedScene
+@export var ragdollDespawnTime: int = 30

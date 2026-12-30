@@ -16,7 +16,6 @@ func _ready() -> void:
 func interact() -> void:
 	if opened:
 		return
-	opened = true
 	var crate = Profile.CRATES[crate_index]
 	var item := Profile.open_crate(crate)
 	var world := get_tree().get_first_node_in_group(&"ShopWorld")

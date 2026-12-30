@@ -171,7 +171,7 @@ func die():
 		death = death_scene_nogore.instantiate()
 	get_parent().get_parent().add_child(death)
 	death.global_position = global_position
-	player.add_ground_blood(global_position)
+	player.add_ground_blood(global_position, enemyRes.bloodSprite, enemyRes.bloodColor)
 	player.on_kill()
 	player.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
 	player.add_xp(enemyRes.enemyXp)

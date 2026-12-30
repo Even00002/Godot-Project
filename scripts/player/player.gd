@@ -501,12 +501,12 @@ func _spawn_weapon_drop(found: Weapon, at_position: Vector2 = Vector2.ZERO) -> v
 	drop.global_position = origin + Vector2(randf_range(-35, 35), randf_range(-35, 35))
 
 
-func equip_weapon(found: Weapon) -> void:
+func equip_weapon(found: Weapon, drop_old: bool = true) -> void:
 	var old_weapon := weapon
 	weapon = found
 	is_attacking = false
 	set_weapon()
-	if old_weapon != null:
+	if drop_old and old_weapon != null:
 		_spawn_weapon_drop(old_weapon)
 
 
@@ -719,9 +719,15 @@ func _is_behind(target: Node2D) -> bool:
 
 
 func _update_blood_overlay() -> void:
-	var blood_texture := load("res://assets/textures/utils/light.png") as Texture2D
-	var targets: Array[Node] = [$Visual/CharSprite, $Visual/RFist/Weapon]
+	var blood_texture := load("res://assets/textures/utils/blood_decal.png") as Texture2D
+	var targets: Array[Node] = [$Visual/CharSprite]
+	if weapon.weaponRSprite != null:
+		targets.append($Visual/RFist/Weapon)
+	if weapon.weaponLSprite != null:
+		targets.append($Visual/LFist)
 	for target in targets:
+		var canvas_target := target as CanvasItem
+		canvas_target.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 		var layer := target.get_node_or_null("BloodLayer")
 		if layer == null:
 			layer = Node2D.new()
@@ -732,23 +738,23 @@ func _update_blood_overlay() -> void:
 		for i in blood_level:
 			var decal := Sprite2D.new()
 			decal.texture = blood_texture
-			decal.modulate = Color(0.55, 0.02, 0.02, 0.28)
+			decal.modulate = Color(0.505, 0.018, 0.018, 0.376)
 			decal.z_index = 2
 			decal.position = Vector2(randf_range(-16.0, 16.0), randf_range(-16.0, 16.0))
-			decal.scale = Vector2(randf_range(0.025, 0.065), randf_range(0.025, 0.065))
+			decal.scale = Vector2(randf_range(0.25, 1.0), randf_range(0.25, 1.0))
 			layer.add_child(decal)
 
 
-func add_ground_blood(position: Vector2) -> void:
+func add_ground_blood(pos: Vector2, bloodsprite: Texture = load("res://assets/textures/utils/blood_decal.png"), bloodcolor: Color = Color(0.45, 0.02, 0.02, randf_range(0.22, 0.64))) -> void:
 	if not Settings.blood_enabled:
 		return
 	if _ground_blood_decals.size() >= 80:
 		_ground_blood_decals.pop_front().queue_free()
 	var decal := Sprite2D.new()
-	decal.texture = load("res://assets/textures/utils/light.png")
-	decal.modulate = Color(0.45, 0.02, 0.02, randf_range(0.18, 0.32))
+	decal.texture = bloodsprite
+	decal.modulate = bloodcolor
 	decal.z_index = -2
-	decal.position = position
+	decal.position = pos
 	decal.scale = Vector2(randf_range(0.08, 0.18), randf_range(0.08, 0.18))
 	decal.rotation = randf_range(-PI, PI)
 	get_parent().add_child(decal)
@@ -875,8 +881,7 @@ func collect_weapon(weapon_data: Weapon) -> void:
 func _update_trinkets(delta: float) -> void:
 	while _trinket_visuals.size() < trinkets.size():
 		var visual := Sprite2D.new()
-		visual.scale = Vector2(0.35, 0.35)
-		add_child(visual)
+		visual.scale = Vector2(1, 1)
 		_trinket_visuals.append(visual)
 	for i in _trinket_visuals.size():
 		var visual := _trinket_visuals[i]

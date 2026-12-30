@@ -51,7 +51,10 @@ func _notification(what: int) -> void:
 	if not is_node_ready():
 		return
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if pause_menu.visible:
+		if pause_menu == null: # Shop : retour au menu principal.
+			PauseManager.clear()
+			get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+		elif pause_menu.visible:
 			pause_menu.close()
 		else:
 			_open_pause()
@@ -72,7 +75,7 @@ func _on_pause_changed(paused: bool) -> void:
 
 
 func _open_pause() -> void:
-	if not PauseManager.is_paused():
+	if pause_menu != null and not PauseManager.is_paused():
 		pause_menu.open()
 
 
@@ -175,6 +178,8 @@ func _draw() -> void:
 
 ## Les boutons "context" n'apparaissent que près d'un objet ou d'un marchand.
 func _is_shown(data: Dictionary) -> bool:
+	if data.has("top") and pause_menu == null:
+		return false
 	return not data.has("context") or player.nearest_interactable() != null
 
 

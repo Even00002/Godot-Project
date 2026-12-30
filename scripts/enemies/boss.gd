@@ -378,7 +378,7 @@ func die():
 		queue_free()
 		return
 	Achievements.increment_stat(&"kills")
-	player.add_ground_blood(global_position)
+	player.add_ground_blood(global_position, bossRes.bloodSprite, bossRes.bloodColor)
 	player.on_kill()
 	player.add_xp(bossRes.enemyXp)
 	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))

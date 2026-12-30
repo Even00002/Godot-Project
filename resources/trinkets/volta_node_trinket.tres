@@ -1,13 +1,14 @@
-[gd_resource type="Resource" script_class="Trinket" format=3]
-[ext_resource type="Script" path="res://scripts/resources/trinket_resource.gd" id="1"]
-[ext_resource type="Resource" path="res://resources/projectiles/lightning_bolt.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/projectiles/lightningball.png" id="3"]
+[gd_resource type="Resource" script_class="Trinket" format=3 uid="uid://bbfvnth50lkp2"]
+
+[ext_resource type="Script" uid="uid://c3mlgv1cgxijf" path="res://scripts/resources/trinket_resource.gd" id="1"]
+[ext_resource type="Resource" uid="uid://c5rvrk1vrtl7i" path="res://resources/projectiles/lightning_bolt.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://8fogwdpt2273" path="res://assets/textures/player/trinkets/volta-node.png" id="3_rnpdq"]
+
 [resource]
 script = ExtResource("1")
 trinketName = "Volta-node"
+trinketSprite = ExtResource("3_rnpdq")
 trinketPrice = 35
-trinketSprite = ExtResource("3")
 effect = 4
 projectile = ExtResource("2")
 cooldown = 2.5
-range = 250.0

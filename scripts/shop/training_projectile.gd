@@ -10,8 +10,8 @@ func _ready() -> void:
 	add_to_group(&"Interactables")
 
 
-func can_interact(_player: Node) -> bool:
-	return true
+func can_interact(player: Node2D) -> bool:
+	return global_position.distance_to(player.global_position) <= 90.0
 
 
 func interact(player: Node) -> void:

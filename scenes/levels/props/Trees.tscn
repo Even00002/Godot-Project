@@ -1,21 +1,30 @@
 [gd_scene format=3 uid="uid://bn0s8146rh0o8"]
 
-[ext_resource type="Texture2D" uid="uid://b4awovix62pln" path="res://assets/textures/props/tree_V0.2.0.png" id="1_t0m75"]
+[ext_resource type="Script" uid="uid://chsacplymrhka" path="res://scripts/tools/proptools/props_placement.gd" id="1_t0m75"]
+[ext_resource type="Texture2D" uid="uid://dik880ngmijp1" path="res://assets/textures/props/tree_a.png" id="2_vv00y"]
+[ext_resource type="Texture2D" uid="uid://clw3uqpbpuic8" path="res://assets/textures/props/tree_b.png" id="3_tyyrb"]
+[ext_resource type="Texture2D" uid="uid://2jrfsvbcfroc" path="res://assets/textures/props/tree_c.png" id="4_kra8k"]
+[ext_resource type="Texture2D" uid="uid://8nnjnswkep5v" path="res://assets/textures/props/tree_stump.png" id="5_v6mjv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c6smh"]
 radius = 25.0
 
-[node name="Tree" type="StaticBody2D" unique_id=1188920204]
+[node name="Tree" type="Node2D" unique_id=1010859754]
+scale = Vector2(1.0450075, 1.0450075)
+script = ExtResource("1_t0m75")
+max_scale = 1.1
+textures = Array[Texture2D]([ExtResource("2_vv00y"), ExtResource("3_tyyrb"), ExtResource("4_kra8k"), ExtResource("5_v6mjv")])
+selected_texture = ExtResource("2_vv00y")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1188920204]
 z_index = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1721443470]
-position = Vector2(7, 10)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1721443470]
 shape = SubResource("CircleShape2D_c6smh")
 
-[node name="TreeV0_2_0" type="Sprite2D" parent="." unique_id=452806029]
-position = Vector2(77, 6)
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=452806029]
+position = Vector2(1.5258789e-05, 0)
 scale = Vector2(0.22091733, 0.22123429)
-texture = ExtResource("1_t0m75")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1382480611]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Body" unique_id=1382480611]
 radius = 25.0

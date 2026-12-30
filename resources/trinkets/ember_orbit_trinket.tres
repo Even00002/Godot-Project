@@ -1,13 +1,14 @@
-[gd_resource type="Resource" script_class="Trinket" format=3]
-[ext_resource type="Script" path="res://scripts/resources/trinket_resource.gd" id="1"]
-[ext_resource type="Resource" path="res://resources/projectiles/fireball.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/projectiles/fireball.png" id="3"]
+[gd_resource type="Resource" script_class="Trinket" format=3 uid="uid://bnaaexxyea03t"]
+
+[ext_resource type="Script" uid="uid://c3mlgv1cgxijf" path="res://scripts/resources/trinket_resource.gd" id="1"]
+[ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://bnf4e7vghtkl8" path="res://assets/textures/player/trinkets/ember_orbit.png" id="3_fdymc"]
+
 [resource]
 script = ExtResource("1")
 trinketName = "Ember Orbit"
+trinketSprite = ExtResource("3_fdymc")
 trinketPrice = 35
-trinketSprite = ExtResource("3")
 effect = 2
 projectile = ExtResource("2")
 cooldown = 2.5
-range = 250.0

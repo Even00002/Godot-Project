@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="Trinket" format=3]
-[ext_resource type="Script" path="res://scripts/resources/trinket_resource.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/textures/projectiles/lightningball.png" id="2"]
+[gd_resource type="Resource" script_class="Trinket" format=3 uid="uid://cslt3c3gxh28r"]
+
+[ext_resource type="Script" uid="uid://c3mlgv1cgxijf" path="res://scripts/resources/trinket_resource.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bdrhcg68icf4w" path="res://assets/textures/player/trinkets/last_guard.png" id="2_nrxui"]
+
 [resource]
 script = ExtResource("1")
 trinketName = "Last Guard"
+trinketSprite = ExtResource("2_nrxui")
 trinketPrice = 45
-trinketSprite = ExtResource("2")
 effect = 1
 parryCooldown = 10.0

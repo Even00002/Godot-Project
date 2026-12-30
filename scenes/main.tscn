@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://0574mqb684o" path="res://scenes/enemies/boss.tscn" id="3_85g3d"]
 [ext_resource type="PackedScene" uid="uid://t7q8ihnbak5b" path="res://scenes/enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bfx5qcklkoa71" path="res://scenes/levels/level1.tscn" id="3_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://c4y1km01jokfl" path="res://assets/sound/boss-wave.mp3" id="5_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://crip3yss6tyym" path="res://assets/sound/wave-boom.mp3" id="6_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://dabf1of868v7k" path="res://scenes/ui/pause_menu.tscn" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://bl0jejfeyhxwr" path="res://assets/sound/ping.mp3" id="7_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
 
 [node name="Main" type="Node2D" unique_id=2063202636 node_paths=PackedStringArray("player_node")]
@@ -16,6 +19,9 @@ packed_enemy = ExtResource("3_tbgi4")
 packed_boss = ExtResource("3_85g3d")
 player_node = NodePath("PlayerChar")
 level_scene = ExtResource("3_ya4ey")
+waveBossSound = ExtResource("5_ya4ey")
+waveNewSound = ExtResource("6_eb6dy")
+waveTraderSound = ExtResource("7_eb6dy")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=451870147]
 
