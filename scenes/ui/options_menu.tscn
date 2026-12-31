@@ -32,6 +32,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_hb1yv")
+expand_mode = 5
+stretch_mode = 5
 
 [node name="Center" type="CenterContainer" parent="." unique_id=1080967878]
 layout_mode = 1
@@ -61,6 +63,14 @@ toggle_mode = true
 texture_normal = ExtResource("2_0ejsc")
 texture_pressed = ExtResource("3_snsgv")
 texture_click_mask = ExtResource("4_snsgv")
+
+[node name="Touch" type="CheckButton" parent="Center/VBox" unique_id=808917040]
+layout_mode = 2
+text = "TOUCH CONTROLS"
+
+[node name="Music" type="CheckButton" parent="Center/VBox" unique_id=133882879]
+layout_mode = 2
+text = "MUSIC"
 
 [node name="Back" type="TextureButton" parent="Center/VBox" unique_id=778651251]
 layout_mode = 2

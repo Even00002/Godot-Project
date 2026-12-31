@@ -34,6 +34,9 @@ var _target: Node2D = null
 var _spent: bool = false
 var homing := false
 var random_homing := false
+var homing_elapsed := 0.0
+const HOMING_DELAY := 0.35
+const HOMING_SPEED_FACTOR := 0.35
 var crit_chance: float = 0.0
 var crit_power: float = 1.5
 var poison_damage: int = 0
@@ -57,8 +60,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var step: float = Spell.projectileSpeed * delta
-	if homing and _target == null:
+	var step: float = Spell.projectileSpeed * delta * (HOMING_SPEED_FACTOR if homing else 1.0)
+	homing_elapsed += delta
+	if homing and homing_elapsed >= HOMING_DELAY and _target == null:
 		_target = _find_random_enemy() if random_homing else _find_nearest_enemy()
 	if homing and _target != null and is_instance_valid(_target):
 		if not _target.is_in_group("Enemies"):

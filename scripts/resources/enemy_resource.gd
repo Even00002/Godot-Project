@@ -19,6 +19,7 @@ enum AI_types {
 @export_category("Stats") ## The gameplay properties of the enemy.
 @export var enemyHealth: int = 50 ## The amount of health the enemy has.
 @export var enemySpeed: int = 200 ## The movement speed of the enemy.
+@export_range(0, 2.0, 0.01) var reaction_time: float = 0.01 ## Time to turn toward the player and accelerate from a stop.
 @export var weakElements: Array[StringName] = []
 @export var resistantElements: Array[StringName] = []
 @export_group("Attack") ## The enemy's attacks.
@@ -36,4 +37,5 @@ enum AI_types {
 @export_group("Ragdoll", "")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "ragdoll") var has_ragdoll: bool = false
 @export var ragdollScene: PackedScene
+@export var ragdollList: Array[Ragdoll]
 @export var ragdollDespawnTime: int = 30

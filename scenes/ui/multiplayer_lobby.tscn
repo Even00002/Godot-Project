@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://b6e2l86nh0hwi"]
+
+[ext_resource type="Script" uid="uid://c7b62r657y264" path="res://scripts/ui/multiplayer_lobby.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_l4dux"]
+[ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="3_6rt4v"]
+[ext_resource type="Script" uid="uid://d4fduugo1wp7v" path="res://scripts/tools/text_texturebutton.gd" id="4_6lf8k"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_6rt4v"]
+[ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="6_0vxb0"]
+[ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="7_6eyeb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6rt4v"]
+font = ExtResource("5_6rt4v")
+
+[node name="MultiplayerLobby" type="Control" unique_id=519590279]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Label" type="Label" parent="." unique_id=676945534]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="Start" type="TextureButton" parent="." unique_id=248544402]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("2_l4dux")
+texture_pressed = ExtResource("3_6rt4v")
+texture_hover = ExtResource("3_6rt4v")
+texture_focused = ExtResource("3_6rt4v")
+script = ExtResource("4_6lf8k")
+text = "START GAME"
+label_settings = SubResource("LabelSettings_6rt4v")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="SaveStatus" type="Label" parent="." unique_id=2092204114]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+
+[node name="Back" type="TextureButton" parent="." unique_id=826121795]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -35.0
+offset_right = 80.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("6_0vxb0")
+texture_pressed = ExtResource("7_6eyeb")
+texture_hover = ExtResource("7_6eyeb")
+texture_focused = ExtResource("7_6eyeb")
+script = ExtResource("4_6lf8k")
+text = "BACK"
+label_settings = SubResource("LabelSettings_6rt4v")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"

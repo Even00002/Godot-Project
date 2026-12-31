@@ -18,6 +18,11 @@ func _ready() -> void:
 
 
 func interact() -> void:
+	if npc_resource != null and not String(npc_resource.quest_faction).is_empty():
+		var menu := preload("res://scenes/ui/quest_menu.tscn").instantiate()
+		get_tree().current_scene.add_child(menu)
+		menu.open(npc_resource.quest_faction)
+		return
 	if dialogue_pool == null or dialogue_pool.dialogues.is_empty():
 		return
 	var dialogue: Dialogue = dialogue_pool.dialogues.pick_random()

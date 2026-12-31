@@ -1,0 +1,4 @@
+[gd_scene format=3]
+
+[node name="TrinketVisual" type="Sprite2D"]
+scale = Vector2(0.025, 0.025)

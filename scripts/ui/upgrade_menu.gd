@@ -16,7 +16,7 @@ const REASON := &"upgrade"
 
 var _choices: Array[Upgrade] = []
 var _selected_index: int = -1
-var _confirm_button: Button
+var _confirm_button: TextTextureButton
 
 
 func _ready() -> void:
@@ -30,7 +30,7 @@ func open(choices: Array[Upgrade]) -> void:
 	_selected_index = -1
 	_clear_buttons()
 	if _confirm_button == null:
-		_confirm_button = Button.new()
+		_confirm_button = TextTextureButton.new()
 		_confirm_button.text = "CONFIRMER"
 		_confirm_button.disabled = true
 		_confirm_button.pressed.connect(_confirm_choice)
@@ -77,6 +77,7 @@ func close() -> void:
 func _on_choice_pressed(index: int) -> void:
 	_selected_index = index
 	_confirm_button.disabled = false
+	_confirm_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_confirm_button.text = "CONFIRMER : " + _choices[index].upgradeName
 
 

@@ -1,46 +1,44 @@
 extends Control
 
 const ControlsScene := preload("res://scenes/ui/controls_menu.tscn")
+const MultiplayerScene := preload("res://scenes/ui/multiplayer_menu.tscn")
 var _save_panel: PanelContainer
 var _selected_slot := -1
 
 func _ready() -> void:
-	$VBoxContainer.hide()
-	var column := VBoxContainer.new()
-	column.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	column.custom_minimum_size = Vector2(360, 0)
-	add_child(column)
-	_button(column, "SINGLEPLAYER", _open_save_panel)
-	_button(column, "MULTIPLAYER", func(): pass)
-	_button(column, "CONTROLS", func(): get_tree().change_scene_to_packed(ControlsScene))
-	_button(column, "OPTIONS", _on_option_pressed)
-	_button(column, "QUIT", _on_quit_pressed)
+	DiscordManager.set_main_menu()
+	$Center/VBox/Singleplayer.pressed.connect(_open_save_panel)
+	$Center/VBox/Multiplayer.pressed.connect(func(): get_tree().change_scene_to_packed(MultiplayerScene))
+	$Center/VBox/Controls.pressed.connect(func(): get_tree().change_scene_to_packed(ControlsScene))
+	$Center/VBox/Options.pressed.connect(_on_option_pressed)
+	$Center/VBox/Quit.pressed.connect(_on_quit_pressed)
+	$SavePanel/Column/LoadLatest.pressed.connect(_load_latest)
+	$SavePanel/Column/CreateNew.pressed.connect(_create_save)
+	$SavePanel/Column/LoadSelected.pressed.connect(_load_selected)
+	$SavePanel/Column/DeleteSelected.pressed.connect(_delete_selected)
+	$SavePanel/Column/Close.pressed.connect(func(): $SavePanel.hide())
+	$SavePanel.hide()
 
 
 func _button(parent: Node, text: String, callback: Callable) -> void:
-	var button := Button.new()
+	var button := TextTextureButton.new()
 	button.text = text
 	button.pressed.connect(callback)
 	parent.add_child(button)
 
 
 func _open_save_panel() -> void:
-	if is_instance_valid(_save_panel):
-		_save_panel.queue_free()
-	_save_panel = PanelContainer.new()
-	_save_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	add_child(_save_panel)
-	var column := VBoxContainer.new()
-	_save_panel.add_child(column)
-	_button(column, "LOAD LATEST SAVE", _load_latest)
-	_button(column, "CREATE NEW SAVE", _create_save)
+	_save_panel = $SavePanel
+	for child in $SavePanel/Column/Slots.get_children():
+		child.queue_free()
 	var slots := Profile.list_slots()
 	for i in 5:
 		var label := "SAVE %d - %s" % [i + 1, "USED" if i in slots else "EMPTY"]
-		_button(column, label, _select_slot.bind(i))
-	_button(column, "LOAD SELECTED", _load_selected)
-	_button(column, "DELETE SELECTED", _delete_selected)
-	_button(column, "CLOSE", func(): _save_panel.queue_free())
+		var button := TextTextureButton.new()
+		button.text = label
+		button.pressed.connect(_select_slot.bind(i))
+		$SavePanel/Column/Slots.add_child(button)
+	_save_panel.show()
 
 
 func _select_slot(index: int) -> void:
@@ -53,8 +51,24 @@ func _load_latest() -> void:
 
 
 func _create_save() -> void:
+	var name_panel := ConfirmationDialog.new()
+	name_panel.dialog_text = "Character name:"
+	var name_edit := LineEdit.new()
+	name_edit.text = "Player"
+	name_panel.add_child(name_edit)
+	name_panel.confirmed.connect(func():
+		Profile.player_name = name_edit.text.strip_edges()
+		if Profile.player_name.is_empty():
+			Profile.player_name = "Player"
+		_create_save_slot()
+		name_panel.queue_free())
+	add_child(name_panel)
+	name_panel.popup_centered()
+
+
+func _create_save_slot() -> void:
 	for i in 5:
-		if not Profile.slot_exists(i) and Profile.create_slot(i):
+		if not Profile.slot_exists(i) and Profile.create_slot(i, Profile.player_name):
 			get_tree().change_scene_to_file("res://scenes/ui/shop_menu.tscn")
 			return
 
@@ -76,4 +90,3 @@ func _on_option_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
-

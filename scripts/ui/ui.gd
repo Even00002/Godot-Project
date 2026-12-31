@@ -11,7 +11,6 @@ extends Control
 @onready var EnemiesLabel = $Header/EnemiesLabel
 
 @onready var main = get_parent().get_parent()
-@onready var player = main.player_node
 
 var _vignette: ShaderMaterial
 var _boss_box: VBoxContainer
@@ -20,9 +19,9 @@ var _boss_bars: Dictionary = {} # boss -> {panel, bar, label}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # La boss bar disparaît même si un menu s'ouvre.
-	HBar.max_value = player.max_health
-	MBar.max_value = player.max_mana
-	XBar.max_value = player.xp_to_next_level + player.xp
+	HBar.max_value = main.player_node.max_health
+	MBar.max_value = main.player_node.max_mana
+	XBar.max_value = main.player_node.xp_to_next_level + main.player_node.xp
 	_create_vignette()
 	_boss_box = VBoxContainer.new()
 	_boss_box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -42,13 +41,15 @@ func _process(_delta: float) -> void:
 
 
 func update_bar(): 
+	if not is_instance_valid(main.player_node):
+		return
 	# Les maximums changent avec le mode de jeu et les upgrades.
-	HBar.max_value = player.max_health
-	MBar.max_value = player.max_mana
-	XBar.max_value = player.xp_to_next_level
-	HBar.value = player.current_health
-	MBar.value = player.current_mana
-	XBar.value = player.xp
+	HBar.max_value = main.player_node.max_health
+	MBar.max_value = main.player_node.max_mana
+	XBar.max_value = main.player_node.xp_to_next_level
+	HBar.value = main.player_node.current_health
+	MBar.value = main.player_node.current_mana
+	XBar.value = main.player_node.xp
 
 
 func update_labels():
@@ -68,7 +69,9 @@ func _create_vignette() -> void:
 
 
 func update_vignette() -> void:
-	var ratio: float = player.current_health / player.max_health
+	if not is_instance_valid(main.player_node):
+		return
+	var ratio: float = main.player_node.current_health / main.player_node.max_health
 	var strength := 0.0 if ratio > 0.3 else 0.4 + (0.3 - maxf(ratio, 0.0))
 	_vignette.set_shader_parameter(&"strength", strength)
 

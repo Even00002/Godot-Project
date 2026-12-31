@@ -43,6 +43,10 @@ label_settings = SubResource("LabelSettings_c6smh")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Reward" type="Label" parent="VBoxContainer" unique_id=842931772]
+layout_mode = 2
+horizontal_alignment = 1
+
 [node name="NewGame" type="TextureButton" parent="VBoxContainer" unique_id=1270672646]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -78,7 +82,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "MAIN MENU"
+text = "SHOP"
 label_settings = SubResource("LabelSettings_yldbh")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -1,5 +1,5 @@
 # Titre: Enemy
-# Auteur: Kayros Steelhand (Louan Baconnier)
+# Auteur: Kayros Steelhand (Louan Baconnier), ClaudeAI
 
 extends CharacterBody2D
 
@@ -30,6 +30,8 @@ var can_attack: bool = true
 var _winding_up: bool = false
 var _dead: bool = false
 var stun_time: float = 0.0
+var _last_damage_source: Node2D
+var _last_damage_melee := false
 
 
 func _ready() -> void:
@@ -37,9 +39,13 @@ func _ready() -> void:
 	wall_min_slide_angle = 0.0
 	reload_sprite()
 	current_health = enemyRes.enemyHealth
+	if player == null:
+		player = get_tree().get_first_node_in_group(&"Player") as Node2D
 
 
 func _physics_process(delta: float) -> void:
+	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() == 1:
+		_choose_nearest_player()
 	# Health Check
 	if current_health <= 0:
 		die()
@@ -49,21 +55,45 @@ func _physics_process(delta: float) -> void:
 		stun_time -= delta
 		return
 	
+	if player == null:
+		return
+
 	attack()
 	
 	if enemyRes.enemyType == 0:
-		navigation()
+		navigation(delta)
 	else:
 		var dist_to_player = global_position.distance_to(player.global_position)
 		if dist_to_player <= (enemyRes.range_to_keep - 10) or dist_to_player >= (enemyRes.range_to_keep + 10):
-			navigation()
+			navigation(delta)
 		else:
 			attack()
 	
-	look_at(player.global_position)
+	if player != null:
+		var target_angle := global_position.angle_to_point(player.global_position)
+		if enemyRes.reaction_time <= 0.0:
+			rotation = target_angle
+		else:
+			var turn_speed := PI / enemyRes.reaction_time
+			rotation = rotate_toward(rotation, target_angle, delta * turn_speed)
 
 
-func navigation(): # Navigation AI
+func _choose_nearest_player() -> void:
+	var nearest: Node2D = null
+	var nearest_distance := INF
+	for candidate in get_tree().get_nodes_in_group(&"Player"):
+		var node := candidate as Node2D
+		if node == null or not is_instance_valid(node):
+			continue
+		var distance := global_position.distance_squared_to(node.global_position)
+		if distance < nearest_distance:
+			nearest = node
+			nearest_distance = distance
+	if nearest != null:
+		player = nearest
+
+
+func navigation(delta): # Navigation AI
 	if not player:
 		return
 	
@@ -86,7 +116,12 @@ func navigation(): # Navigation AI
 	
 	var next_pos: Vector2 = navAgent.get_next_path_position()
 	var direction: Vector2 = global_position.direction_to(next_pos)
-	velocity = direction * enemyRes.enemySpeed * speed_factor
+	var desired_velocity := direction * enemyRes.enemySpeed * speed_factor
+	if enemyRes.reaction_time <= 0.0:
+		velocity = desired_velocity
+	else:
+		var acceleration := enemyRes.enemySpeed / enemyRes.reaction_time
+		velocity = velocity.move_toward(desired_velocity, acceleration * delta)
 	move_and_slide()
 
 
@@ -143,7 +178,17 @@ func show_damage(amount, critical = false):
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null):
+func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null, melee: bool = false):
+	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() != 1:
+		var source_position := source.global_position if source != null else Vector2.ZERO
+		_request_damage.rpc_id(1, amount, element, critical, source_position, melee)
+		return
+	_apply_damage(amount, element, critical, source, melee)
+
+
+func _apply_damage(amount, element: StringName, critical, source: Node2D, melee: bool) -> void:
+	_last_damage_source = source
+	_last_damage_melee = melee
 	var adjusted: int = amount
 	if element in enemyRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
@@ -152,6 +197,30 @@ func damage(amount, element: StringName = &"physical", critical = false, source:
 	current_health -= adjusted
 	show_damage(adjusted, critical)
 	HitFlash.flash([sprite])
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_damage(amount: int, element: StringName, critical: bool, source_position: Vector2, melee: bool) -> void:
+	if multiplayer.get_remote_sender_id() == 0:
+		return
+	var source := _find_player_at(source_position)
+	_apply_damage(amount, element, critical, source, melee)
+
+
+func _find_player_at(source_position: Vector2) -> Node2D:
+	if source_position == Vector2.ZERO:
+		return null
+	var nearest: Node2D = null
+	var nearest_distance := 2500.0
+	for candidate in get_tree().get_nodes_in_group(&"Player"):
+		var node := candidate as Node2D
+		if node == null or not is_instance_valid(node):
+			continue
+		var distance := source_position.distance_squared_to(node.global_position)
+		if distance < nearest_distance:
+			nearest = node
+			nearest_distance = distance
+	return nearest
 
 
 func stun(duration: float) -> void:
@@ -171,12 +240,24 @@ func die():
 		death = death_scene_nogore.instantiate()
 	get_parent().get_parent().add_child(death)
 	death.global_position = global_position
-	player.add_ground_blood(global_position, enemyRes.bloodSprite, enemyRes.bloodColor)
-	player.on_kill()
-	player.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
-	player.add_xp(enemyRes.enemyXp)
+	var killer := _last_damage_source if is_instance_valid(_last_damage_source) else player
+	killer.add_ground_blood(global_position, enemyRes.bloodSprite, enemyRes.bloodColor)
+	killer.on_kill()
+	if enemyRes.has_ragdoll:
+		create_ragdoll(enemyRes)
+	QuestManager.record_enemy_kill(enemyRes.enemyName)
+	killer.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
+	killer.add_xp(enemyRes.enemyXp)
 	queue_free()
 
+
+func create_ragdoll(ress):
+	for corpse in ress.ragdollList: #randi_range((ress.ragdollAmount - ress.ragdollAmountVariation), (ress.ragdollAmount + ress.ragdollAmountVariation)):
+		for i in randi_range((corpse.ragdollAmount - corpse.ragdollAmountVariation), (corpse.ragdollAmount + corpse.ragdollAmountVariation)):
+			var ragdoll = ress.ragdollScene.instantiate()
+			get_parent().get_parent().add_child(ragdoll)
+			ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
+			ragdoll.global_position = global_position
 
 func _on_attack_speed_timeout() -> void:
 	can_attack = true

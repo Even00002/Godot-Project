@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://ccw74vxagk3b5"]
+
+[ext_resource type="Script" uid="uid://0x8hnkt340d1" path="res://scripts/ui/multiplayer_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="2_dcvak"]
+[ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="2_u5qlk"]
+[ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="3_3dlyf"]
+[ext_resource type="Script" uid="uid://d4fduugo1wp7v" path="res://scripts/tools/text_texturebutton.gd" id="4_nxn5k"]
+[ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="5_nxn5k"]
+[ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="6_oolvx"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="7_oolvx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oolvx"]
+font = ExtResource("7_oolvx")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_fj61w"]
+font = ExtResource("7_oolvx")
+
+[sub_resource type="LabelSettings" id="LabelSettings_u5qlk"]
+font = ExtResource("7_oolvx")
+
+[sub_resource type="LabelSettings" id="LabelSettings_k05fe"]
+font = ExtResource("7_oolvx")
+
+[node name="MultiplayerMenu" type="Control" unique_id=165364731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=461629677]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u5qlk")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1374930625]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="GridContainer" parent="Center" unique_id=157645304]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+columns = 2
+
+[node name="PersonalSave" type="Label" parent="Center/VBox" unique_id=908297065]
+layout_mode = 2
+text = "PERSONAL SAVE :"
+label_settings = SubResource("LabelSettings_oolvx")
+horizontal_alignment = 2
+
+[node name="Save5" type="TextureButton" parent="Center/VBox" unique_id=1427982592]
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Host" type="TextureButton" parent="Center/VBox" unique_id=1540409091]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_dcvak")
+texture_pressed = ExtResource("3_3dlyf")
+texture_hover = ExtResource("3_3dlyf")
+texture_focused = ExtResource("3_3dlyf")
+script = ExtResource("4_nxn5k")
+text = "HOST LAN"
+label_settings = SubResource("LabelSettings_u5qlk")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Save1" type="TextureButton" parent="Center/VBox" unique_id=1383657654]
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Join" type="TextureButton" parent="Center/VBox" unique_id=1291190405]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_dcvak")
+texture_pressed = ExtResource("3_3dlyf")
+texture_hover = ExtResource("3_3dlyf")
+texture_focused = ExtResource("3_3dlyf")
+script = ExtResource("4_nxn5k")
+text = "JOIN LAN"
+label_settings = SubResource("LabelSettings_u5qlk")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Save2" type="TextureButton" parent="Center/VBox" unique_id=1105457333]
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="LoadSelected" type="TextureButton" parent="Center/VBox" unique_id=2043072933]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_dcvak")
+texture_pressed = ExtResource("3_3dlyf")
+texture_hover = ExtResource("3_3dlyf")
+texture_focused = ExtResource("3_3dlyf")
+script = ExtResource("4_nxn5k")
+text = "LOAD SELECTED SAVE"
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Save4" type="TextureButton" parent="Center/VBox" unique_id=251909345]
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Back" type="TextureButton" parent="Center/VBox" unique_id=1661119961]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+text = "BACK"
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Save3" type="TextureButton" parent="Center/VBox" unique_id=115549769]
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+label_settings = SubResource("LabelSettings_fj61w")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="JoinPanel" type="PanelContainer" parent="." unique_id=1376332205]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -100.0
+offset_right = 180.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="JoinPanel" unique_id=1646027433]
+layout_mode = 2
+
+[node name="IP" type="LineEdit" parent="JoinPanel/Column" unique_id=694708280]
+layout_mode = 2
+placeholder_text = "HOST IP (for example 192.168.1.10)"
+
+[node name="Port" type="LineEdit" parent="JoinPanel/Column" unique_id=1203759150]
+layout_mode = 2
+text = "7777"
+
+[node name="Connect" type="TextureButton" parent="JoinPanel/Column" unique_id=1730452767]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+text = "CONNECT"
+label_settings = SubResource("LabelSettings_k05fe")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Cancel" type="TextureButton" parent="JoinPanel/Column" unique_id=919584774]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("5_nxn5k")
+texture_pressed = ExtResource("6_oolvx")
+texture_hover = ExtResource("6_oolvx")
+texture_focused = ExtResource("6_oolvx")
+script = ExtResource("4_nxn5k")
+text = "CANCEL"
+label_settings = SubResource("LabelSettings_k05fe")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"

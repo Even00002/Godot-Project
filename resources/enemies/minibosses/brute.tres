@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Boss" format=3 uid="uid://c5indxu3ak7fe"]
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_bkmew"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_lgtcw"]
 [ext_resource type="Texture2D" uid="uid://2ioqloky8h6r" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_body.png" id="2_exx4b"]
 [ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="2_wrpuo"]
 [ext_resource type="AudioStream" uid="uid://bmf2ganrj5ewm" path="res://assets/sound/punch-heavy_0.mp3" id="2_x17p6"]

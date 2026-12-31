@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://rvxghscmaqm2"]
+﻿[gd_scene format=3 uid="uid://rvxghscmaqm2"]
 
 [ext_resource type="Script" uid="uid://bcyi8sjbjdfka" path="res://scripts/ui/upgrade_card.gd" id="1_jq2e7"]
 
@@ -52,3 +52,4 @@ horizontal_alignment = 1
 autowrap_mode = 2
 text_overrun_behavior = 2
 resize_font_to_fit = true
+

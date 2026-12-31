@@ -279,6 +279,8 @@ _data = {
 }
 
 [node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920 groups=["Player"]]
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_5j26u")
 gameover_scene = ExtResource("2_3viir")
 projectileBase = ExtResource("2_nio48")

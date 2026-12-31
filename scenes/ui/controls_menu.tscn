@@ -1,8 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://8ljnhsijq7uo"]
 
-[ext_resource type="Script" path="res://scripts/ui/controls_menu.gd" id="1"]
+[ext_resource type="Script" uid="uid://btqy0pqt8wes0" path="res://scripts/ui/controls_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2r3uh02alnqd" path="res://assets/textures/ui/backgrounds/settings.png" id="2_6cbtt"]
+[ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="3_2yk8e"]
+[ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="4_bpsbf"]
+[ext_resource type="Texture2D" uid="uid://c0kxg4fm2n2cd" path="res://assets/textures/ui/buttons/button_hover.png" id="4_jib6y"]
+[ext_resource type="Script" uid="uid://d4fduugo1wp7v" path="res://scripts/tools/text_texturebutton.gd" id="5_bpsbf"]
+[ext_resource type="FontFile" uid="uid://deo8kl7cld1hn" path="res://assets/fonts/Metamorphous/Metamorphous-Regular.ttf" id="6_jib6y"]
+[ext_resource type="Texture2D" uid="uid://dxoubt33mfu3v" path="res://assets/textures/ui/buttons/button_normal.png" id="7_6qv8a"]
 
-[node name="ControlsMenu" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_jib6y"]
+font = ExtResource("6_jib6y")
+
+[node name="ControlsMenu" type="Control" unique_id=413257967]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,3 +20,180 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=492220081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6cbtt")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1011373164]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=101062689]
+layout_mode = 2
+
+[node name="Actions" type="GridContainer" parent="Center/VBox" unique_id=402508907]
+layout_mode = 2
+columns = 2
+
+[node name="MoveWest" type="TextureButton" parent="Center/VBox/Actions" unique_id=417342963]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="MoveEast" type="TextureButton" parent="Center/VBox/Actions" unique_id=1763512793]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="MoveNorth" type="TextureButton" parent="Center/VBox/Actions" unique_id=2024353922]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="MoveSouth" type="TextureButton" parent="Center/VBox/Actions" unique_id=1143197471]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Dash" type="TextureButton" parent="Center/VBox/Actions" unique_id=1336641153]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Parry" type="TextureButton" parent="Center/VBox/Actions" unique_id=795151665]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="NextSpell" type="TextureButton" parent="Center/VBox/Actions" unique_id=494512835]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="PreviousSpell" type="TextureButton" parent="Center/VBox/Actions" unique_id=1968464389]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Interact" type="TextureButton" parent="Center/VBox/Actions" unique_id=505122103]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Pause" type="TextureButton" parent="Center/VBox/Actions" unique_id=1153702509]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Back" type="TextureButton" parent="Center/VBox" unique_id=1273362714]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_jib6y")
+texture_hover = ExtResource("4_jib6y")
+texture_focused = ExtResource("4_jib6y")
+script = ExtResource("5_bpsbf")
+text = "BACK"
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"
+
+[node name="Reset" type="TextureButton" parent="." unique_id=726001899]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_6qv8a")
+texture_pressed = ExtResource("4_bpsbf")
+texture_hover = ExtResource("4_bpsbf")
+texture_focused = ExtResource("4_bpsbf")
+script = ExtResource("5_bpsbf")
+text = "RESET CONTROLS"
+label_settings = SubResource("LabelSettings_jib6y")
+metadata/_custom_type_script = "uid://d4fduugo1wp7v"

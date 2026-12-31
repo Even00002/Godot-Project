@@ -44,6 +44,11 @@ var _chase_time: float = 0.0 ## Temps passé sans attaque disponible.
 var _cooldowns: Dictionary = {} ## index d'attaque -> secondes restantes.
 var _forced: int = -1 ## Enchaînement imposé par l'attaque précédente.
 var _phase2_spawned: bool = false
+var _reaction_elapsed := 0.0
+var _last_player_position := Vector2.INF
+var _reaction_player_position := Vector2.ZERO
+var _last_damage_source: Node2D
+var _last_damage_melee := false
 
 
 func _ready() -> void:
@@ -59,6 +64,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() == 1:
+		_choose_nearest_player()
 	for idx in _cooldowns:
 		_cooldowns[idx] = maxf(0.0, _cooldowns[idx] - delta)
 	
@@ -91,6 +98,21 @@ func _physics_process(delta: float) -> void:
 		#	attack()
 	if not _winding_up and locks == 0:
 		look_at(player.global_position)
+
+
+func _choose_nearest_player() -> void:
+		var nearest: Node2D = null
+		var nearest_distance := INF
+		for candidate in get_tree().get_nodes_in_group(&"Player"):
+			var node := candidate as Node2D
+			if node == null or not is_instance_valid(node):
+				continue
+			var distance := global_position.distance_squared_to(node.global_position)
+			if distance < nearest_distance:
+				nearest = node
+				nearest_distance = distance
+		if nearest != null:
+			player = nearest
 
 
 ## On attend la fin de l'animation : la couper laisserait des sprites déformés.
@@ -339,7 +361,17 @@ func show_damage(amount, critical = false):
 	dmg_display.reload_display()
 
 
-func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null):
+func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null, melee: bool = false):
+	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() != 1:
+		var source_position := source.global_position if source != null else Vector2.ZERO
+		_request_damage.rpc_id(1, amount, element, critical, source_position, melee)
+		return
+	_apply_damage(amount, element, critical, source, melee)
+
+
+func _apply_damage(amount, element: StringName, critical, source: Node2D, melee: bool) -> void:
+	_last_damage_source = source
+	_last_damage_melee = melee
 	var adjusted: int = amount
 	if element in bossRes.weakElements:
 		adjusted = ceili(float(amount) * 1.25)
@@ -352,6 +384,30 @@ func damage(amount, element: StringName = &"physical", critical = false, source:
 	current_health -= adjusted
 	show_damage(adjusted, critical)
 	HitFlash.flash([sprite] + parts.get_children())
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_damage(amount: int, element: StringName, critical: bool, source_position: Vector2, melee: bool) -> void:
+	if multiplayer.get_remote_sender_id() == 0:
+		return
+	var source := _find_player_at(source_position)
+	_apply_damage(amount, element, critical, source, melee)
+
+
+func _find_player_at(source_position: Vector2) -> Node2D:
+	if source_position == Vector2.ZERO:
+		return null
+	var nearest: Node2D = null
+	var nearest_distance := 2500.0
+	for candidate in get_tree().get_nodes_in_group(&"Player"):
+		var node := candidate as Node2D
+		if node == null or not is_instance_valid(node):
+			continue
+		var distance := source_position.distance_squared_to(node.global_position)
+		if distance < nearest_distance:
+			nearest = node
+			nearest_distance = distance
+	return nearest
 
 
 func _create_shield() -> void:
@@ -378,14 +434,23 @@ func die():
 		queue_free()
 		return
 	Achievements.increment_stat(&"kills")
-	player.add_ground_blood(global_position, bossRes.bloodSprite, bossRes.bloodColor)
-	player.on_kill()
-	player.add_xp(bossRes.enemyXp)
-	player.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
+	var killer := _last_damage_source if is_instance_valid(_last_damage_source) else player
+	killer.add_ground_blood(global_position, bossRes.bloodSprite, bossRes.bloodColor)
+	killer.on_kill()
+	QuestManager.record_enemy_kill(bossRes.enemyName)
+	killer.add_xp(bossRes.enemyXp)
+	if bossRes.has_ragdoll:
+		create_ragdoll()
+	killer.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
 	if not bossRes.isSubBoss:
-		player.boss_reward(bossRes, global_position)
+		killer.boss_reward(bossRes, global_position)
 	queue_free()
 
+func create_ragdoll():
+	var ragdoll = bossRes.ragdollScene.instantiate()
+	get_parent().get_parent().add_child(ragdoll)
+	ragdoll.despawnTimer.set_wait_time(bossRes.ragdollDespawnTime)
+	ragdoll.global_position = global_position
 
 func _spawn_phase2() -> void:
 	_phase2_spawned = true

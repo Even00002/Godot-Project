@@ -52,7 +52,7 @@ func _show_current() -> void:
 	portrait.visible = portrait_texture != null
 	if not line.options.is_empty():
 		for option in line.options:
-			var button := Button.new()
+			var button := TextTextureButton.new()
 			button.text = option.text
 			button.pressed.connect(_choose_option.bind(option))
 			options_container.add_child(button)

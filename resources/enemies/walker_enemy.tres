@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_2lwnq"]
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="1_4koll"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_53j4u"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_xlcvy"]
 [ext_resource type="Texture2D" uid="uid://bw1juevxh8ejj" path="res://assets/textures/enemies/Assets_finale_Zombie_basic.png" id="2_60ncm"]
 

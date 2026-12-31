@@ -16,18 +16,12 @@ func _ready() -> void:
 	blood_check.button_pressed = Settings.blood_enabled
 	volume_slider.value_changed.connect(Settings.set_volume)
 	blood_check.toggled.connect(func(on: bool): Settings.blood_enabled = on)
-	var touch_check := CheckButton.new()
-	touch_check.text = "TOUCH CONTROLS"
+	var touch_check := $Center/VBox/Touch
 	touch_check.button_pressed = Settings.touch_controls
 	touch_check.toggled.connect(func(on: bool): Settings.touch_controls = on)
-	$Center/VBox.add_child(touch_check)
-	$Center/VBox.move_child(touch_check, $Center/VBox/Back.get_index())
-	var music_check := CheckButton.new()
-	music_check.text = "MUSIC"
+	var music_check := $Center/VBox/Music
 	music_check.button_pressed = Settings.music_enabled
 	music_check.toggled.connect(func(on: bool): Settings.music_enabled = on)
-	$Center/VBox.add_child(music_check)
-	$Center/VBox.move_child(music_check, $Center/VBox/Volume.get_index() + 1)
 	touch_check.visible = not as_overlay # Appliqué au début d'une partie seulement.
 	$Center/VBox/Back.pressed.connect(_on_back_pressed)
 

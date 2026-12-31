@@ -19,6 +19,7 @@ const CRATES := [
 ]
 
 var coins: int = 0
+var player_name: String = "Player"
 var owned: Array = []
 var equipped: Array = ["", "hair_base", "eyes_base", "", ""] ## Un id par Cosmetic.Slot.
 var skin: Color = Color.WHITE
@@ -27,6 +28,8 @@ var eye_color: Color = Color(0.25, 0.15, 0.05)
 var last_reward: int = 0
 var catalog: Dictionary = {} ## id -> Cosmetic
 var active_slot: int = -1
+var standing: Dictionary = {}
+var quest_data: Dictionary = {}
 
 
 func _ready() -> void:
@@ -36,6 +39,7 @@ func _ready() -> void:
 			catalog[String(item.id)] = item
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) == OK:
+		player_name = cfg.get_value("profile", "player_name", player_name)
 		coins = cfg.get_value("profile", "coins", coins)
 		owned = cfg.get_value("profile", "owned", owned)
 		equipped = cfg.get_value("profile", "equipped", equipped)
@@ -52,11 +56,14 @@ func save() -> void:
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "coins", coins)
+	cfg.set_value("profile", "player_name", player_name)
 	cfg.set_value("profile", "owned", owned)
 	cfg.set_value("profile", "equipped", equipped)
 	cfg.set_value("profile", "skin", skin)
 	cfg.set_value("profile", "hair_color", hair_color)
 	cfg.set_value("profile", "eye_color", eye_color)
+	cfg.set_value("profile", "standing", standing)
+	cfg.set_value("quests", "data", quest_data)
 	cfg.save(PATH)
 
 
@@ -90,11 +97,14 @@ func latest_slot() -> int:
 func save_slot(index: int) -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "coins", coins)
+	cfg.set_value("profile", "player_name", player_name)
 	cfg.set_value("profile", "owned", owned)
 	cfg.set_value("profile", "equipped", equipped)
 	cfg.set_value("profile", "skin", skin)
 	cfg.set_value("profile", "hair_color", hair_color)
 	cfg.set_value("profile", "eye_color", eye_color)
+	cfg.set_value("profile", "standing", standing)
+	cfg.set_value("quests", "data", quest_data)
 	cfg.set_value("achievements", "stats", Achievements.stats)
 	cfg.set_value("achievements", "unlocked", Achievements.unlocked)
 	cfg.save(slot_path(index))
@@ -106,11 +116,14 @@ func load_slot(index: int) -> bool:
 	if cfg.load(slot_path(index)) != OK:
 		return false
 	coins = cfg.get_value("profile", "coins", 0)
+	player_name = cfg.get_value("profile", "player_name", "Player")
 	owned = cfg.get_value("profile", "owned", [])
 	equipped = cfg.get_value("profile", "equipped", ["", "hair_base", "eyes_base", "", ""])
 	skin = cfg.get_value("profile", "skin", Color.WHITE)
 	hair_color = cfg.get_value("profile", "hair_color", Color(0.3, 0.21, 0.0))
 	eye_color = cfg.get_value("profile", "eye_color", Color(0.25, 0.15, 0.05))
+	standing = cfg.get_value("profile", "standing", {})
+	quest_data = cfg.get_value("quests", "data", {})
 	Achievements.stats = cfg.get_value("achievements", "stats", {})
 	Achievements.unlocked = cfg.get_value("achievements", "unlocked", {})
 	active_slot = index
@@ -120,15 +133,18 @@ func load_slot(index: int) -> bool:
 	return true
 
 
-func create_slot(index: int) -> bool:
+func create_slot(index: int, character_name: String = "") -> bool:
 	if index < 0 or index >= 5 or slot_exists(index):
 		return false
 	coins = 0
+	player_name = character_name.strip_edges() if not character_name.strip_edges().is_empty() else player_name
 	owned = []
 	equipped = ["", "hair_base", "eyes_base", "", ""]
 	skin = Color.WHITE
 	hair_color = Color(0.3, 0.21, 0.0)
 	eye_color = Color(0.25, 0.15, 0.05)
+	standing = {}
+	quest_data = {}
 	Achievements.stats = {}
 	Achievements.unlocked = {}
 	Achievements._check_all()
@@ -189,13 +205,38 @@ func open_crate(crate: Dictionary) -> Cosmetic:
 
 ## Applique l'apparence à un noeud "Visual" (joueur ou aperçu).
 func apply_to(visual: Node2D) -> void:
-	var body := visual.get_node("CharSprite") as Sprite2D
-	var skin_id: String = equipped[Cosmetic.Slot.SKIN]
-	body.texture = catalog[skin_id].texture if owns(skin_id) else BODY
-	body.self_modulate = skin
+	_apply_save_to(visual, {
+		"owned": owned,
+		"equipped": equipped,
+		"skin": skin,
+		"hair_color": hair_color,
+		"eye_color": eye_color,
+	})
+
+
+func apply_save_to(visual: Node2D, data: Dictionary) -> void:
+	_apply_save_to(visual, data)
+
+
+func _apply_save_to(visual: Node2D, data: Dictionary) -> void:
+	if visual == null:
+		push_warning("Cannot apply profile to a null Visual node")
+		return
+	var save_owned: Array = data.get("owned", [])
+	var save_equipped: Array = data.get("equipped", ["", "hair_base", "eyes_base", "", ""])
+	var save_skin: Color = data.get("skin", Color.WHITE)
+	var save_hair: Color = data.get("hair_color", Color(0.3, 0.21, 0.0))
+	var save_eye: Color = data.get("eye_color", Color(0.25, 0.15, 0.05))
+	var body := visual.get_node_or_null("CharSprite") as Sprite2D
+	if body == null:
+		push_warning("Cannot apply profile: Visual has no CharSprite")
+		return
+	var skin_id: String = save_equipped[Cosmetic.Slot.SKIN]
+	body.texture = catalog[skin_id].texture if _owns_in_save(skin_id, save_owned) else BODY
+	body.self_modulate = save_skin
 	for slot in SLOT_NODES.size():
-		var id: String = equipped[slot]
-		var item: Cosmetic = catalog.get(id) if owns(id) else null
+		var id: String = save_equipped[slot]
+		var item: Cosmetic = catalog.get(id) if _owns_in_save(id, save_owned) else null
 		var node: Node2D = visual.get_node_or_null(SLOT_NODES[slot]) as Node2D
 		if item != null and item.sprite_frames != null:
 			if not node is AnimatedSprite2D:
@@ -225,9 +266,13 @@ func apply_to(visual: Node2D) -> void:
 		node.scale = body.scale
 		node.z_index = SLOT_Z[slot]
 		if slot == Cosmetic.Slot.HAIRS:
-			node.self_modulate = hair_color
+			node.self_modulate = save_hair
 		elif slot == Cosmetic.Slot.EYES and node is Sprite2D:
 			var material := ShaderMaterial.new()
 			material.shader = EYE_SHADER
-			material.set_shader_parameter(&"iris_color", eye_color)
+			material.set_shader_parameter(&"iris_color", save_eye)
 			node.material = material
+
+
+func _owns_in_save(id: String, save_owned: Array) -> bool:
+	return catalog.has(id) and (catalog[id].unlockedByDefault or id in save_owned)

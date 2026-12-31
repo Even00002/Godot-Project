@@ -24,7 +24,7 @@ func _ready() -> void:
 	add_child(_name)
 	_name.text = _last
 	for entry in [["SAVE", _save], ["DELETE", _delete]]:
-		var button := Button.new()
+		var button := TextTextureButton.new()
 		button.text = entry[0]
 		button.pressed.connect(entry[1])
 		add_child(button)

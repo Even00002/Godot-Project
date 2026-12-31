@@ -48,6 +48,7 @@ var _movement_stun := 0.0
 var blood_level: int = 0
 var _blood_decals: Array[Sprite2D] = []
 var _ground_blood_decals: Array[Sprite2D] = []
+var push_force := 800
 
 const AUTO_AIM_RANGE := 500.0
 var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
@@ -122,7 +123,7 @@ var current_health = 100.0
 @onready var spellSfx = $SpellSound
 @onready var weaponSfx = $WeaponSound
 
-@onready var upgrade_menu = get_parent().get_node("UpgradeMenu")
+@onready var upgrade_menu = get_parent().get_node_or_null("UpgradeMenu")
 
 
 # Defines utils local variables
@@ -133,7 +134,7 @@ var xp_to_next_level: int = 10
 var can_cast_spell: bool = true
 var can_melee: bool = true
 var can_be_hurt: bool = true
-var is_attacking: bool = false # <--- AJOUT : suit l'état de l'animation d'attaque
+var is_attacking: bool = false
 
 
 func _ready() -> void:
@@ -154,6 +155,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_physics()
 	_update_trinkets(delta)
 	var direction := Input.get_vector("move_west", "move_east", "move_north", "move_south")
 	if touch_move != Vector2.ZERO:
@@ -266,6 +268,13 @@ func _inputs(move_dir: Vector2) -> void:
 	var flame_held: bool = perks.has(&"flamethrower") and not spellList.is_empty() and spellList[current_spell].splashRadius > 0.0
 	if (spell_pressed or (flame_held and spell_held)) and can_cast_spell:
 		cast_projectile(spellList[current_spell])
+
+
+func _update_physics():
+	for idx in get_slide_collision_count():
+		var c = get_slide_collision(idx)
+		if c.get_collider() is RigidBody2D:
+			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 
 ## Objet ou marchand à portée le plus proche (null : aucun).
@@ -436,7 +445,7 @@ func punch(): # Melee attack.
 			var element_name := StringName(Weapon.Element.keys()[weapon.weaponElement])
 			if perks.has(&"backstab") and _is_behind(target_hit):
 				amount *= 1.5
-			target_hit.damage(roundi(amount), element_name, crit, self)
+			target_hit.damage(roundi(amount), element_name, crit, self, true)
 			if crit:
 				HitFlash.flash([target_hit.sprite], Color.RED)
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
@@ -516,7 +525,7 @@ func _next_reward() -> void:
 		return
 	var reward: Dictionary = _rewards.pop_front()
 	if reward.has("weapon"):
-		var menu := preload("res://scripts/ui/weapon_drop_menu.gd").new()
+		var menu := preload("res://scenes/ui/weapon_drop_menu.tscn").instantiate()
 		get_parent().add_child(menu)
 		_reward_open = true
 		menu.decided.connect(_on_weapon_decided.bind(reward.weapon))
@@ -527,7 +536,8 @@ func _next_reward() -> void:
 		_next_reward()
 		return
 	_reward_open = true
-	upgrade_menu.open(choices)
+	if upgrade_menu != null:
+		upgrade_menu.open(choices)
 
 
 func _on_weapon_decided(equip: bool, found: Weapon) -> void:
@@ -543,6 +553,13 @@ func can_reflect() -> bool:
 
 ## Renvoie true si les dégâts ont été subis.
 func damage(amount: int) -> bool:
+	if multiplayer.multiplayer_peer != null and get_multiplayer_authority() != multiplayer.get_unique_id():
+		_request_player_damage.rpc_id(get_multiplayer_authority(), amount)
+		return false
+	return _apply_damage(amount)
+
+
+func _apply_damage(amount: int) -> bool:
 	last_damage_parried = false
 	if not can_be_hurt:
 		return false
@@ -564,6 +581,13 @@ func damage(amount: int) -> bool:
 	can_be_hurt = false
 	hurtCooldown.start()
 	return true
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_player_damage(amount: int) -> void:
+	if multiplayer.get_remote_sender_id() != 1:
+		return
+	_apply_damage(amount)
 
 
 func check_health():
@@ -674,6 +698,14 @@ func game_over():
 	if _run_ended:
 		return
 	_run_ended = true
+	if multiplayer.multiplayer_peer != null:
+		set_physics_process(false)
+		visible = false
+		if multiplayer.get_unique_id() == 1:
+			get_parent()._report_player_dead(1)
+		else:
+			get_parent()._report_player_dead.rpc_id(1, get_multiplayer_authority())
+		return
 	set_physics_process(false)
 	Profile.reward(get_parent().current_wave_idx - 1) # La vague en cours ne compte pas.
 	Achievements.increment_stat(&"coins_earned", Profile.last_reward)
@@ -690,6 +722,21 @@ func game_over():
 	get_tree().change_scene_to_packed(gameover_scene)
 
 
+func respawn(position: Vector2) -> void:
+	current_health = max_health
+	current_mana = max_mana
+	velocity = Vector2.ZERO
+	global_position = position
+	_run_ended = false
+	set_physics_process(true)
+	visible = true
+
+
+@rpc("authority", "call_remote", "reliable")
+func _respawn_player(position: Vector2) -> void:
+	respawn(position)
+
+
 ## Bonus de dégâts conditionnels.
 func damage_multiplier() -> float:
 	var bonus := 1.0
@@ -702,9 +749,6 @@ func damage_multiplier() -> float:
 
 func on_kill() -> void:
 	current_health = minf(max_health, current_health + 2.0 * perks.get(&"blood_thirst", 0))
-	if Settings.blood_enabled:
-		blood_level = mini(12, blood_level + 1)
-		_update_blood_overlay()
 
 
 func apply_movement_hit(duration: float, away_from: Vector2, knockback: float) -> void:
@@ -716,33 +760,6 @@ func apply_movement_hit(duration: float, away_from: Vector2, knockback: float) -
 func _is_behind(target: Node2D) -> bool:
 	var to_player := global_position - target.global_position
 	return to_player.dot(target.global_transform.x) < -0.1
-
-
-func _update_blood_overlay() -> void:
-	var blood_texture := load("res://assets/textures/utils/blood_decal.png") as Texture2D
-	var targets: Array[Node] = [$Visual/CharSprite]
-	if weapon.weaponRSprite != null:
-		targets.append($Visual/RFist/Weapon)
-	if weapon.weaponLSprite != null:
-		targets.append($Visual/LFist)
-	for target in targets:
-		var canvas_target := target as CanvasItem
-		canvas_target.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
-		var layer := target.get_node_or_null("BloodLayer")
-		if layer == null:
-			layer = Node2D.new()
-			layer.name = "BloodLayer"
-			target.add_child(layer)
-		for child in layer.get_children():
-			child.queue_free()
-		for i in blood_level:
-			var decal := Sprite2D.new()
-			decal.texture = blood_texture
-			decal.modulate = Color(0.505, 0.018, 0.018, 0.376)
-			decal.z_index = 2
-			decal.position = Vector2(randf_range(-16.0, 16.0), randf_range(-16.0, 16.0))
-			decal.scale = Vector2(randf_range(0.25, 1.0), randf_range(0.25, 1.0))
-			layer.add_child(decal)
 
 
 func add_ground_blood(pos: Vector2, bloodsprite: Texture = load("res://assets/textures/utils/blood_decal.png"), bloodcolor: Color = Color(0.45, 0.02, 0.02, randf_range(0.22, 0.64))) -> void:
@@ -880,7 +897,8 @@ func collect_weapon(weapon_data: Weapon) -> void:
 
 func _update_trinkets(delta: float) -> void:
 	while _trinket_visuals.size() < trinkets.size():
-		var visual := Sprite2D.new()
+		var visual := preload("res://scenes/player/trinket_visual.tscn").instantiate() as Sprite2D
+		add_child(visual)
 		visual.scale = Vector2(1, 1)
 		_trinket_visuals.append(visual)
 	for i in _trinket_visuals.size():

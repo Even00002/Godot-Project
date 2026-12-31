@@ -11,5 +11,7 @@ func _ready() -> void:
 
 
 func interact() -> void:
+	if LANNetwork.network_active and not LANNetwork.is_host:
+		return
 	PauseManager.clear()
 	get_tree().change_scene_to_file("res://scenes/ui/gamemode_menu.tscn")

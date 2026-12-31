@@ -13,7 +13,7 @@ func _ready() -> void:
 	sprite = $Visual/Sprite
 
 
-func damage(amount: int, _element: StringName = &"physical", _critical := false, _source: Node2D = null) -> void:
+func damage(amount: int, _element: StringName = &"physical", _critical := false, _source: Node2D = null, _another_setting = null) -> void:
 	current_health -= amount
 	HitFlash.flash([sprite])
 	if current_health <= 0:

@@ -44,8 +44,8 @@ func _label(parent: Node, text: String) -> void:
 	parent.add_child(label)
 
 
-func _button(parent: Node, text: String, callback: Callable) -> Button:
-	var button := Button.new()
+func _button(parent: Node, text: String, callback: Callable) -> TextTextureButton:
+	var button := TextTextureButton.new()
 	button.text = text
 	button.pressed.connect(callback)
 	parent.add_child(button)

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Boss" format=3 uid="uid://ct2qhh55glk4b"]
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_bkmew"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_q0byr"]
 [ext_resource type="Texture2D" uid="uid://2ioqloky8h6r" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_body.png" id="2_exx4b"]
 [ext_resource type="AudioStream" uid="uid://boouqg2j0u5xj" path="res://assets/music/superfatty-loop.ogg" id="2_fr3gf"]
 [ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="2_wrpuo"]
@@ -32,6 +33,8 @@ attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
 trailParts = 3
+playerMovementStun = 0.1
+playerKnockback = 0.1
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_t2i6i"]
@@ -44,6 +47,8 @@ attackDelay = 0.5
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
 trailParts = 3
+playerMovementStun = 0.1
+playerKnockback = 0.1
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_5ki8n"]
@@ -56,6 +61,8 @@ attackDelay = 3.0
 attackSoundHit = Array[AudioStream]([ExtResource("2_x17p6"), ExtResource("3_lmu0d"), ExtResource("4_cp3en"), ExtResource("5_xmsor")])
 attackSoundMiss = Array[AudioStream]([ExtResource("6_cp3en"), ExtResource("7_xmsor")])
 trailParts = 3
+playerMovementStun = 0.15
+playerKnockback = 0.5
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_kfcrs"]
@@ -95,7 +102,7 @@ bossDrop = ExtResource("9_drop")
 weaponPool = Array[ExtResource("15_nlxbk")]([ExtResource("weapon_common"), ExtResource("9_drop"), ExtResource("weapon_uncommon")])
 weaponRarityWeights = Array[float]([55.0, 30.0, 12.0, 2.5, 0.5])
 bossPattern = Array[ExtResource("1_bkmew")]([SubResource("Resource_exx4b"), SubResource("Resource_t2i6i"), SubResource("Resource_5ki8n"), SubResource("Resource_xmsor")])
-patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_1", "attack_superfatty_2", "attack_superfatty_2", ""])
+patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_1", "attack_superfatty_2", "attack_superfatty_2"])
 parts = Array[Texture]([ExtResource("3_exx4b"), ExtResource("3_exx4b"), ExtResource("15_s50ls"), ExtResource("15_s50ls"), ExtResource("15_s50ls"), ExtResource("15_s50ls")])
 parts_pos = Array[Vector2]([Vector2(-330, -89.999985), Vector2(360, -100.000015), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 enemyName = "Superfatty"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://775jx53y7nrg"]
 
 [ext_resource type="Texture2D" uid="uid://sdyet40pklhi" path="res://assets/textures/projectiles/zombie_spit.png" id="1_06a8b"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_f6lc3"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_otc8t"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_y0hx4"]
 [ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_y0hx4"]

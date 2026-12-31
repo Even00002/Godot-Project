@@ -3,34 +3,37 @@
 
 extends Control
 
-const ACTIONS := ["move_west", "move_east", "move_north", "move_south", "melee_attack", "spell_attack", "dash", "parry", "next_spell", "previous_spell", "interact", "pause"]
+const ACTIONS := ["move_west", "move_east", "move_north", "move_south", "dash", "parry", "next_spell", "previous_spell", "interact", "pause"]
 var _waiting: StringName
 
 
 func _ready() -> void:
+	var buttons := $Center/VBox/Actions.get_children()
+	for i in ACTIONS.size():
+		var button := buttons[i] as TextTextureButton
+		var action = ACTIONS[i]
+		button.pressed.connect(_wait_for_key.bind(action, button))
+	$Center/VBox/Back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn"))
+	$Reset.pressed.connect(_reset_controls)
 	_refresh()
 
 
 func _refresh() -> void:
-	for child in get_children():
-		child.queue_free()
-	var column := VBoxContainer.new()
-	column.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	add_child(column)
-	for action in ACTIONS:
-		var button := Button.new()
+	var buttons := $Center/VBox/Actions.get_children()
+	for i in ACTIONS.size():
+		var button := buttons[i] as TextTextureButton
+		var action = ACTIONS[i]
 		button.text = action + " - " + _key_name(action)
-		button.pressed.connect(_wait_for_key.bind(action, button))
-		column.add_child(button)
-	var back := Button.new()
-	back.text = "BACK"
-	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn"))
-	column.add_child(back)
 
 
-func _wait_for_key(action: StringName, button: Button) -> void:
+func _wait_for_key(action: StringName, button: TextTextureButton) -> void:
 	_waiting = action
 	button.text = action + " - PRESS KEY"
+
+
+func _reset_controls() -> void:
+	Settings.reset_controls()
+	_refresh()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -46,3 +49,7 @@ func _key_name(action: StringName) -> String:
 		if event is InputEventKey:
 			return OS.get_keycode_string(event.physical_keycode)
 	return "NONE"
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

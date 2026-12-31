@@ -13,7 +13,10 @@ func show_dialogue(dialogue: Dialogue, speaker_name: String = "", portrait: Text
 	if active != null or dialogue == null or dialogue.lines.is_empty():
 		return
 	active = DialogueBox.instantiate()
-	active.dialogue = dialogue
+	var personalized := dialogue.duplicate(true)
+	for line in personalized.lines:
+		line.text = line.text.replace("{player_name}", Profile.player_name)
+	active.dialogue = personalized
 	active.speaker_name = speaker_name
 	active.portrait_texture = portrait
 	active.finished.connect(func():

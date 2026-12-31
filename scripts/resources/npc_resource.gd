@@ -8,3 +8,4 @@ extends Resource
 @export var sprite: Texture2D
 @export var dialogueSprite: Texture2D
 @export var dialoguePool: DialoguePool
+@export var quest_faction: StringName

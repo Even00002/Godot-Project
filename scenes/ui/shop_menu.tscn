@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://dunb18q6jwkee" path="res://assets/textures/levels/tavern_tilesheet_v1.png" id="18_sah6i"]
 [ext_resource type="Resource" uid="uid://cqmy2ictqwd5b" path="res://resources/dialogues/dice_dealer_pool.tres" id="dice_pool"]
 [ext_resource type="Resource" path="res://resources/npcs/dice_dealer.tres" id="npc_dice"]
+[ext_resource type="Resource" path="res://resources/npcs/inquisitor.tres" id="npc_inquisitor"]
 [ext_resource type="Resource" path="res://resources/npcs/shop_keeper.tres" id="npc_keeper"]
+[ext_resource type="Resource" path="res://resources/npcs/wandering_mage.tres" id="npc_mage"]
 [ext_resource type="Resource" path="res://resources/npcs/merchant.tres" id="npc_merchant"]
 [ext_resource type="PackedScene" uid="uid://co7dhhhjniop4" path="res://scenes/shop/npc.tscn" id="npc_scene"]
 [ext_resource type="PackedScene" uid="uid://p5o7pxsbgcap" path="res://scenes/player/player_char.tscn" id="player_scene"]
@@ -295,6 +297,14 @@ npc_resource = ExtResource("npc_keeper")
 [node name="Merchant" parent="." unique_id=505924505 instance=ExtResource("npc_scene")]
 position = Vector2(880, 150)
 npc_resource = ExtResource("npc_merchant")
+
+[node name="WanderingMage" parent="." unique_id=1153943194 instance=ExtResource("npc_scene")]
+position = Vector2(300, 300)
+npc_resource = ExtResource("npc_mage")
+
+[node name="Inquisitor" parent="." unique_id=536260108 instance=ExtResource("npc_scene")]
+position = Vector2(850, 300)
+npc_resource = ExtResource("npc_inquisitor")
 
 [node name="Chest1" type="StaticBody2D" parent="." unique_id=2013433503]
 position = Vector2(490, 180)

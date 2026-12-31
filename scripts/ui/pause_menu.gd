@@ -63,7 +63,7 @@ func _on_abandon_pressed() -> void:
 		confirmation.queue_free()
 		close()
 		var attack = AbandonAttack.instantiate()
-		attack.player = get_parent().get_node("PlayerChar")
+		attack.player = get_parent().player_node
 		get_parent().add_child(attack)
 	)
 	add_child(confirmation)

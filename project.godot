@@ -13,7 +13,10 @@ config_version=5
 config/name="Projet-JVJAAT"
 run/main_scene="uid://mryfmo6kq3hr"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.0142752165, 0.014275219, 0.014275211, 1)
+boot_splash/image="uid://cqsomvyqf4vu0"
+config/icon="uid://r7knvlu3w5s3"
+boot_splash/minimum_display_time=1000
 
 [autoload]
 
@@ -23,6 +26,9 @@ Profile="*res://scripts/autoload/profile.gd"
 Achievements="*res://scripts/autoload/achievements.gd"
 Music="*res://scripts/autoload/music.gd"
 DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
+LANNetwork="*res://scripts/autoload/lan_network.gd"
+QuestManager="*res://scripts/autoload/quest_manager.gd"
+DiscordManager="*uid://dv7hhhjsbtk2c"
 
 [display]
 
@@ -399,6 +405,7 @@ interact={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity_vector=Vector2(0, 0)
 
 [rendering]
 

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3dvyv8us40rd"]
+
+[ext_resource type="Script" uid="uid://b44ae8r7hbyml" path="res://scripts/effects/ragdoll.gd" id="1_ulfu1"]
+[ext_resource type="Texture2D" uid="uid://cp78hk7hq0t2a" path="res://assets/textures/utils/gib.png" id="1_vtapp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jnf0p"]
+radius = 25.0
+
+[node name="Ragdoll" type="RigidBody2D" unique_id=1853869868]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ulfu1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=310003188]
+position = Vector2(-0.25000048, 0.25000048)
+texture = ExtResource("1_vtapp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612730874]
+shape = SubResource("CircleShape2D_jnf0p")
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=997321750]

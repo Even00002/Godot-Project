@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Boss" format=3 uid="uid://cugmh8pbnbtpk"]
 
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_lwhq0"]
 [ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="1_pv7x6"]
 [ext_resource type="AudioStream" uid="uid://b7mbp17pl5gkj" path="res://assets/music/electrolich-loop.ogg" id="2_72egi"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_ldlfw"]

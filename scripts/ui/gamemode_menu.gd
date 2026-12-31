@@ -48,6 +48,7 @@ var _endless_inputs: Array[Control] = [] ## Réglages qui n'ont d'effet qu'en mo
 
 
 func _ready() -> void:
+	DiscordManager.set_preparing()
 	fill_menu()
 	reload_selected_data()
 
@@ -190,6 +191,9 @@ func _update_locks() -> void:
 func create_game() -> void:
 	GameSession.mode = current_mode
 	GameSession.level = current_map.levelScene
+	if LANNetwork.is_host:
+		LANNetwork.start_map(current_mode, current_map.levelScene.resource_path)
+		return
 	get_tree().change_scene_to_packed(gameScene)
 
 

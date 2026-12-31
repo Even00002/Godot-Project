@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Boss" format=3 uid="uid://lgr541g6peta"]
 
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_soo7a"]
 [ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="1_wlqx1"]
 [ext_resource type="AudioStream" uid="uid://jbw11brs6ddb" path="res://assets/music/danselame-loop.ogg" id="2_dcmyl"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_vqhkn"]
@@ -27,6 +28,8 @@ windup = 0.2
 attackDelay = 0.3
 attackSoundHit = Array[AudioStream]([ExtResource("4_qhm0s")])
 attackSoundMiss = Array[AudioStream]([ExtResource("4_7vnl5")])
+followUp = 1
+playerMovementStun = 0.1
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="Resource" id="Resource_7vnl5"]
@@ -57,6 +60,7 @@ trailDuration = 0.5
 abilities = Array[ExtResource("3_fd67e")]([SubResource("Resource_qwynd")])
 triggerRange = 500.0
 followUp = 1
+parryStunsBoss = true
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fd67e"]
