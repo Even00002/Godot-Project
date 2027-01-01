@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ragdoll" format=3 uid="uid://bbhe601dqhxn1"]
+
+[ext_resource type="Texture2D" uid="uid://br31ndsgtjuat" path="res://assets/textures/utils/brain_0.png" id="1_545ql"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_mvvtb"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="2_mvvtb"]
+
+[resource]
+script = ExtResource("2_mvvtb")
+ragdollTextures = Array[Texture]([ExtResource("1_545ql")])
+ragdollTint = Color(0.7654546, 0.5484556, 0.5547708, 1)
+ragdollMinScale = 0.7
+ragdollMaxScale = 0.8
+ragdollMaxWeight = 1.5
+decalColor = Color(0.65, 0, 0, 1)
+metadata/_custom_type_script = "uid://biodugjqq0skh"

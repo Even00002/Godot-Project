@@ -13,6 +13,10 @@
 [ext_resource type="AudioStream" uid="uid://bl0jejfeyhxwr" path="res://assets/sound/ping.mp3" id="7_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://cbcwsa0lbpr4v" path="res://scenes/ui/upgrade_menu.tscn" id="7_o6xl0"]
 
+[sub_resource type="Environment" id="Environment_eb6dy"]
+background_mode = 3
+glow_enabled = true
+
 [node name="Main" type="Node2D" unique_id=2063202636 node_paths=PackedStringArray("player_node")]
 script = ExtResource("1_choun")
 packed_enemy = ExtResource("3_tbgi4")
@@ -44,6 +48,11 @@ z_index = 5
 one_shot = true
 
 [node name="GameSound" type="AudioStreamPlayer2D" parent="." unique_id=1142010499]
+
+[node name="DayNight" type="CanvasModulate" parent="." unique_id=760010070]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1069664386]
+environment = SubResource("Environment_eb6dy")
 
 [connection signal="upgrade_chosen" from="UpgradeMenu" to="PlayerChar" method="_on_upgrade_chosen"]
 [connection signal="timeout" from="WaveDelay" to="." method="_on_wave_delay_timeout"]

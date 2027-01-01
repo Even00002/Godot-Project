@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://ckrh7ymrmnu85"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://c1fssr8bmfen1" path="res://assets/textures/ui/card_arts/common_card.png" id="3"]
+
+[sub_resource type="Resource" id="Modifier"]
+script = ExtResource("2")
+targetStat = 14
+modValue = 1.0
+
+[resource]
+script = ExtResource("1")
+upgradeName = "Extra Dash"
+upgradeDescription = "+1 dash charge"
+upgradeRarity = 1
+upgradeIcon = ExtResource("3")
+upgradeEffects = Array[ExtResource("2")]([SubResource("Modifier")])

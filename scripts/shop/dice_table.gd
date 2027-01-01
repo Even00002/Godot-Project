@@ -16,8 +16,10 @@ func interact() -> void:
 		get_tree().get_first_node_in_group(&"ShopWorld")._announce("Not enough coins.")
 		return
 	Profile.coins -= 5
-	if dialogue_pool != null and not dialogue_pool.dialogues.is_empty():
-		DialogueManager.show_dialogue(dialogue_pool.dialogues.pick_random(), "Dice Dealer")
+	if dialogue_pool != null:
+		var active_dialogues := dialogue_pool.get_active_dialogues()
+		if not active_dialogues.is_empty():
+			DialogueManager.show_dialogue(active_dialogues.pick_random(), "Dice Dealer")
 	var win := randf() < 0.5
 	if win:
 		Profile.coins += 10

@@ -10,7 +10,7 @@ var _closed_at := -1000
 
 
 func show_dialogue(dialogue: Dialogue, speaker_name: String = "", portrait: Texture2D = null) -> void:
-	if active != null or dialogue == null or dialogue.lines.is_empty():
+	if active != null or dialogue == null or dialogue.lines.is_empty() or not SystemDate.is_event_active(dialogue.event_id):
 		return
 	active = DialogueBox.instantiate()
 	var personalized := dialogue.duplicate(true)

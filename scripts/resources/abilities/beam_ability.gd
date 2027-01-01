@@ -21,6 +21,7 @@ const Beam := preload("res://scripts/enemies/hazards/beam.gd")
 
 
 func _execute(boss, iteration: int, damage_multiplier: float) -> void:
+	handles_shake = true
 	var base: float = deg_to_rad(angleOffset + anglePerRepeat * iteration)
 	if aimAtPlayer:
 		base += boss.global_position.angle_to_point(boss.player.global_position)
@@ -32,4 +33,6 @@ func _execute(boss, iteration: int, damage_multiplier: float) -> void:
 		boss.get_parent().get_parent().add_child(beam)
 		beam.global_position = boss.global_position
 		beam.rotation = base + step * i - (0.0 if full else deg_to_rad(spread) / 2.0)
-	await wait(boss, windup + duration)
+	await wait(boss, windup)
+	_shake()
+	await wait(boss, duration)

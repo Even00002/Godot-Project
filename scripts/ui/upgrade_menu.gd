@@ -56,6 +56,7 @@ func _clear_buttons() -> void:
 func _add_card(upgrade: Upgrade, index: int, card_size: Vector2) -> void:
 	var card: UpgradeCard = card_scene.instantiate()
 	card.custom_minimum_size = card_size
+	card.custom_maximum_size = card_size
 	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER # Hauteur = minimum, pas étirée.
 	choices_container.add_child(card)
 	card.setup(upgrade, card_size.x / CARD_SIZE.x)

@@ -11,6 +11,7 @@ const REASON := &"shop_wardrobe"
 
 var _wardrobe: Control
 var local_player: CharacterBody2D
+var _status_labels: Dictionary = {}
 
 @onready var message: Label = $Message
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 	var hud := CanvasLayer.new()
 	add_child(hud)
 	message.reparent(hud, false)
+	_create_status_hud()
 	
 	if Settings.touch_controls:
 		var layer := CanvasLayer.new()
@@ -57,6 +59,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_update_name_labels()
+	_update_status_hud()
 	if not is_instance_valid(local_player):
 		return
 	var target: Node2D = local_player.nearest_interactable()
@@ -112,6 +115,36 @@ func _announce(text: String) -> void:
 	message.text = text
 	message.show()
 	get_tree().create_timer(2.5, false).timeout.connect(message.hide)
+
+
+func _create_status_hud() -> void:
+	var hud := CanvasLayer.new()
+	hud.layer = 10
+	hud.follow_viewport_enabled = false
+	add_child(hud)
+	var panel := VBoxContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	panel.offset_left = -320
+	panel.offset_right = -20
+	panel.offset_top = 20
+	panel.offset_bottom = 110
+	hud.add_child(panel)
+	for key in [&"coins", &"wandering_mage", &"inquisitor"]:
+		var label := Label.new()
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(label)
+		_status_labels[key] = label
+	_update_status_hud()
+
+
+func _update_status_hud() -> void:
+	if _status_labels.is_empty():
+		return
+	_status_labels[&"coins"].text = "COINS: %d" % Profile.coins
+	_status_labels[&"wandering_mage"].text = "Wandering Mage: %d" % int(Profile.standing.get(&"wandering_mage", 0))
+	_status_labels[&"inquisitor"].text = "Inquisitor: %d" % int(Profile.standing.get(&"inquisitor", 0))
 
 
 func _setup_multiplayer_players() -> void:

@@ -16,6 +16,7 @@ const Marker := preload("res://scripts/enemies/attack_marker.gd")
 
 
 func _execute(boss, _iteration: int, damage_multiplier: float) -> void:
+	handles_shake = true
 	var angle := deg_to_rad(angleOffset)
 	if aimAtPlayer:
 		angle += boss.global_position.angle_to_point(boss.player.global_position)
@@ -35,6 +36,7 @@ func _execute(boss, _iteration: int, damage_multiplier: float) -> void:
 		marker.queue_free()
 	if not alive:
 		return
+	_shake()
 	
 	var tree: SceneTree = boss.get_tree()
 	var passed: Array = [] # Corps traversés pendant la charge.

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dtlj0nteyjsh3"]
+
+[sub_resource type="Gradient" id="Gradient_ylaou"]
+offsets = PackedFloat32Array(0.53571427, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_an5wc"]
+gradient = SubResource("Gradient_ylaou")
+
+[sub_resource type="Curve" id="Curve_rluma"]
+_limits = [0.0, 20.0, 0.0, 1.4545453]
+_data = [Vector2(0, 20), 0.0, 0.0, 0, 0, Vector2(1.4545453, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0ymqh"]
+curve = SubResource("Curve_rluma")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ylaou"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_0ymqh")
+color_ramp = SubResource("GradientTexture1D_an5wc")
+
+[node name="FireExplosion" type="GPUParticles2D" unique_id=104253007]
+self_modulate = Color(1, 0.5, 0, 1)
+position = Vector2(1, 0)
+amount = 30
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ylaou")

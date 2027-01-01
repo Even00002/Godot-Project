@@ -13,7 +13,7 @@ config_version=5
 config/name="Projet-JVJAAT"
 run/main_scene="uid://mryfmo6kq3hr"
 config/features=PackedStringArray("4.8", "Mobile")
-boot_splash/bg_color=Color(0.0142752165, 0.014275219, 0.014275211, 1)
+boot_splash/bg_color=Color(0.08235294, 0.08235294, 0.08235294, 1)
 boot_splash/image="uid://cqsomvyqf4vu0"
 config/icon="uid://r7knvlu3w5s3"
 boot_splash/minimum_display_time=1000
@@ -29,6 +29,8 @@ DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
 LANNetwork="*res://scripts/autoload/lan_network.gd"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
 DiscordManager="*uid://dv7hhhjsbtk2c"
+SystemDate="*res://scripts/system_date.gd"
+Cinematic="*res://scripts/cinematic.gd"
 
 [display]
 
@@ -412,3 +414,4 @@ interact={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+viewport/hdr_2d=true

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Spell" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/spell_resource.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/projectiles/fireball.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://e06emign14g6" path="res://assets/textures/projectiles/fireball.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+spellName = "Fireball"
+spellIcon = ExtResource("3")
+spellTint = Color(1, 0.35, 0.1, 1)
+spellProjectile = ExtResource("2")
+spellDescription = "A blazing projectile that damages an area."

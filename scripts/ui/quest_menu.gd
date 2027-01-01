@@ -26,11 +26,25 @@ func _refresh(_faction: StringName = &"") -> void:
 		child.queue_free()
 	for entry in QuestManager.get_offers(faction):
 		var quest: QuestData = entry.data
-		var button := TextTextureButton.new()
-		button.text = "%s — %s" % [quest.title, quest.description]
+		var button := Button.new()
+		button.text = "%s\n%s\nRewards: %s" % [quest.title, quest.description, _reward_text(quest)]
+		button.custom_minimum_size.y = 92
+		button.mouse_filter = Control.MOUSE_FILTER_STOP
+		button.focus_mode = Control.FOCUS_ALL
 		button.disabled = QuestManager.accepted.has(faction)
 		button.pressed.connect(_accept.bind(entry.id))
 		$Panel/Column/Offers.add_child(button)
+
+
+func _reward_text(quest: QuestData) -> String:
+	var rewards: Array[String] = []
+	if quest.reward_coins > 0:
+		rewards.append("%d coins" % quest.reward_coins)
+	if quest.reward_standing > 0:
+		rewards.append("+%d standing" % quest.reward_standing)
+	if not String(quest.reward_cosmetic).is_empty():
+		rewards.append(String(quest.reward_cosmetic))
+	return ", ".join(rewards) if not rewards.is_empty() else "None"
 
 
 func _accept(quest_id: String) -> void:

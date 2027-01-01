@@ -193,7 +193,7 @@ func _draw_button(action: StringName, data: Dictionary) -> void:
 	if action == &"dash":
 		text += " %d" % player.current_dash
 	elif action == &"spell_attack":
-		var icon: Texture2D = player.spellList[player.current_spell].projectileSprite
+		var icon: Texture2D = player.spellList[player.current_spell].spellIcon
 		if icon != null:
 			var icon_size: Vector2 = icon.get_size() * (data.radius * 1.3 / maxf(icon.get_width(), icon.get_height()))
 			draw_texture_rect(icon, Rect2(center - icon_size / 2.0, icon_size), false)
@@ -206,7 +206,9 @@ func _draw_button(action: StringName, data: Dictionary) -> void:
 func _is_ready(action: StringName) -> bool:
 	match action:
 		&"melee_attack": return player.can_melee
-		&"spell_attack": return player.can_cast_spell and player.current_mana >= player.spellList[player.current_spell].projectileCost
+		&"spell_attack":
+			var spell: Spell = player.spellList[player.current_spell]
+			return player.can_cast_spell and player.current_mana >= spell.spellProjectile.projectileCost * spell.spellManaCostMultiplier
 		&"dash": return player.current_dash > 0
 		&"parry": return player.can_parry
 	return true

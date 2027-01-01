@@ -59,6 +59,9 @@ func _build() -> void:
 	if not wardrobe_only:
 		var shop := _column()
 		_label(shop, "COINS: %d" % Profile.coins)
+		_label(shop, "STANDING")
+		for faction in [&"wandering_mage", &"inquisitor"]:
+			_label(shop, "%s: %d" % [String(faction).capitalize(), int(Profile.standing.get(faction, 0))])
 		for crate in Profile.CRATES:
 			var left := Profile.crate_loot(crate).size()
 			var button := _button(shop, "%s - %d coins (%d left)" % [crate.name, crate.price, left], _on_buy.bind(crate))

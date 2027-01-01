@@ -16,6 +16,9 @@ func _ready() -> void:
 	blood_check.button_pressed = Settings.blood_enabled
 	volume_slider.value_changed.connect(Settings.set_volume)
 	blood_check.toggled.connect(func(on: bool): Settings.blood_enabled = on)
+	var shake_check := $Center/VBox/ScreenShake
+	shake_check.button_pressed = Settings.screen_shake
+	shake_check.toggled.connect(func(on: bool): Settings.screen_shake = on)
 	var touch_check := $Center/VBox/Touch
 	touch_check.button_pressed = Settings.touch_controls
 	touch_check.toggled.connect(func(on: bool): Settings.touch_controls = on)

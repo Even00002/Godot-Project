@@ -9,6 +9,7 @@ const PATH := "user://settings.cfg"
 var volume: float = 1.0 ## 0.0 à 1.0, appliqué au bus Master.
 var music_enabled: bool = true
 var blood_enabled: bool = true ## À consulter dans les fonctions de dégâts : Settings.blood_enabled
+var screen_shake: bool = true
 var touch_controls: bool = OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 var keybinds: Dictionary = {}
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 		volume = cfg.get_value("audio", "volume", volume)
 		music_enabled = cfg.get_value("audio", "music", music_enabled)
 		blood_enabled = cfg.get_value("game", "blood", blood_enabled)
+		screen_shake = cfg.get_value("game", "screen_shake", screen_shake)
 		touch_controls = cfg.get_value("game", "touch_controls", touch_controls)
 		keybinds = cfg.get_value("controls", "keybinds", keybinds)
 	_load_keybinds()
@@ -35,6 +37,7 @@ func save() -> void:
 	cfg.set_value("audio", "volume", volume)
 	cfg.set_value("audio", "music", music_enabled)
 	cfg.set_value("game", "blood", blood_enabled)
+	cfg.set_value("game", "screen_shake", screen_shake)
 	cfg.set_value("game", "touch_controls", touch_controls)
 	cfg.set_value("controls", "keybinds", keybinds)
 	cfg.save(PATH)

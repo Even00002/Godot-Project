@@ -14,6 +14,7 @@ const DESC_RECT := Rect2(0.09, 0.50, 0.82, 0.44)
 @export var rarity_frames: Array[Texture2D]
 
 @onready var frame: TextureRect = $Frame
+@onready var background: TextureRect = $Background
 @onready var icon_rect: TextureRect = $Icon
 @onready var name_label: Label = $NameLabel
 @onready var desc_label: Label = $DescLabel
@@ -42,7 +43,7 @@ func _place(node: Control, rect: Rect2) -> void:
 func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	name_label.text = upgrade.upgradeName
 	desc_label.text = upgrade.upgradeDescription
-	frame.texture = upgrade.upgradeIcon
+	var selected_frame := upgrade.upgradeIcon
 	name_label.label_settings = upgrade.upgradeStyle
 	desc_label.label_settings = upgrade.upgradeStyle
 
@@ -61,4 +62,17 @@ func setup(upgrade: Upgrade, card_scale: float = 1.0) -> void:
 	
 	var rarity := int(upgrade.upgradeRarity)
 	if rarity < rarity_frames.size() and rarity_frames[rarity] != null:
-		frame.texture = rarity_frames[rarity]
+		selected_frame = rarity_frames[rarity]
+	background.texture = selected_frame
+	frame.texture = _trimmed_texture(selected_frame)
+
+
+func _trimmed_texture(texture: Texture) -> Texture:
+	if texture == null:
+		return null
+	var path := texture.resource_path
+	if not path.contains("/card_arts/"):
+		return texture
+	var trimmed_path := path.replace("/card_arts/", "/cards_trimmed/")
+	var trimmed := load(trimmed_path) as Texture2D
+	return trimmed if trimmed != null else texture

@@ -18,7 +18,9 @@ enum PLAYERSTATS {
 	damage_resistance,
 	spell_cooldown_speed,
 	crit_chance,
-	crit_power
+	crit_power,
+	bonus_chain_range,
+	max_dash
 }
 
 enum OPERATORS {

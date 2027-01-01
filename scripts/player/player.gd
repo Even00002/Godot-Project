@@ -13,10 +13,11 @@ var taken_upgrades: Dictionary = {} ## The currently equipped upgrades, by integ
 
 @export_group("Spells")
 @export var projectileBase: PackedScene
-@export var spellList: Array[Projectile]
+@export var spellList: Array[Spell]
 var current_spell = 0
 var bonus_chain_targets: int = 0 ## Upgrades : cibles de rebond en plus.
 var bonus_splash_radius: float = 0.0 ## Upgrades : rayon de zone en plus.
+var bonus_chain_range: float = 0.0 ## Upgrades : portée de rebond électrique en plus.
 
 const AfterImage := preload("res://scripts/effects/after_image.gd")
 const MAX_RESISTANCE := 0.75
@@ -27,6 +28,8 @@ const PARRY_SOUND := preload("res://assets/sound/parry_0.mp3")
 var is_parrying: bool = false
 var parry_reflects: bool = false ## Upgrade : la parade renvoie les projectiles.
 var can_parry: bool = true
+var parry_cooldown_duration: float = 0.0
+var parry_cooldown_left: float = 0.0
 var _rewards: Array = [] ## Récompenses en attente : niveaux et armes.
 var _reward_open: bool = false
 var blocked_upgrade_tags: Array[StringName] = []
@@ -48,7 +51,8 @@ var _movement_stun := 0.0
 var blood_level: int = 0
 var _blood_decals: Array[Sprite2D] = []
 var _ground_blood_decals: Array[Sprite2D] = []
-var push_force := 800
+
+var PUSH_FORCE := 300
 
 const AUTO_AIM_RANGE := 500.0
 var touch_actions: Dictionary = {} ## Boutons tactiles : action -> true si maintenue, false pour un seul appui.
@@ -135,6 +139,7 @@ var can_cast_spell: bool = true
 var can_melee: bool = true
 var can_be_hurt: bool = true
 var is_attacking: bool = false
+var _ragdoll_pusher: Area2D
 
 
 func _ready() -> void:
@@ -152,6 +157,7 @@ func _ready() -> void:
 	current_dash = max_dash
 	dashReloadTimer.wait_time = dash_reload
 	animNode.animation_finished.connect(_on_anim_finished)
+	_create_ragdoll_pusher()
 
 
 func _physics_process(delta: float) -> void:
@@ -191,10 +197,41 @@ func _physics_process(delta: float) -> void:
 			velocity.y = move_toward(velocity.y, 0, movement_speed)
 	
 	move_and_slide()
+	_push_ragdolls()
 	
 	look_at(_aim_point())
 	anims()
 	_inputs(direction)
+
+
+func _create_ragdoll_pusher() -> void:
+	_ragdoll_pusher = Area2D.new()
+	_ragdoll_pusher.name = "RagdollPusher"
+	_ragdoll_pusher.collision_layer = 0
+	_ragdoll_pusher.collision_mask = 2
+	_ragdoll_pusher.monitorable = false
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 42.0
+	shape.shape = circle
+	_ragdoll_pusher.add_child(shape)
+	add_child(_ragdoll_pusher)
+
+
+func _push_ragdolls() -> void:
+	if _ragdoll_pusher == null or velocity.length_squared() < 1.0:
+		return
+	var force := clampf(velocity.length() * 0.025, 4.0, 18.0)
+	var movement_direction := velocity.normalized()
+	for body in _ragdoll_pusher.get_overlapping_bodies():
+		if body is RigidBody2D and body.is_in_group(&"Ragdolls"):
+			var radial := global_position.direction_to(body.global_position)
+			if radial == Vector2.ZERO:
+				radial = movement_direction
+			var tangent := Vector2(-radial.y, radial.x)
+			var push := radial * randf_range(0.85, 1.15)
+			push += tangent * randf_range(-0.9, 0.9)
+			body.apply_central_impulse(push.normalized() * force * randf_range(0.85, 1.15))
 
 
 func _just_pressed(action: StringName) -> bool:
@@ -265,7 +302,7 @@ func _inputs(move_dir: Vector2) -> void:
 	
 	var spell_pressed := _just_pressed("spell_attack")
 	var spell_held: bool = bool(touch_actions.get("spell_attack", false)) or Input.is_action_pressed("spell_attack")
-	var flame_held: bool = perks.has(&"flamethrower") and not spellList.is_empty() and spellList[current_spell].splashRadius > 0.0
+	var flame_held: bool = perks.has(&"flamethrower") and not spellList.is_empty() and spellList[current_spell].spellProjectile.splashRadius > 0.0
 	if (spell_pressed or (flame_held and spell_held)) and can_cast_spell:
 		cast_projectile(spellList[current_spell])
 
@@ -274,7 +311,7 @@ func _update_physics():
 	for idx in get_slide_collision_count():
 		var c = get_slide_collision(idx)
 		if c.get_collider() is RigidBody2D:
-			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
+			c.get_collider().apply_central_impulse(-c.get_normal() * PUSH_FORCE)
 
 
 ## Objet ou marchand à portée le plus proche (null : aucun).
@@ -316,8 +353,12 @@ func _play_weapon_sound(sounds: Array) -> void:
 func parry() -> void:
 	can_parry = false
 	is_parrying = true
+	parry_cooldown_duration = weapon.parryCooldown
+	parry_cooldown_left = weapon.parryCooldown
 	$Visual.modulate = Color(1.0, 0.95, 0.5)
-	get_tree().create_timer(weapon.parryCooldown, false).timeout.connect(func(): can_parry = true)
+	get_tree().create_timer(weapon.parryCooldown, false).timeout.connect(func():
+		can_parry = true
+		parry_cooldown_left = 0.0)
 	await get_tree().create_timer(weapon.parryWindow, false).timeout
 	is_parrying = false
 	$Visual.modulate = Color.WHITE
@@ -553,7 +594,8 @@ func can_reflect() -> bool:
 
 ## Renvoie true si les dégâts ont été subis.
 func damage(amount: int) -> bool:
-	if multiplayer.multiplayer_peer != null and get_multiplayer_authority() != multiplayer.get_unique_id():
+	var multiplayer_api := get_tree().get_multiplayer()
+	if multiplayer_api != null and multiplayer_api.multiplayer_peer != null and get_multiplayer_authority() != multiplayer_api.get_unique_id():
 		_request_player_damage.rpc_id(get_multiplayer_authority(), amount)
 		return false
 	return _apply_damage(amount)
@@ -600,8 +642,12 @@ func select_random_upgrade():
 
 
 # Ranged attack.
-func cast_projectile(spell: Projectile):
-	var cast: Projectile = spell.duplicate() # Les upgrades ne touchent pas au .tres.
+func cast_projectile(spell: Spell):
+	if spell == null or spell.spellProjectile == null:
+		push_error("Cannot cast a spell without a projectile.")
+		return
+	var cast: Projectile = spell.spellProjectile.duplicate() # Les upgrades ne touchent pas au .tres.
+	cast.projectileCost *= spell.spellManaCostMultiplier
 	var is_fire := cast.splashRadius > 0.0
 	var is_lightning := cast.chainTargets > 0
 	var element := Upgrade.SpellTarget.FIRE if is_fire else Upgrade.SpellTarget.LIGHTNING if is_lightning else Upgrade.SpellTarget.ICE
@@ -629,6 +675,7 @@ func cast_projectile(spell: Projectile):
 	if is_lightning:
 		damage_factor *= pow(0.75, perks.get(&"overload", 0))
 		cast.chainDamageFactor = minf(1.0, cast.chainDamageFactor + 0.1 * perks.get(&"conductor", 0))
+		cast.chainRange += bonus_chain_range
 	
 	var is_ice := not is_fire and not is_lightning
 	var crystal := is_ice and perks.has(&"crystal")
@@ -644,7 +691,7 @@ func cast_projectile(spell: Projectile):
 		check_health()
 	else:
 		current_mana -= cast.projectileCost
-	spellCooldown.start(_spell_cooldown_base / maxf(0.2, spell_cooldown_speed))
+	spellCooldown.start(_spell_cooldown_base / maxf(0.2, spell_cooldown_speed * spell.spellCooldownMultiplier))
 	can_cast_spell = false
 	
 	for angle in angles:
@@ -680,16 +727,18 @@ func add_perk(perk: StringName) -> void:
 		thorns += 10
 	elif perk == &"throwing_knives":
 		spellList.clear()
-		spellList.append(load("res://resources/projectiles/throwing_knife.tres"))
+		spellList.append(load("res://resources/spells/throwing_knife.tres"))
 		max_mana = 5.0
 		mana_regen = 1.0
 		current_mana = minf(current_mana, max_mana)
 	elif perk == &"dark_orb":
-		if not spellList.has(load("res://resources/projectiles/dark_orb.tres")):
-			spellList.append(load("res://resources/projectiles/dark_orb.tres"))
+		var dark_orb := load("res://resources/spells/dark_orb.tres") as Spell
+		if dark_orb != null and not spellList.has(dark_orb):
+			spellList.append(dark_orb)
 	elif perk == &"poison_dart":
-		if not spellList.has(load("res://resources/projectiles/poison_dart.tres")):
-			spellList.append(load("res://resources/projectiles/poison_dart.tres"))
+		var poison_dart := load("res://resources/spells/poison_dart.tres") as Spell
+		if poison_dart != null and not spellList.has(poison_dart):
+			spellList.append(poison_dart)
 
 
 var _run_ended: bool = false
@@ -698,10 +747,11 @@ func game_over():
 	if _run_ended:
 		return
 	_run_ended = true
-	if multiplayer.multiplayer_peer != null:
+	var multiplayer_api := get_tree().get_multiplayer()
+	if multiplayer_api != null and multiplayer_api.multiplayer_peer != null:
 		set_physics_process(false)
 		visible = false
-		if multiplayer.get_unique_id() == 1:
+		if multiplayer_api.get_unique_id() == 1:
 			get_parent()._report_player_dead(1)
 		else:
 			get_parent()._report_player_dead.rpc_id(1, get_multiplayer_authority())
@@ -826,6 +876,8 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 			effect.modOperator,
 			effect.modValue
 			)
+		if effect.targetStat == Modifier.PLAYERSTATS.max_dash and effect.modOperator == Modifier.OPERATORS.add:
+			current_dash = mini(max_dash, current_dash + roundi(effect.modValue))
 	current_health = minf(current_health, max_health)
 	current_mana = minf(current_mana, max_mana)
 	if upgrade.projectileTexture != null:
@@ -881,7 +933,7 @@ func buy_trader_item(item: Resource) -> bool:
 			return false
 	elif item is Upgrade:
 		_on_upgrade_chosen(item)
-	elif item is Projectile:
+	elif item is Spell:
 		if item not in spellList:
 			spellList.append(item)
 			print("New Spell: ", item)
@@ -940,7 +992,7 @@ func _trinket_spell(item: Trinket) -> Projectile:
 		Trinket.Effect.COPY_LIGHTNING:
 			source = _find_spell(1)
 		Trinket.Effect.COPY_CURRENT:
-			source = spellList[current_spell] if not spellList.is_empty() else item.projectile
+			source = spellList[current_spell].spellProjectile if not spellList.is_empty() else item.projectile
 	var cast := source.duplicate() if source != null else item.projectile
 	if cast == null:
 		return item.projectile
@@ -996,12 +1048,15 @@ func is_ice_spell(spell: Projectile) -> bool:
 
 func _find_spell(kind: int) -> Projectile:
 	for spell in spellList:
-		if kind == 0 and spell.splashRadius > 0.0:
-			return spell
-		if kind == 1 and spell.chainTargets > 0:
-			return spell
-		if kind == 2 and spell.splashRadius <= 0.0 and spell.chainTargets <= 0:
-			return spell
+		var projectile := spell.spellProjectile
+		if projectile == null:
+			continue
+		if kind == 0 and projectile.splashRadius > 0.0:
+			return projectile
+		if kind == 1 and projectile.chainTargets > 0:
+			return projectile
+		if kind == 2 and projectile.splashRadius <= 0.0 and projectile.chainTargets <= 0:
+			return projectile
 	return item_projectile_fallback(kind)
 
 

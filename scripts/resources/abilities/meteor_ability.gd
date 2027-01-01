@@ -16,12 +16,14 @@ const Meteor := preload("res://scripts/enemies/hazards/meteor.gd")
 
 
 func _execute(boss, _iteration: int, damage_multiplier: float) -> void:
+	handles_shake = true
 	for i in count:
 		var meteor := Meteor.new()
 		meteor.radius = radius
 		meteor.windup = windup
 		meteor.damage = roundi(damage * damage_multiplier)
 		meteor.player = boss.player
+		meteor.impacted.connect(_shake)
 		boss.get_parent().get_parent().add_child(meteor)
 		if targetPlayerEvery > 0 and i % targetPlayerEvery == 0:
 			meteor.global_position = boss.player.global_position

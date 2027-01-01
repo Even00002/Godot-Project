@@ -7,8 +7,11 @@
 radius = 25.0
 
 [node name="Ragdoll" type="RigidBody2D" unique_id=1853869868]
+z_index = -2
 collision_layer = 2
 collision_mask = 2
+linear_damp = 5.0
+angular_damp = 60.0
 script = ExtResource("1_ulfu1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=310003188]
@@ -19,3 +22,5 @@ texture = ExtResource("1_vtapp")
 shape = SubResource("CircleShape2D_jnf0p")
 
 [node name="DespawnTimer" type="Timer" parent="." unique_id=997321750]
+
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]

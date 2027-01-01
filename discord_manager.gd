@@ -37,8 +37,8 @@ func set_preparing() -> void:
 	update_status(_mode_details(), "Preparing for battle")
 
 
-func set_fighting() -> void:
-	update_status(_mode_details(), "Fighting infected hordes")
+func set_fighting(current_wave: int) -> void:
+	update_status(_mode_details(), "Fighting infected hordes - Wave %d" %current_wave)
 
 
 func set_boss(boss_name: String) -> void:

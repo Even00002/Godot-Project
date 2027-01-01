@@ -4,6 +4,8 @@
 ## Réutilise le marqueur au sol : impact quand le cercle est rempli.
 extends "res://scripts/enemies/attack_marker.gd"
 
+signal impacted
+
 var windup: float = 1.0
 var damage: int = 20
 var player
@@ -17,6 +19,7 @@ func _ready() -> void:
 
 
 func _impact() -> void:
+	impacted.emit()
 	if is_instance_valid(player):
 		var body: CollisionShape2D = player.get_node("Collider")
 		if touches(body.global_position, body.shape.radius):

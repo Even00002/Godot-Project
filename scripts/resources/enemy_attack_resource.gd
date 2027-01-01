@@ -22,6 +22,10 @@ extends Resource
 @export var attackDelay: float ## How much time does the enemy have to wait before attacking again.
 @export var attackSoundHit: Array[AudioStream]
 @export var attackSoundMiss: Array[AudioStream]
+@export_group("Screen Shake")
+@export_range(0.0, 30.0, 0.1) var shake_strength: float = 0.0
+@export_range(0.0, 2.0, 0.01) var shake_duration: float = 0.0
+@export var shake_freeze: bool = false
 
 @export_group("Trail")
 @export_flags("Part 1", "Part 2", "Part 3", "Part 4", "Part 5", "Part 6") var trailParts: int = 0 ## Boss parts that leave a trail.

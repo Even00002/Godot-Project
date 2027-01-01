@@ -4,6 +4,7 @@
 extends Area2D
 
 @onready var projSprite = $Sprite
+@onready var _light: PointLight2D = $Light
 
 
 @export var Spell: Projectile # The projectile resource.
@@ -49,6 +50,9 @@ var player_knockback := 0.0
 
 
 func _ready() -> void:
+	_light.texture = preload("res://assets/textures/utils/light.png")
+	_light.energy = 0.45
+	_light.texture_scale = 0.35
 	if Spell.trailEnable:
 		add_trail(Spell.trailParticles.instantiate())
 	
@@ -84,6 +88,9 @@ func _process(delta: float) -> void:
 
 
 func proj_impact():
+	if Spell.splashRadius >= 90.0:
+		Cinematic.shake(7.0, 0.28)
+		Cinematic.freeze_frame()
 	if Spell.projectileEffect != null:
 		var impact = Spell.projectileEffect.instantiate()
 		get_parent().add_child(impact)

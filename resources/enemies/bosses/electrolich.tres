@@ -24,12 +24,18 @@
 [ext_resource type="Script" uid="uid://dft77ir6rm8hk" path="res://scripts/resources/abilities/summon_ability.gd" id="15_gq7g0"]
 [ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="20_46ugc"]
 [ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="21_i1f7p"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="ragdoll_bones"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="ragdoll_brain"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="ragdoll_guts"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="ragdoll_meat"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="ragdoll_scene"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="ragdoll_script"]
 [ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="weapon_rare"]
 
 [sub_resource type="Resource" id="Resource_4heuk"]
 script = ExtResource("4_xevw5")
 beamCount = 1
-color = Color(0.7000003, 0, 1, 1)
+color = Color(8.157798, 0, 11.391435, 1)
 castSound = ExtResource("5_gsx4r")
 metadata/_custom_type_script = "uid://dda0m7qu7fka"
 
@@ -60,6 +66,8 @@ metadata/_custom_type_script = "uid://bx3uaxjf4tdrh"
 [sub_resource type="Resource" id="Resource_rvo7g"]
 script = ExtResource("2_ldlfw")
 attackDelay = 0.3
+shake_strength = 0.2
+shake_duration = 0.1
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_uq4kr")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -130,4 +138,8 @@ enemySpeed = 50
 enemyAttack = SubResource("Resource_d837k")
 enemySprite = ExtResource("4_6gv0i")
 enemyCollider = SubResource("CircleShape2D_3uc6t")
+has_ragdoll = true
+ragdollScene = ExtResource("ragdoll_scene")
+ragdollList = Array[ExtResource("ragdoll_script")]([ExtResource("ragdoll_bones"), ExtResource("ragdoll_brain"), ExtResource("ragdoll_guts"), ExtResource("ragdoll_meat")])
+ragdollDespawnTime = 15
 metadata/_custom_type_script = "uid://b5quhpc2k2e31"

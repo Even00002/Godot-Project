@@ -1,6 +1,11 @@
-﻿[gd_scene format=3 uid="uid://rvxghscmaqm2"]
+[gd_scene format=3 uid="uid://bhderomn67j54"]
 
 [ext_resource type="Script" uid="uid://bcyi8sjbjdfka" path="res://scripts/ui/upgrade_card.gd" id="1_jq2e7"]
+[ext_resource type="Texture2D" uid="uid://c1fssr8bmfen1" path="res://assets/textures/ui/card_arts/common_card.png" id="2_40ijt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_40ijt"]
+font_size = 1
+font_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeCard" type="Button" unique_id=795727569]
 custom_minimum_size = Vector2(220, 340)
@@ -12,6 +17,19 @@ offset_bottom = 170.0
 flat = true
 script = ExtResource("1_jq2e7")
 
+[node name="Background" type="TextureRect" parent="." unique_id=392223830]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_40ijt")
+expand_mode = 3
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
 [node name="Frame" type="TextureRect" parent="." unique_id=650676620]
 layout_mode = 1
 anchors_preset = 15
@@ -19,7 +37,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
+expand_mode = 3
+stretch_mode = 6
 
 [node name="Icon" type="TextureRect" parent="." unique_id=1570395997]
 layout_mode = 1
@@ -48,8 +67,12 @@ anchor_left = 0.09
 anchor_top = 0.5
 anchor_right = 0.91
 anchor_bottom = 0.94
+offset_left = 7.199997
+offset_right = -11.200012
+offset_bottom = -25.600006
+label_settings = SubResource("LabelSettings_40ijt")
 horizontal_alignment = 1
 autowrap_mode = 2
 text_overrun_behavior = 2
 resize_font_to_fit = true
-
+minimum_font_size = 1

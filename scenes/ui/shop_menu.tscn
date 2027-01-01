@@ -16,7 +16,7 @@
 [ext_resource type="Resource" path="res://resources/npcs/inquisitor.tres" id="npc_inquisitor"]
 [ext_resource type="Resource" path="res://resources/npcs/shop_keeper.tres" id="npc_keeper"]
 [ext_resource type="Resource" path="res://resources/npcs/wandering_mage.tres" id="npc_mage"]
-[ext_resource type="Resource" path="res://resources/npcs/merchant.tres" id="npc_merchant"]
+[ext_resource type="Resource" uid="uid://dhhtyqsdwjx4r" path="res://resources/npcs/merchant.tres" id="npc_merchant"]
 [ext_resource type="PackedScene" uid="uid://co7dhhhjniop4" path="res://scenes/shop/npc.tscn" id="npc_scene"]
 [ext_resource type="PackedScene" uid="uid://p5o7pxsbgcap" path="res://scenes/player/player_char.tscn" id="player_scene"]
 [ext_resource type="PackedScene" uid="uid://c6vs11dangunh" path="res://scenes/shop/training_room.tscn" id="training_scene"]
@@ -218,6 +218,10 @@ size = Vector2(90, 55)
 [sub_resource type="RectangleShape2D" id="DiceShape"]
 size = Vector2(120, 70)
 
+[sub_resource type="Environment" id="Environment_j586t"]
+background_mode = 3
+glow_enabled = true
+
 [node name="ShopWorld" type="Node2D" unique_id=1962574241]
 script = ExtResource("1")
 
@@ -395,3 +399,6 @@ horizontal_alignment = 1
 [node name="TrainingRoom" parent="." unique_id=928257981 instance=ExtResource("training_scene")]
 z_index = -1
 position = Vector2(-1152, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=938337458]
+environment = SubResource("Environment_j586t")

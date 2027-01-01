@@ -190,7 +190,7 @@ func _update_adaptive_volumes() -> void:
 		_mute_adaptive()
 		return
 	var visible := _visible_enemy_count()
-	var normal_weight := clampf((float(visible) - 1.0) / maxf(1.0, float(SLOT_RESOURCE.intenseEnemyThreshold - 1) * SLOT_RESOURCE.normalBlendRange), 0.0, 1.0)
+	var normal_weight := 1.0 if visible >= 1 else 0.0
 	var intense_weight := clampf((float(visible) - float(SLOT_RESOURCE.intenseEnemyThreshold)) / maxf(1.0, float(SLOT_RESOURCE.intenseEnemyThreshold)), 0.0, 1.0)
 	var calm_weight := 1.0 - normal_weight
 	var normal_volume := normal_weight * (1.0 - intense_weight)

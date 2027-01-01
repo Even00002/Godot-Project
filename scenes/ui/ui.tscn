@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://ci1ql88jig1ol" path="res://assets/textures/ui/HP_Over.png" id="6_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://bg1fogq8e0n10" path="res://assets/textures/ui/ManaProgress.png" id="8_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://cv5grghtieo63" path="res://assets/textures/ui/Mana_Over.png" id="8_uegxj"]
+[ext_resource type="Texture2D" uid="uid://clekhxwbspxww" path="res://assets/textures/ui/buttons/dash_under.png" id="10_y220t"]
+[ext_resource type="Texture2D" uid="uid://cys2av0riu8wg" path="res://assets/textures/ui/buttons/dash_progress.png" id="11_4kltc"]
+[ext_resource type="Texture2D" uid="uid://rjmpwsi0uglf" path="res://assets/textures/ui/parry_empty.png" id="12_parry_empty"]
+[ext_resource type="Texture2D" uid="uid://c7oso4mqhmb5c" path="res://assets/textures/ui/parry_progress.png" id="13_parry_progress"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spell_frame.tscn" id="14_spell_frame"]
 
 [node name="UI" type="Control" unique_id=76501718]
 layout_mode = 3
@@ -62,7 +67,7 @@ texture_progress = ExtResource("8_jcn1r")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 50.0
+offset_bottom = 93.0
 grow_horizontal = 2
 alignment = 1
 
@@ -71,3 +76,58 @@ layout_mode = 2
 
 [node name="EnemiesLabel" type="Label" parent="Header" unique_id=1102942916]
 layout_mode = 2
+
+[node name="DashCounter" type="HBoxContainer" parent="Header" unique_id=911394064]
+layout_mode = 2
+theme_override_constants/separation = -4
+alignment = 2
+
+[node name="Dash" type="TextureProgressBar" parent="Header/DashCounter" unique_id=586244645]
+custom_maximum_size = Vector2(96, 96)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-48, -48)
+offset_transform_scale = Vector2(0.16, 0.16)
+max_value = 1.0
+texture_under = ExtResource("10_y220t")
+texture_progress = ExtResource("11_4kltc")
+
+[node name="Dash2" type="TextureProgressBar" parent="Header/DashCounter" unique_id=1039266731]
+custom_maximum_size = Vector2(96, 96)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-48, -48)
+offset_transform_scale = Vector2(0.16, 0.16)
+max_value = 1.0
+texture_under = ExtResource("10_y220t")
+texture_progress = ExtResource("11_4kltc")
+
+[node name="SideContainer" type="VBoxContainer" parent="." unique_id=1392503188]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -403.0
+offset_top = -70.0
+offset_right = 317.0
+offset_bottom = 70.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.2, 0.2)
+
+[node name="ParryBar" type="TextureProgressBar" parent="SideContainer" unique_id=551830011]
+layout_mode = 2
+offset_transform_enabled = true
+max_value = 1.0
+fill_mode = 2
+texture_under = ExtResource("12_parry_empty")
+texture_progress = ExtResource("13_parry_progress")
+
+[node name="SpellFrame" parent="SideContainer" unique_id=711602080 instance=ExtResource("14_spell_frame")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(5, 5)

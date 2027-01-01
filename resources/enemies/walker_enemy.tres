@@ -5,6 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_53j4u"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="1_xlcvy"]
 [ext_resource type="Texture2D" uid="uid://bw1juevxh8ejj" path="res://assets/textures/enemies/Assets_finale_Zombie_basic.png" id="2_60ncm"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="5_2bwp4"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="6_20rqg"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="7_l6v8a"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="8_p3njy"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="9_dgghu"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="10_20rqg"]
 
 [sub_resource type="Resource" id="Resource_eb6dy"]
 script = ExtResource("1_2lwnq")
@@ -26,4 +32,8 @@ enemySpeed = 100
 enemyAttack = SubResource("Resource_eb6dy")
 enemySprite = ExtResource("2_60ncm")
 enemyCollider = SubResource("CircleShape2D_xhqnf")
+has_ragdoll = true
+ragdollScene = ExtResource("10_20rqg")
+ragdollList = Array[ExtResource("5_2bwp4")]([ExtResource("6_20rqg"), ExtResource("7_l6v8a"), ExtResource("8_p3njy"), ExtResource("9_dgghu")])
+ragdollDespawnTime = 5
 metadata/_custom_type_script = "uid://d2gxtpa8eyxcw"

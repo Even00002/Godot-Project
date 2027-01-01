@@ -8,4 +8,4 @@ script = ExtResource("1_58bly")
 merchantName = "Arcanist"
 merchantTexture = ExtResource("1_twbdu")
 weight = 0.0
-offerFolders = Array[String](["res://resources/upgrades/spell_upgrades/", "res://resources/upgrades/perks/", "res://resources/projectiles/"])
+offerFolders = Array[String](["res://resources/upgrades/spell_upgrades/", "res://resources/upgrades/perks/", "res://resources/spells/"])

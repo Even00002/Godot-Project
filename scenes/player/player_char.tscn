@@ -4,12 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://xs842wdk5c18" path="res://assets/textures/player/player_hand.png" id="2_0v0fi"]
 [ext_resource type="PackedScene" uid="uid://bnuw763uy1b5k" path="res://scenes/ui/game_over.tscn" id="2_3viir"]
 [ext_resource type="PackedScene" uid="uid://b2rf3w40qml8r" path="res://scenes/projectiles/projectile_scene.tscn" id="2_nio48"]
-[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="2_xh0c1"]
-[ext_resource type="Resource" uid="uid://bajbx8qdvj6ph" path="res://resources/projectiles/fireball.tres" id="4_xao2d"]
-[ext_resource type="Resource" uid="uid://c5rvrk1vrtl7i" path="res://resources/projectiles/lightning_bolt.tres" id="5_5epw5"]
-[ext_resource type="Resource" uid="uid://b0gq2gdkcdw64" path="res://resources/projectiles/iceball.tres" id="6_isiq3"]
+[ext_resource type="Script" path="res://scripts/resources/spell_resource.gd" id="2_xh0c1"]
+[ext_resource type="Resource" path="res://resources/spells/fireball.tres" id="4_xao2d"]
+[ext_resource type="Resource" path="res://resources/spells/lightning_bolt.tres" id="5_5epw5"]
+[ext_resource type="Resource" path="res://resources/spells/iceball.tres" id="6_isiq3"]
 [ext_resource type="Resource" uid="uid://bjm42sqjgota8" path="res://resources/weapons/fists_weapon.tres" id="7_whu1r"]
 [ext_resource type="Texture2D" uid="uid://818ao7yshj36" path="res://assets/textures/player/skin.png" id="11_pblm4"]
+[ext_resource type="Texture2D" path="res://assets/textures/utils/light.png" id="12_light"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhqnf"]
 radius = 23.0
@@ -280,7 +281,7 @@ _data = {
 
 [node name="PlayerChar" type="CharacterBody2D" unique_id=1648677920 groups=["Player"]]
 collision_layer = 7
-collision_mask = 7
+collision_mask = 5
 script = ExtResource("1_5j26u")
 gameover_scene = ExtResource("2_3viir")
 projectileBase = ExtResource("2_nio48")
@@ -291,6 +292,12 @@ dash_speed = 600.0
 mana_regen = 2.0
 weapon = ExtResource("7_whu1r")
 hand_sprite = ExtResource("2_0v0fi")
+
+[node name="Lantern" type="PointLight2D" parent="." unique_id=701110069]
+enabled = false
+texture = ExtResource("12_light")
+texture_scale = 1.5
+energy = 1.2
 
 [node name="Visual" type="Node2D" parent="." unique_id=602736813]
 position = Vector2(0, 1)

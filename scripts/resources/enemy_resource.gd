@@ -15,6 +15,7 @@ enum AI_types {
 @export var enemyCoinMin: int ## The min amount of coins dropped by the enemy.
 @export var enemyCoinMax: int ## The max amount of coins dropped by the enemy.
 @export_range(0.0, 100.0, 0.1) var spawnWeight: float = 1.0 ## Relative chance when selecting this enemy from a pool.
+@export var event_id: StringName = &"" ## Empty means available all year.
 
 @export_category("Stats") ## The gameplay properties of the enemy.
 @export var enemyHealth: int = 50 ## The amount of health the enemy has.

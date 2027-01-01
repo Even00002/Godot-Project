@@ -2,18 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_bkmew"]
 [ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_lgtcw"]
-[ext_resource type="Texture2D" uid="uid://2ioqloky8h6r" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_body.png" id="2_exx4b"]
 [ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="2_wrpuo"]
 [ext_resource type="AudioStream" uid="uid://bmf2ganrj5ewm" path="res://assets/sound/punch-heavy_0.mp3" id="2_x17p6"]
-[ext_resource type="Texture2D" uid="uid://c3a7apr83b18u" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_arms.png" id="3_exx4b"]
 [ext_resource type="AudioStream" uid="uid://d2ht8gijqrkmj" path="res://assets/sound/punch-heavy_1.mp3" id="3_lmu0d"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_nlxbk"]
 [ext_resource type="AudioStream" uid="uid://c5yv2kovin4k8" path="res://assets/sound/punch-heavy_2.mp3" id="4_cp3en"]
 [ext_resource type="AudioStream" uid="uid://di0kydyejchjm" path="res://assets/sound/punch-heavy_3.mp3" id="5_xmsor"]
 [ext_resource type="AudioStream" uid="uid://bokixa2g5bp7t" path="res://assets/sound/swing_0.mp3" id="6_cp3en"]
 [ext_resource type="AudioStream" uid="uid://dnsvtf3jtwooh" path="res://assets/sound/swing_1.mp3" id="7_xmsor"]
+[ext_resource type="Texture2D" uid="uid://0j1f1mogr2hp" path="res://assets/textures/enemies/Minibosses/brute_body.png" id="11_gr50x"]
+[ext_resource type="Texture2D" uid="uid://bxrcg1ruabfco" path="res://assets/textures/enemies/Minibosses/brute_arms.png" id="12_gr50x"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="13_gr50x"]
 [ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="15_nlxbk"]
 [ext_resource type="Resource" uid="uid://bvjmwh2glwgvo" path="res://resources/enemies/attacks/lunge.tres" id="ab_lunge"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="ragdoll_bones"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="ragdoll_brain"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="ragdoll_guts"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="ragdoll_meat"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="ragdoll_scene"]
 
 [sub_resource type="Resource" id="Resource_exx4b"]
 script = ExtResource("1_bkmew")
@@ -52,10 +58,9 @@ radius = 35.0
 script = ExtResource("2_wrpuo")
 bossName = "Brute"
 isSubBoss = true
-visualScale = 0.7
 bossPattern = Array[ExtResource("1_bkmew")]([SubResource("Resource_exx4b"), SubResource("Resource_5ki8n"), ExtResource("ab_lunge")])
 patternAnims = Array[String](["attack_superfatty_0", "attack_superfatty_2", "attack_superfatty_2"])
-parts = Array[Texture]([ExtResource("3_exx4b"), ExtResource("3_exx4b")])
+parts = Array[Texture]([ExtResource("12_gr50x"), ExtResource("12_gr50x")])
 parts_pos = Array[Vector2]([Vector2(-330, -89.999985), Vector2(360, -100.000015)])
 enemyName = "Brute"
 enemyTier = 4
@@ -65,6 +70,10 @@ enemyCoinMax = 8
 enemyHealth = 160
 enemySpeed = 50
 enemyAttack = SubResource("Resource_d837k")
-enemySprite = ExtResource("2_exx4b")
+enemySprite = ExtResource("11_gr50x")
 enemyCollider = SubResource("CircleShape2D_3uc6t")
+has_ragdoll = true
+ragdollScene = ExtResource("ragdoll_scene")
+ragdollList = Array[ExtResource("13_gr50x")]([ExtResource("ragdoll_bones"), ExtResource("ragdoll_brain"), ExtResource("ragdoll_guts"), ExtResource("ragdoll_meat")])
+ragdollDespawnTime = 15
 metadata/_custom_type_script = "uid://b5quhpc2k2e31"

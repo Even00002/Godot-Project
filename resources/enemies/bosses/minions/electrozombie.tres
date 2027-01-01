@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="1_eyn2l"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_3dc7p"]
 [ext_resource type="Texture2D" uid="uid://bl0yp3tj4jsy7" path="res://assets/textures/enemies/minions/electrozombie_placeholder.png" id="3_3dc7p"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="5_q1scp"]
 
 [sub_resource type="Resource" id="Resource_eyn2l"]
 script = ExtResource("2_3dc7p")

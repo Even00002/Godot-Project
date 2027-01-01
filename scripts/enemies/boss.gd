@@ -8,6 +8,7 @@ const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
 const CHASE_TIME := 3.0 ## Poursuite avant de pouvoir relancer la même attaque.
 const BOSS_SCENE := preload("res://scenes/enemies/boss.tscn")
 const PHASE_LIGHT := preload("res://assets/textures/utils/light.png")
+const EMPTY_PART := preload("res://assets/textures/utils/empty.png")
 
 
 @onready var sprite = $Visual/Sprite
@@ -224,6 +225,7 @@ func attack():
 			anim.play(anim_name)
 		if c_attack.attackRanged:
 			shoot(c_attack.rangedProjectile, global_rotation, c_attack)
+			_shake(c_attack)
 	_cooldowns[used] = c_attack.cooldown # Compté à partir de la fin de l'attaque.
 	if c_attack.followUp >= 0 and c_attack.followUp < bossRes.bossPattern.size():
 		_forced = c_attack.followUp
@@ -256,10 +258,14 @@ func _cast_abilities(c_attack: EnemyAttack, anim_name: String) -> void:
 	for ability in c_attack.abilities:
 		if ability == null:
 			continue
+		var ability_instance := ability.duplicate(true)
+		ability_instance.shake_strength = c_attack.shake_strength
+		ability_instance.shake_duration = c_attack.shake_duration
+		ability_instance.shake_freeze = c_attack.shake_freeze
 		if ability.waitForEnd:
-			await ability.cast(self, c_attack.damageMultiplier)
+			await ability_instance.cast(self, c_attack.damageMultiplier)
 		else:
-			ability.cast(self, c_attack.damageMultiplier)
+			ability_instance.cast(self, c_attack.damageMultiplier)
 	_casting = false
 
 
@@ -316,6 +322,7 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	_play_random(c_attack.attackSoundMiss)
 	
 	await get_tree().create_timer(hit_delay, false).timeout
+	_shake(c_attack)
 	var body: CollisionShape2D = player.get_node("Collider")
 	if marker.touches(body.global_position, body.shape.radius):
 		if player.damage(c_attack.meleeDamage):
@@ -334,6 +341,14 @@ func _tint(color: Color) -> void:
 	parts.modulate = color
 
 
+func _shake(attack: EnemyAttack) -> void:
+	if attack.shake_strength <= 0.0 or attack.shake_duration <= 0.0:
+		return
+	Cinematic.shake(attack.shake_strength, attack.shake_duration)
+	if attack.shake_freeze:
+		Cinematic.freeze_frame()
+
+
 func _play_random(sounds: Array) -> void:
 	if sounds.is_empty():
 		return
@@ -344,8 +359,15 @@ func _play_random(sounds: Array) -> void:
 func reload_sprite():
 	sprite.set_texture(bossRes.enemySprite)
 	var sprite_parts = parts.get_children()
-	for idx in len(bossRes.parts):
-		sprite_parts[idx].set_texture(bossRes.parts[idx])
+	for idx in sprite_parts.size():
+		var texture: Texture = EMPTY_PART
+		if idx < bossRes.parts.size() and bossRes.parts[idx] != null:
+			texture = bossRes.parts[idx]
+		sprite_parts[idx].set_texture(texture)
+		var position := Vector2.ZERO
+		if texture != EMPTY_PART and idx < bossRes.parts_pos.size():
+			position = bossRes.parts_pos[idx]
+		sprite_parts[idx].position = position
 
 
 func show_damage(amount, critical = false):
@@ -440,17 +462,21 @@ func die():
 	QuestManager.record_enemy_kill(bossRes.enemyName)
 	killer.add_xp(bossRes.enemyXp)
 	if bossRes.has_ragdoll:
-		create_ragdoll()
+		create_ragdoll(bossRes)
 	killer.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
 	if not bossRes.isSubBoss:
 		killer.boss_reward(bossRes, global_position)
 	queue_free()
 
-func create_ragdoll():
-	var ragdoll = bossRes.ragdollScene.instantiate()
-	get_parent().get_parent().add_child(ragdoll)
-	ragdoll.despawnTimer.set_wait_time(bossRes.ragdollDespawnTime)
-	ragdoll.global_position = global_position
+func create_ragdoll(ress):
+	for corpse in ress.ragdollList: #randi_range((ress.ragdollAmount - ress.ragdollAmountVariation), (ress.ragdollAmount + ress.ragdollAmountVariation)):
+		for i in randi_range((corpse.ragdollAmount - corpse.ragdollAmountVariation), (corpse.ragdollAmount + corpse.ragdollAmountVariation)):
+			var ragdoll = ress.ragdollScene.instantiate()
+			ragdoll.currentRagdoll = corpse
+			get_parent().get_parent().add_child(ragdoll)
+			ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
+			ragdoll.global_position = global_position
+			ragdoll.rotation = randi_range(-180, 180)
 
 func _spawn_phase2() -> void:
 	_phase2_spawned = true

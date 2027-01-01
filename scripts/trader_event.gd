@@ -8,8 +8,6 @@ signal finished
 
 @export var trader_pool_folder: String = "res://resources/traders/"
 
-const OFFER_SCENE := preload("res://scenes/ui/trader_offer.tscn")
-
 @onready var sprite = $Sprite
 
 var player: Variant
@@ -123,7 +121,7 @@ func _open_shop() -> void:
 		column.add_child(line)
 	for i in _offers.size():
 		var item := _offers[i]
-		var button := OFFER_SCENE.instantiate() as Button
+		var button := TextTextureButton.new()
 		button.text = "%s — %d coins" % [_item_name(item), _prices[i]]
 		if i < _shop_items.size() and not _shop_items[i].lines.is_empty():
 			button.mouse_entered.connect(_show_offer_line.bind(_shop_items[i].lines.pick_random()))

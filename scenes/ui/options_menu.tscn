@@ -68,6 +68,10 @@ texture_click_mask = ExtResource("4_snsgv")
 layout_mode = 2
 text = "TOUCH CONTROLS"
 
+[node name="ScreenShake" type="CheckButton" parent="Center/VBox" unique_id=918270304]
+layout_mode = 2
+text = "SCREEN SHAKE"
+
 [node name="Music" type="CheckButton" parent="Center/VBox" unique_id=133882879]
 layout_mode = 2
 text = "MUSIC"

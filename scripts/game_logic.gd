@@ -35,6 +35,7 @@ const GameOverScene := preload("res://scenes/ui/game_over.tscn")
 @onready var level_manager = $Level
 @onready var wave_delay = $WaveDelay
 @onready var event_sound = $GameSound
+@onready var day_night = $DayNight
 
 var spawner
 var _trader_pending: bool = false
@@ -64,6 +65,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_update_name_labels()
+	_update_day_night()
 	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() != 1:
 		return
 	spawner.progress += randi_range(5,25)
@@ -155,7 +157,7 @@ func _apply_mode_to_player(player: Node) -> void:
 
 
 func _setup_multiplayer_players() -> void:
-	if multiplayer.multiplayer_peer == null:
+	if multiplayer.multiplayer_peer == null or multiplayer.multiplayer_peer is OfflineMultiplayerPeer or LANNetwork.peer_names.is_empty():
 		return
 	var existing := get_node_or_null("PlayerChar")
 	if existing != null:
@@ -222,7 +224,7 @@ func load_wave() -> bool:
 				var type: Enemy = mob.enemyType
 				if (gamemode.randomFromPool or type == null) and not gamemode.enemyPool.is_empty():
 					type = _weighted_pick(gamemode.enemyPool)
-				if type != null:
+				if type != null and _enemy_available(type):
 					current_wave.append(_make_enemy(type, number))
 		wave_id = wave_data.waveID
 	
@@ -239,15 +241,46 @@ func load_wave() -> bool:
 	if boss_wave and not current_wave.is_empty():
 		DiscordManager.set_boss(current_wave[0].enemyName)
 	else:
-		DiscordManager.set_fighting()
+		DiscordManager.set_fighting(current_wave_idx)
 	QuestManager.record_custom(&"enemyAmountMultiplier", gamemode.enemyAmountMultiplier)
 	QuestManager.record_wave_survived(number)
 	_sync_wave_state.rpc(current_wave_idx)
 	return true
 
 
+func _update_day_night() -> void:
+	var wave := current_wave_idx
+	var phase := &"night"
+	var color := Color(0.12, 0.16, 0.28)
+	if wave <= 1:
+		phase = &"morning"
+		color = Color(1.0, 0.9, 0.75)
+	elif wave <= 4:
+		phase = &"day"
+		color = Color.WHITE
+	elif wave <= 5:
+		phase = &"evening"
+		color = Color(0.7, 0.55, 0.45)
+	elif wave == 6:
+		phase = &"night"
+	else:
+		var cycle := (wave - 7) % 5
+		if cycle <= 2:
+			phase = &"day"
+			color = Color.WHITE
+		elif cycle == 3:
+			phase = &"evening"
+			color = Color(0.7, 0.55, 0.45)
+		else:
+			phase = &"night"
+	day_night.color = color
+	var lantern := player_node.get_node_or_null("Lantern") as PointLight2D
+	if lantern != null:
+		lantern.enabled = phase == &"night"
+
+
 func _build_endless_wave(number: int) -> void:
-	var pool := gamemode.endless_enemyPool
+	var pool := gamemode.endless_enemyPool.filter(func(e: Enemy): return _enemy_available(e))
 	if pool.is_empty():
 		push_error("endless_enemyPool est vide.")
 		return
@@ -311,7 +344,10 @@ func _add_boss(number: int) -> bool:
 	#var boss := _make_enemy(_weighted_pick(pool), number)
 	if pool.is_empty():
 		return false
-	var boss := _make_enemy(_weighted_pick(pool), number)
+	var source: Enemy = _weighted_pick(pool)
+	if source == null:
+		return false
+	var boss := _make_enemy(source, number)
 	#if gamemode.endless_bossPool.is_empty():
 	#	boss.enemyHealth = roundi(boss.enemyHealth * BOSS_HEALTH)
 	#	boss.enemyAttack.meleeDamage = roundi(boss.enemyAttack.meleeDamage * BOSS_DAMAGE)
@@ -330,6 +366,8 @@ func _add_sub_bosses(number: int) -> void:
 		if randf() >= gamemode.miniBossChance:
 			break
 		var source: Enemy = _weighted_pick(gamemode.miniBossPool)
+		if source == null:
+			continue
 		if not source is Boss:
 			continue
 		var sub_boss := _make_enemy(source, number)
@@ -407,17 +445,22 @@ func _on_wave_delay_timeout() -> void:
 
 func _weighted_pick(items: Array) -> Variant:
 	var total := 0.0
-	for item in items:
+	var available := items.filter(func(item): return not item is Enemy or _enemy_available(item))
+	for item in available:
 		var weight := float(item.get("spawnWeight")) if item.get("spawnWeight") != null else 1.0
 		total += maxf(0.0, weight)
 	if total <= 0.0:
-		return items.pick_random() if not items.is_empty() else null
+		return available.pick_random() if not available.is_empty() else null
 	var roll := randf() * total
-	for item in items:
+	for item in available:
 		roll -= maxf(0.0, float(item.get("spawnWeight")) if item.get("spawnWeight") != null else 1.0)
 		if roll <= 0.0:
 			return item
-	return items.back()
+	return available.back()
+
+
+func _enemy_available(enemy: Enemy) -> bool:
+	return enemy == null or enemy.event_id.is_empty() or SystemDate.is_event_active(enemy.event_id)
 
 
 func _should_spawn_trader() -> bool:

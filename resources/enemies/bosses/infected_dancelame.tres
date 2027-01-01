@@ -17,6 +17,12 @@
 [ext_resource type="AudioStream" uid="uid://b2y7k0p5jgv4" path="res://assets/sound/spear_1.mp3" id="10_qwynd"]
 [ext_resource type="Script" uid="uid://bcuubyduj6lsk" path="res://scripts/resources/abilities/lunge_ability.gd" id="10_soo7a"]
 [ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="11_0xg7p"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="ragdoll_bones"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="ragdoll_brain"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="ragdoll_guts"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="ragdoll_meat"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="ragdoll_scene"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="ragdoll_script"]
 
 [sub_resource type="Resource" id="Resource_qhm0s"]
 script = ExtResource("2_vqhkn")
@@ -87,4 +93,8 @@ enemySpeed = 125
 enemyAttack = SubResource("Resource_7vnl5")
 enemySprite = ExtResource("3_3lyth")
 enemyCollider = SubResource("CircleShape2D_fd67e")
+has_ragdoll = true
+ragdollScene = ExtResource("ragdoll_scene")
+ragdollList = Array[ExtResource("ragdoll_script")]([ExtResource("ragdoll_bones"), ExtResource("ragdoll_brain"), ExtResource("ragdoll_guts"), ExtResource("ragdoll_meat")])
+ragdollDespawnTime = 15
 metadata/_custom_type_script = "uid://b5quhpc2k2e31"

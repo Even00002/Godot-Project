@@ -4,11 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_7xx8h"]
 [ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="1_l3848"]
 [ext_resource type="Texture2D" uid="uid://b3cr70nvjwrgw" path="res://assets/textures/enemies/Minibosses/shielder_body.png" id="2_3bfwb"]
-[ext_resource type="Texture2D" uid="uid://c3a7apr83b18u" path="res://assets/textures/enemies/Bosses/Superfatty/superfatty_arms.png" id="3"]
 [ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="3_ic2s6"]
 [ext_resource type="AudioStream" uid="uid://bdrcerqntde2l" path="res://assets/sound/ground-impact_0.mp3" id="4_p5upt"]
 [ext_resource type="Script" uid="uid://bcuubyduj6lsk" path="res://scripts/resources/abilities/lunge_ability.gd" id="5_54ohb"]
 [ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="5_rjh6j"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="7_54ohb"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="8_ce3w7"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="ragdoll_bones"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="ragdoll_brain"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="ragdoll_guts"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="ragdoll_meat"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="ragdoll_scene"]
 
 [sub_resource type="Resource" id="Resource_p5upt"]
 script = ExtResource("5_54ohb")
@@ -38,14 +44,18 @@ isPaladin = true
 shieldResistance = 0.95
 bossPattern = Array[ExtResource("1_l3848")]([SubResource("Resource_ic2s6")])
 patternAnims = Array[String]([""])
-parts = Array[Texture]([ExtResource("3"), ExtResource("3")])
-parts_pos = Array[Vector2]([Vector2(-330, -90), Vector2(360, -100)])
+parts = Array[Texture]([ExtResource("7_54ohb"), ExtResource("7_54ohb")])
+parts_pos = Array[Vector2]([Vector2(0, 0), Vector2(0, 0)])
 enemyName = "Paladin"
 enemyTier = 5
 enemyXp = 15
 enemyCoinMin = 2
 enemyCoinMax = 5
 enemySpeed = 45
-reaction_time = 0.8500000000000001
+reaction_time = 0.85
 enemyAttack = SubResource("Resource_6cbtt")
 enemySprite = ExtResource("2_3bfwb")
+has_ragdoll = true
+ragdollScene = ExtResource("ragdoll_scene")
+ragdollList = Array[ExtResource("8_ce3w7")]([ExtResource("ragdoll_bones"), ExtResource("ragdoll_brain"), ExtResource("ragdoll_guts"), ExtResource("ragdoll_meat")])
+ragdollDespawnTime = 15

@@ -255,9 +255,12 @@ func create_ragdoll(ress):
 	for corpse in ress.ragdollList: #randi_range((ress.ragdollAmount - ress.ragdollAmountVariation), (ress.ragdollAmount + ress.ragdollAmountVariation)):
 		for i in randi_range((corpse.ragdollAmount - corpse.ragdollAmountVariation), (corpse.ragdollAmount + corpse.ragdollAmountVariation)):
 			var ragdoll = ress.ragdollScene.instantiate()
+			ragdoll.currentRagdoll = corpse
 			get_parent().get_parent().add_child(ragdoll)
-			ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
+			ragdoll.delay_despawn = ress.ragdollDespawnTime
+			#ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
 			ragdoll.global_position = global_position
+			ragdoll.rotation = randi_range(-180, 180)
 
 func _on_attack_speed_timeout() -> void:
 	can_attack = true

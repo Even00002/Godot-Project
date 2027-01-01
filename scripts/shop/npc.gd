@@ -23,7 +23,10 @@ func interact() -> void:
 		get_tree().current_scene.add_child(menu)
 		menu.open(npc_resource.quest_faction)
 		return
-	if dialogue_pool == null or dialogue_pool.dialogues.is_empty():
+	if dialogue_pool == null:
 		return
-	var dialogue: Dialogue = dialogue_pool.dialogues.pick_random()
+	var active_dialogues := dialogue_pool.get_active_dialogues()
+	if active_dialogues.is_empty():
+		return
+	var dialogue: Dialogue = active_dialogues.pick_random()
 	DialogueManager.show_dialogue(dialogue, npc_name, npc_resource.dialogueSprite if npc_resource != null else null)

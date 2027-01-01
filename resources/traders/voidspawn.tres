@@ -8,4 +8,4 @@ script = ExtResource("1_djyb1")
 merchantName = "VoidSpawn"
 merchantTexture = ExtResource("1_sc3sp")
 weight = 0.05
-offerFolders = Array[String](["res://resources/upgrades/perks/voidspawn/", "res://resources/projectiles/voidspawn/"])
+offerFolders = Array[String](["res://resources/upgrades/perks/voidspawn/", "res://resources/spells/voidspawn/"])

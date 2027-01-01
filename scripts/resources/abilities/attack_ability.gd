@@ -13,6 +13,11 @@ extends Resource
 @export var waitForEnd: bool = true ## false: the next ability starts at the same time.
 @export var castSound: AudioStream
 
+var shake_strength: float = 0.0
+var shake_duration: float = 0.0
+var shake_freeze: bool = false
+var handles_shake: bool = false
+
 
 func cast(boss, damage_multiplier: float) -> void:
 	if lockBoss:
@@ -25,6 +30,8 @@ func cast(boss, damage_multiplier: float) -> void:
 			await _execute(boss, i, damage_multiplier)
 			if not is_instance_valid(boss):
 				return
+			if not handles_shake:
+				_shake()
 			if i < repeat - 1 and not await wait(boss, repeatInterval):
 				return
 	if is_instance_valid(boss) and lockBoss:
@@ -34,6 +41,14 @@ func cast(boss, damage_multiplier: float) -> void:
 ## À redéfinir. "iteration" va de 0 à repeat - 1.
 func _execute(_boss, _iteration: int, _damage_multiplier: float) -> void:
 	pass
+
+
+func _shake() -> void:
+	if shake_strength <= 0.0 or shake_duration <= 0.0:
+		return
+	Cinematic.shake(shake_strength, shake_duration)
+	if shake_freeze:
+		Cinematic.freeze_frame()
 
 
 ## Attend (en respectant la pause). Renvoie false si le boss est mort entre-temps.

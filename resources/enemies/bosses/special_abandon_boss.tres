@@ -1,6 +1,15 @@
-[gd_resource type="Resource" script_class="Boss" format=3]
+[gd_resource type="Resource" script_class="Boss" format=3 uid="uid://chbbhcoe2gabv"]
 
-[ext_resource type="Script" path="res://scripts/resources/subresources/boss_enemy.gd" id="1"]
+[ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_5fc34"]
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="2_3mn7r"]
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="10_vqrym"]
+[ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="ragdoll_bones"]
+[ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="ragdoll_brain"]
+[ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="ragdoll_guts"]
+[ext_resource type="Resource" uid="uid://tlasalewetkv" path="res://resources/ragdolls/zombie_meat_ragdoll.tres" id="ragdoll_meat"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="ragdoll_scene"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="ragdoll_script"]
 
 [resource]
 script = ExtResource("1")
@@ -9,7 +18,7 @@ enemyName = "Unseen Challenger"
 enemyTier = 5
 enemyHealth = 500
 enemySpeed = 80
-enemyXp = 0
-enemyCoinMin = 0
-enemyCoinMax = 0
-isSubBoss = false
+has_ragdoll = true
+ragdollScene = ExtResource("ragdoll_scene")
+ragdollList = Array[ExtResource("ragdoll_script")]([ExtResource("ragdoll_bones"), ExtResource("ragdoll_brain"), ExtResource("ragdoll_guts"), ExtResource("ragdoll_meat")])
+ragdollDespawnTime = 15
