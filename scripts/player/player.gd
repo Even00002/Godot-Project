@@ -24,6 +24,8 @@ const MAX_RESISTANCE := 0.75
 const BOSS_RARE_BOOST := 3.0
 const ParryEffect := preload("res://scripts/player/parry_effect.gd")
 const PARRY_SOUND := preload("res://assets/sound/parry_0.mp3")
+const FISTS_WEAPON := preload("res://resources/weapons/fists_weapon.tres")
+const BONE_FIST_TEXTURE := preload("res://assets/textures/utils/bones_0.png")
 
 var is_parrying: bool = false
 var parry_reflects: bool = false ## Upgrade : la parade renvoie les projectiles.
@@ -140,6 +142,9 @@ var can_melee: bool = true
 var can_be_hurt: bool = true
 var is_attacking: bool = false
 var _ragdoll_pusher: Area2D
+var bone_outgrowth: bool = false
+var barehand_melee_multiplier: float = 1.0
+var barehand_reach_multiplier: float = 1.0
 
 
 func _ready() -> void:
@@ -158,6 +163,7 @@ func _ready() -> void:
 	dashReloadTimer.wait_time = dash_reload
 	animNode.animation_finished.connect(_on_anim_finished)
 	_create_ragdoll_pusher()
+	_apply_endgame_upgrades()
 
 
 func _physics_process(delta: float) -> void:
@@ -400,11 +406,12 @@ func _apply_hand_animation_offsets() -> void:
 
 
 func set_weapon():
+	var bone_fists := bone_outgrowth and weapon == FISTS_WEAPON
 	if weapon.weaponLSprite != null:
-		$Visual/LFist.set_texture(weapon.weaponLSprite)
+		$Visual/LFist.set_texture(BONE_FIST_TEXTURE if bone_outgrowth else weapon.weaponLSprite)
 	else:
-		$Visual/LFist.set_texture(hand_sprite)
-	$Visual/RFist.set_texture(hand_sprite)
+		$Visual/LFist.set_texture(BONE_FIST_TEXTURE if bone_outgrowth else hand_sprite)
+	$Visual/RFist.set_texture(BONE_FIST_TEXTURE if bone_outgrowth else hand_sprite)
 	if weapon.weaponRSprite != null:
 		$Visual/RFist/Weapon.set_texture(weapon.weaponRSprite)
 		$Visual/RFist/Weapon.show()
@@ -418,6 +425,7 @@ func set_weapon():
 	meleeCooldown.set_wait_time(weapon.attackSpeed)
 	meleeZone.get_child(0).set_shape(weapon.damageZone)
 	meleeZone.get_child(0).position = weapon.zoneOffset
+	meleeZone.get_child(0).scale = Vector2(barehand_reach_multiplier, barehand_reach_multiplier) if bone_fists else Vector2.ONE
 
 
 func anims(): # Animation handling.
@@ -439,6 +447,11 @@ func add_xp(quantity):
 
 func add_coins(quantity):
 	coins += quantity
+
+
+func add_ichor(quantity: int) -> void:
+	Profile.ichor += quantity
+	Profile.save()
 
 
 func add_modif(stat: String, ope: int, value: float):
@@ -483,6 +496,8 @@ func punch(): # Melee attack.
 		if target_hit != null:
 			var crit := randf() < crit_chance
 			var amount: float = (melee_damage + weapon.damageBonus) * damage_multiplier() * (crit_power if crit else 1.0)
+			if bone_outgrowth and weapon == FISTS_WEAPON:
+				amount *= barehand_melee_multiplier
 			var element_name := StringName(Weapon.Element.keys()[weapon.weaponElement])
 			if perks.has(&"backstab") and _is_behind(target_hit):
 				amount *= 1.5
@@ -492,7 +507,6 @@ func punch(): # Melee attack.
 			if perks.has(&"soul_harvest") and target_hit.current_health <= 0:
 				current_mana = minf(max_mana, current_mana + 3.0)
 			_play_weapon_sound(weapon.soundHit)
-		print(target_hit)
 
 
 # Note : si $Anim est un AnimatedSprite2D, retire "anim_name: StringName" des paramètres
@@ -595,7 +609,7 @@ func can_reflect() -> bool:
 ## Renvoie true si les dégâts ont été subis.
 func damage(amount: int) -> bool:
 	var multiplayer_api := get_tree().get_multiplayer()
-	if multiplayer_api != null and multiplayer_api.multiplayer_peer != null and get_multiplayer_authority() != multiplayer_api.get_unique_id():
+	if is_instance_valid(multiplayer_api) and multiplayer_api.multiplayer_peer != null and get_multiplayer_authority() != multiplayer_api.get_unique_id():
 		_request_player_damage.rpc_id(get_multiplayer_authority(), amount)
 		return false
 	return _apply_damage(amount)
@@ -748,7 +762,7 @@ func game_over():
 		return
 	_run_ended = true
 	var multiplayer_api := get_tree().get_multiplayer()
-	if multiplayer_api != null and multiplayer_api.multiplayer_peer != null:
+	if is_instance_valid(multiplayer_api) and multiplayer_api.multiplayer_peer != null:
 		set_physics_process(false)
 		visible = false
 		if multiplayer_api.get_unique_id() == 1:
@@ -804,7 +818,7 @@ func on_kill() -> void:
 func apply_movement_hit(duration: float, away_from: Vector2, knockback: float) -> void:
 	_movement_stun = maxf(_movement_stun, duration)
 	if knockback > 0.0:
-		velocity += away_from * knockback
+		velocity += away_from.normalized() * knockback * 100.0
 
 
 func _is_behind(target: Node2D) -> bool:
@@ -891,6 +905,7 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 	for tag in upgrade.unlocksTags:
 		if tag not in unlocked_upgrade_tags: unlocked_upgrade_tags.append(tag)
 	taken_upgrades[upgrade] = taken_upgrades.get(upgrade, 0) + 1
+	Achievements.trigger_upgrade(upgrade, taken_upgrades)
 	_reward_open = false
 	_next_reward.call_deferred()
 	
@@ -898,6 +913,55 @@ func _on_upgrade_chosen(upgrade: Upgrade) -> void:
 	dashReloadTimer.wait_time = dash_reload
 	if current_dash < max_dash and dashReloadTimer.is_stopped():
 		dashReloadTimer.start(dash_reload)
+
+
+func _apply_endgame_upgrades() -> void:
+	var pool := load("res://resources/global/endgame_upgrade_pool.tres") as EndgameUpgradePool
+	if pool == null:
+		return
+	for id in Profile.endgame_upgrades:
+		var upgrade := pool.find(id)
+		if upgrade == null:
+			continue
+		if upgrade.source_upgrade != null:
+			for effect in upgrade.source_upgrade.upgradeEffects:
+				add_modif(effect.PLAYERSTATS.keys()[effect.targetStat], effect.modOperator, effect.modValue)
+			if upgrade.source_upgrade.isAdvanced:
+				upgrade.source_upgrade._apply_effect(self)
+		_apply_endgame_visual(upgrade)
+
+
+func _apply_endgame_visual(upgrade: EndgameUpgrade) -> void:
+	var visual := get_node_or_null("Visual")
+	if visual == null:
+		return
+	var root_name := "EndgameVisual_" + String(upgrade.id)
+	var root := visual.get_node_or_null(root_name) as Node2D
+	if root == null:
+		root = Node2D.new()
+		root.name = root_name
+		root.z_index = upgrade.render_height
+		visual.add_child(root)
+	var texture := Sprite2D.new()
+	texture.name = "VisualTexture"
+	texture.texture = upgrade.visual_texture
+	root.add_child(texture)
+	if upgrade.glowmap != null:
+		var glow := Sprite2D.new()
+		glow.name = "GlowMap"
+		glow.texture = upgrade.glowmap
+		var material := CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = material
+		root.add_child(glow)
+	if upgrade.lightmap != null:
+		var light := Sprite2D.new()
+		light.name = "LightMap"
+		light.texture = upgrade.lightmap
+		var material := CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+		light.material = material
+		root.add_child(light)
 
 
 func _on_invulnerability_timeout() -> void:

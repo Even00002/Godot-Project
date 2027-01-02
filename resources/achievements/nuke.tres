@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://ysjet4d4oeuw"]
+
+[ext_resource type="Script" uid="uid://la4myrahypru" path="res://scripts/resources/achievement_resource.gd" id="1_ljhll"]
+
+[resource]
+script = ExtResource("1_ljhll")
+id = &"nuke"
+title = "And I have become death, destroyer of worlds"
+description = "Get the \"Nuke\" upgrade."
+trigger = &"upgrade_nuke"

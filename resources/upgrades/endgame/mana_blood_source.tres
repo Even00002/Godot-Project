@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cdey3pi7nbq2q"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2"]
+
+[sub_resource type="Resource" id="Mana"]
+script = ExtResource("2")
+targetStat = 2
+modValue = 30.0
+
+[sub_resource type="Resource" id="Regen"]
+script = ExtResource("2")
+targetStat = 3
+modValue = 3.0
+
+[resource]
+script = ExtResource("1")
+upgradeName = "Mana-Infused Blood"
+upgradeDescription = "+30 max mana and +3 mana regeneration."
+upgradeRarity = 4
+upgradeEffects = Array[ExtResource("2")]([SubResource("Mana"), SubResource("Regen")])

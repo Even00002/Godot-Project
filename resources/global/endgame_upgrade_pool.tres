@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EndgameUpgradePool" format=3 uid="uid://m6ghp01p3471"]
+
+[ext_resource type="Script" uid="uid://xd88rbphe83t" path="res://scripts/resources/endgame_upgrade_pool_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://qhr7faredfnh" path="res://scripts/resources/endgame_upgrade_resource.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/upgrades/endgame/bone_outgrowth_endgame.tres" id="3"]
+[ext_resource type="Resource" path="res://resources/upgrades/endgame/scaled_skin_endgame.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/upgrades/endgame/mana_blood_endgame.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+upgrades = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])

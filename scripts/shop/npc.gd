@@ -18,6 +18,11 @@ func _ready() -> void:
 
 
 func interact() -> void:
+	if npc_resource != null and npc_resource.endgame_merchant:
+		var menu := preload("res://scenes/ui/endgame_merchant_menu.tscn").instantiate()
+		get_tree().current_scene.add_child(menu)
+		menu.open(npc_resource.endgame_pool)
+		return
 	if npc_resource != null and not String(npc_resource.quest_faction).is_empty():
 		var menu := preload("res://scenes/ui/quest_menu.tscn").instantiate()
 		get_tree().current_scene.add_child(menu)

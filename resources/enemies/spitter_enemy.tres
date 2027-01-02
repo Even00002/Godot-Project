@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://d2gxtpa8eyxcw" path="res://scripts/resources/enemy_resource.gd" id="3_06a8b"]
 [ext_resource type="Texture2D" uid="uid://2xi88jry0eqq" path="res://assets/textures/enemies/Assets_finale_Zombie_acide.png" id="4_06a8b"]
 [ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="7_5efg7"]
+[ext_resource type="Texture2D" uid="uid://2teaafr3tlqn" path="res://assets/textures/enemies/acid_zombie_lightmap.png" id="7_xc31o"]
 [ext_resource type="Resource" uid="uid://1evu0bgw8f4g" path="res://resources/ragdolls/bones_ragdoll.tres" id="8_gbthy"]
 [ext_resource type="Resource" uid="uid://bbhe601dqhxn1" path="res://resources/ragdolls/brain_ragdoll.tres" id="9_xc31o"]
 [ext_resource type="Resource" uid="uid://cr4kxnkdl2wrt" path="res://resources/ragdolls/guts_ragdoll.tres" id="10_mje6n"]
@@ -45,7 +46,11 @@ enemyAttack = SubResource("Resource_eb6dy")
 enemyType = 1
 range_to_keep = 300
 enemySprite = ExtResource("4_06a8b")
+glowmap = ExtResource("7_xc31o")
+lightmap_intensity = 1.6800000000000002
+lightmap_tint = Color(0, 8.338813, 0, 1)
 enemyCollider = SubResource("CircleShape2D_xhqnf")
+bloodColor = Color(0.7294118, 0, 0.019607844, 0.67058825)
 has_ragdoll = true
 ragdollScene = ExtResource("12_pl6sf")
 ragdollList = Array[ExtResource("7_5efg7")]([ExtResource("8_gbthy"), ExtResource("9_xc31o"), ExtResource("10_mje6n"), ExtResource("11_cdhe6")])

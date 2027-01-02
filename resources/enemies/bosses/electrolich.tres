@@ -66,8 +66,8 @@ metadata/_custom_type_script = "uid://bx3uaxjf4tdrh"
 [sub_resource type="Resource" id="Resource_rvo7g"]
 script = ExtResource("2_ldlfw")
 attackDelay = 0.3
-shake_strength = 0.2
-shake_duration = 0.1
+shake_strength = 7.0
+shake_duration = 0.32
 abilities = Array[ExtResource("3_7o770")]([SubResource("Resource_uq4kr")])
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 
@@ -128,12 +128,14 @@ bossPattern = Array[ExtResource("2_ldlfw")]([SubResource("Resource_yye4w"), SubR
 patternAnims = Array[String](["attack_electrolich_0", "attack_electrolich_1", "attack_electrolich_2", "attack_electrolich_3", "attack_electrolich_3"])
 parts = Array[Texture]([ExtResource("5_4heuk"), ExtResource("5_4heuk"), ExtResource("7_7a4vq"), ExtResource("20_46ugc"), ExtResource("20_46ugc"), ExtResource("20_46ugc")])
 parts_pos = Array[Vector2]([Vector2(-380, -209.99997), Vector2(390, -210.00002), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
+parts_scale = Array[Vector2]([Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)])
 enemyName = "Electrolich"
 enemyTier = 5
 enemyXp = 30
 enemyCoinMin = 10
 enemyCoinMax = 15
-enemyHealth = 300
+spawnWeight = 0.7
+enemyHealth = 600
 enemySpeed = 50
 enemyAttack = SubResource("Resource_d837k")
 enemySprite = ExtResource("4_6gv0i")

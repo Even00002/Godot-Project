@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dxg8o6idrp40w"]
+
+[ext_resource type="Script" uid="uid://dj3ors6q3n56a" path="res://scripts/effects/spawning_effects.gd" id="1_0ibny"]
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_qvghg"]
+[ext_resource type="Texture2D" uid="uid://dnf1ip4atyc6p" path="res://assets/textures/utils/light.png" id="2_1pgoc"]
+
+[sub_resource type="Gradient" id="Gradient_qvghg"]
+offsets = PackedFloat32Array(0.8136882, 1)
+colors = PackedColorArray(0.70703125, 0.58551025, 0.58551025, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_1pgoc"]
+offsets = PackedFloat32Array(0.78326994, 1)
+colors = PackedColorArray(9.747001, 9.747001, 9.747001, 1, 1, 1, 1, 0)
+
+[node name="SpawnEffects" type="Node2D" unique_id=1967609910]
+z_index = 2
+script = ExtResource("1_0ibny")
+
+[node name="Particles" type="Node2D" parent="." unique_id=230264504]
+
+[node name="Particles" type="CPUParticles2D" parent="Particles" unique_id=1355225598]
+emitting = false
+amount = 400
+texture = ExtResource("1_qvghg")
+lifetime = 5.0
+one_shot = true
+randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+damping_min = 10.0
+damping_max = 50.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.05
+scale_amount_max = 0.15
+color = Color(0.79296875, 0.7000427, 0.7000427, 1)
+color_ramp = SubResource("Gradient_qvghg")
+
+[node name="Particles2" type="CPUParticles2D" parent="Particles" unique_id=724769486]
+emitting = false
+amount = 128
+texture = ExtResource("2_1pgoc")
+lifetime = 5.0
+one_shot = true
+randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 300.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.5
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.02
+scale_amount_max = 0.05
+color = Color(0.79296875, 0.7000427, 0.7000427, 1)
+color_ramp = SubResource("Gradient_1pgoc")
+
+[node name="Despawn" type="Timer" parent="." unique_id=1338217680]
+wait_time = 25.0
+autostart = true
+
+[connection signal="timeout" from="Despawn" to="." method="_on_despawn_timeout"]

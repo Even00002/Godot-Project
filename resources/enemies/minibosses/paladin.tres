@@ -25,6 +25,7 @@ metadata/_custom_type_script = "uid://bcuubyduj6lsk"
 [sub_resource type="Resource" id="Resource_ic2s6"]
 script = ExtResource("1_l3848")
 abilities = Array[ExtResource("3_ic2s6")]([SubResource("Resource_p5upt")])
+cooldown = 5.0
 playerKnockback = 0.5
 metadata/_custom_type_script = "uid://bsbcujxt1fs12"
 

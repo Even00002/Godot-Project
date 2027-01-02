@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b446b5d32gi7a"]
+
+[ext_resource type="Script" uid="uid://busq3meisu4q2" path="res://scripts/resources/upgrade_resource.gd" id="1"]
+[ext_resource type="Script" uid="uid://bugoictskvgmj" path="res://scripts/resources/modifier_resource.gd" id="2"]
+
+[sub_resource type="Resource" id="Modifier"]
+script = ExtResource("2")
+targetStat = 9
+modValue = 0.15
+
+[resource]
+script = ExtResource("1")
+upgradeName = "Scaled Skin"
+upgradeDescription = "+15% damage resistance."
+upgradeRarity = 4
+upgradeEffects = Array[ExtResource("2")]([SubResource("Modifier")])

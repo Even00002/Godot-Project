@@ -164,6 +164,32 @@ func _melee_attack() -> void:
 
 func reload_sprite():
 	sprite.set_texture(enemyRes.enemySprite)
+	_setup_glowmap()
+
+
+func _setup_glowmap() -> void:
+	var main_sprite := get_node_or_null("Visual/Sprite") as Sprite2D
+	if main_sprite == null:
+		return
+	var glow := main_sprite.get_node_or_null("GlowMap") as Sprite2D
+	if glow == null:
+		glow = Sprite2D.new()
+		glow.name = "GlowMap"
+		glow.z_index = 1
+		main_sprite.add_child(glow)
+	glow.position = Vector2.ZERO
+	glow.rotation = 0.0
+	glow.scale = Vector2.ONE
+	glow.texture = enemyRes.glowmap
+	glow.visible = enemyRes.glowmap != null
+	if enemyRes.glowmap != null:
+		var material := CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = material
+		var intensity := enemyRes.lightmap_intensity
+		var tint := enemyRes.lightmap_tint
+		glow.modulate = tint * Color(1 * intensity, 1 * intensity, 1 * intensity, 1)
+		glow.self_modulate = tint * Color(1 * intensity, 1 * intensity, 1 * intensity, 1.0)
 
 
 func show_damage(amount, critical = false):
@@ -224,7 +250,11 @@ func _find_player_at(source_position: Vector2) -> Node2D:
 
 
 func stun(duration: float) -> void:
-	stun_time = duration
+	var effect := StatusEffect.new()
+	effect.effect_name = "Stun"
+	effect.kind = StatusEffect.Kind.STUN
+	effect.tint = Color(1.0, 0.85, 0.2)
+	effect.apply(self, get_tree(), duration)
 	HitFlash.flash([sprite], Color.YELLOW)
 
 
@@ -244,20 +274,25 @@ func die():
 	killer.add_ground_blood(global_position, enemyRes.bloodSprite, enemyRes.bloodColor)
 	killer.on_kill()
 	if enemyRes.has_ragdoll:
-		create_ragdoll(enemyRes)
+		var death_velocity := Vector2.ZERO
+		if is_instance_valid(killer):
+			death_velocity = killer.global_position.direction_to(global_position) * 900.0
+		create_ragdoll(enemyRes, death_velocity)
 	QuestManager.record_enemy_kill(enemyRes.enemyName)
 	killer.add_coins(randi_range(enemyRes.enemyCoinMin, enemyRes.enemyCoinMax))
+	killer.add_ichor(randi_range(enemyRes.ichorMin, enemyRes.ichorMax))
 	killer.add_xp(enemyRes.enemyXp)
 	queue_free()
 
 
-func create_ragdoll(ress):
+func create_ragdoll(ress, death_velocity: Vector2 = Vector2.ZERO):
 	for corpse in ress.ragdollList: #randi_range((ress.ragdollAmount - ress.ragdollAmountVariation), (ress.ragdollAmount + ress.ragdollAmountVariation)):
 		for i in randi_range((corpse.ragdollAmount - corpse.ragdollAmountVariation), (corpse.ragdollAmount + corpse.ragdollAmountVariation)):
 			var ragdoll = ress.ragdollScene.instantiate()
 			ragdoll.currentRagdoll = corpse
-			get_parent().get_parent().add_child(ragdoll)
+			ragdoll.death_velocity = death_velocity
 			ragdoll.delay_despawn = ress.ragdollDespawnTime
+			get_parent().get_parent().add_child(ragdoll)
 			#ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
 			ragdoll.global_position = global_position
 			ragdoll.rotation = randi_range(-180, 180)

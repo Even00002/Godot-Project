@@ -1,4 +1,3 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bmkx5ual45iex"]
 
-[node name="TrinketVisual" type="Sprite2D"]
-scale = Vector2(0.025, 0.025)
+[node name="TrinketVisual" type="Sprite2D" unique_id=2094223586]

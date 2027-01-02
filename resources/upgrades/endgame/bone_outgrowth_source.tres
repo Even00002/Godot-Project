@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BoneOutgrowthUpgrade" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/subresources/advanced upgrades/bone_outgrowth_upg.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgradeName = "Bone Outgrowth"
+upgradeDescription = "Bone fists: +150% barehand damage and +60% barehand reach."
+upgradeRarity = 4
+isAdvanced = true

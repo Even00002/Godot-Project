@@ -9,3 +9,5 @@ extends Resource
 @export var dialogueSprite: Texture2D
 @export var dialoguePool: DialoguePool
 @export var quest_faction: StringName
+@export var endgame_merchant: bool = false
+@export var endgame_pool: EndgameUpgradePool

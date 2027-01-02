@@ -14,6 +14,8 @@ enum AI_types {
 @export var enemyXp: int ## The amount of xp dropped by the enemy.
 @export var enemyCoinMin: int ## The min amount of coins dropped by the enemy.
 @export var enemyCoinMax: int ## The max amount of coins dropped by the enemy.
+@export_range(0, 100) var ichorMin: int = 0 ## Ichor dropped on death.
+@export_range(0, 100) var ichorMax: int = 0
 @export_range(0.0, 100.0, 0.1) var spawnWeight: float = 1.0 ## Relative chance when selecting this enemy from a pool.
 @export var event_id: StringName = &"" ## Empty means available all year.
 
@@ -31,6 +33,9 @@ enum AI_types {
 
 @export_category("Visual") ## The visual properties of the enemy.
 @export var enemySprite: Texture ## The texture used to display the enemy.
+@export var glowmap: Texture2D ## Emissive texture layered above the enemy.
+@export_range(0.0, 10.0, 0.01) var lightmap_intensity: float = 1.0 ## Multiplies the glowmap HDR brightness.
+@export var lightmap_tint: Color = Color.WHITE ## Tint applied to the glowmap.
 @export var enemyCollider: Shape2D ## The size of the enemy's collider.
 @export_category("Death Scene")
 @export_color_no_alpha var bloodColor: Color = Color(0.63, 0.0, 0.01, 0.671)

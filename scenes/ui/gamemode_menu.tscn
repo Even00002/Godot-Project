@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://1gxot2qc8b5g" path="res://assets/textures/ui/gamemodes/custom.png" id="14_1kxcp"]
 [ext_resource type="Resource" uid="uid://lgr541g6peta" path="res://resources/enemies/bosses/infected_dancelame.tres" id="14_cgwdr"]
 [ext_resource type="Texture2D" uid="uid://ber01246rihnb" path="res://assets/textures/ui/maps/fields_placeholder.png" id="16_def4u"]
+[ext_resource type="Resource" uid="uid://bnw5ht8vy6c0t" path="res://resources/enemies/bosses/rotting_god.tres" id="17_i7evn"]
 [ext_resource type="Texture2D" uid="uid://bh1fvcp2avqvg" path="res://assets/textures/ui/maps/ruins_placeholder.png" id="18_def4u"]
 [ext_resource type="Texture2D" uid="uid://b1t1dujjlfce4" path="res://assets/textures/ui/buttons/small_normal.png" id="19_krlu1"]
 [ext_resource type="Texture2D" uid="uid://x31535s3s86h" path="res://assets/textures/ui/buttons/small_hover.png" id="20_2w2q5"]
@@ -101,7 +102,7 @@ modeIcon = ExtResource("13_td0cv")
 buttonName = "Endless"
 endless_enable = true
 endless_enemyPool = Array[ExtResource("3_776de")]([ExtResource("10_clrfx"), ExtResource("9_wmdgk"), ExtResource("11_pv66r"), ExtResource("7_0dyxj")])
-endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo"), ExtResource("14_cgwdr")])
+endless_bossPool = Array[ExtResource("3_776de")]([ExtResource("12_dc8lt"), ExtResource("13_6pcfo"), ExtResource("14_cgwdr"), ExtResource("17_i7evn")])
 miniBossPool = Array[ExtResource("3_776de")]([ExtResource("sb_brute"), ExtResource("sb_paladin")])
 editable = 1638399
 metadata/_custom_type_script = "uid://6fvvde87ymfu"

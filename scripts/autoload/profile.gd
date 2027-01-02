@@ -19,6 +19,7 @@ const CRATES := [
 ]
 
 var coins: int = 0
+var ichor: int = 0
 var player_name: String = "Player"
 var owned: Array = []
 var equipped: Array = ["", "hair_base", "eyes_base", "", ""] ## Un id par Cosmetic.Slot.
@@ -30,6 +31,7 @@ var catalog: Dictionary = {} ## id -> Cosmetic
 var active_slot: int = -1
 var standing: Dictionary = {}
 var quest_data: Dictionary = {}
+var endgame_upgrades: Array[String] = []
 
 
 func _ready() -> void:
@@ -41,11 +43,16 @@ func _ready() -> void:
 	if cfg.load(PATH) == OK:
 		player_name = cfg.get_value("profile", "player_name", player_name)
 		coins = cfg.get_value("profile", "coins", coins)
+		ichor = cfg.get_value("profile", "ichor", ichor)
 		owned = cfg.get_value("profile", "owned", owned)
 		equipped = cfg.get_value("profile", "equipped", equipped)
 		skin = cfg.get_value("profile", "skin", skin)
 		hair_color = cfg.get_value("profile", "hair_color", hair_color)
 		eye_color = cfg.get_value("profile", "eye_color", eye_color)
+		var loaded_endgame: Array = cfg.get_value("profile", "endgame_upgrades", [])
+		endgame_upgrades.clear()
+		for id in loaded_endgame:
+			endgame_upgrades.append(String(id))
 	while equipped.size() < Cosmetic.Slot.size(): # Ancien profil.
 		equipped.append("")
 
@@ -56,6 +63,7 @@ func save() -> void:
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "coins", coins)
+	cfg.set_value("profile", "ichor", ichor)
 	cfg.set_value("profile", "player_name", player_name)
 	cfg.set_value("profile", "owned", owned)
 	cfg.set_value("profile", "equipped", equipped)
@@ -63,6 +71,7 @@ func save() -> void:
 	cfg.set_value("profile", "hair_color", hair_color)
 	cfg.set_value("profile", "eye_color", eye_color)
 	cfg.set_value("profile", "standing", standing)
+	cfg.set_value("profile", "endgame_upgrades", endgame_upgrades)
 	cfg.set_value("quests", "data", quest_data)
 	cfg.save(PATH)
 
@@ -97,6 +106,7 @@ func latest_slot() -> int:
 func save_slot(index: int) -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "coins", coins)
+	cfg.set_value("profile", "ichor", ichor)
 	cfg.set_value("profile", "player_name", player_name)
 	cfg.set_value("profile", "owned", owned)
 	cfg.set_value("profile", "equipped", equipped)
@@ -104,6 +114,7 @@ func save_slot(index: int) -> void:
 	cfg.set_value("profile", "hair_color", hair_color)
 	cfg.set_value("profile", "eye_color", eye_color)
 	cfg.set_value("profile", "standing", standing)
+	cfg.set_value("profile", "endgame_upgrades", endgame_upgrades)
 	cfg.set_value("quests", "data", quest_data)
 	cfg.set_value("achievements", "stats", Achievements.stats)
 	cfg.set_value("achievements", "unlocked", Achievements.unlocked)
@@ -116,6 +127,7 @@ func load_slot(index: int) -> bool:
 	if cfg.load(slot_path(index)) != OK:
 		return false
 	coins = cfg.get_value("profile", "coins", 0)
+	ichor = cfg.get_value("profile", "ichor", 0)
 	player_name = cfg.get_value("profile", "player_name", "Player")
 	owned = cfg.get_value("profile", "owned", [])
 	equipped = cfg.get_value("profile", "equipped", ["", "hair_base", "eyes_base", "", ""])
@@ -123,6 +135,10 @@ func load_slot(index: int) -> bool:
 	hair_color = cfg.get_value("profile", "hair_color", Color(0.3, 0.21, 0.0))
 	eye_color = cfg.get_value("profile", "eye_color", Color(0.25, 0.15, 0.05))
 	standing = cfg.get_value("profile", "standing", {})
+	var loaded_endgame: Array = cfg.get_value("profile", "endgame_upgrades", [])
+	endgame_upgrades.clear()
+	for id in loaded_endgame:
+		endgame_upgrades.append(String(id))
 	quest_data = cfg.get_value("quests", "data", {})
 	Achievements.stats = cfg.get_value("achievements", "stats", {})
 	Achievements.unlocked = cfg.get_value("achievements", "unlocked", {})
@@ -137,6 +153,7 @@ func create_slot(index: int, character_name: String = "") -> bool:
 	if index < 0 or index >= 5 or slot_exists(index):
 		return false
 	coins = 0
+	ichor = 0
 	player_name = character_name.strip_edges() if not character_name.strip_edges().is_empty() else player_name
 	owned = []
 	equipped = ["", "hair_base", "eyes_base", "", ""]
@@ -144,6 +161,7 @@ func create_slot(index: int, character_name: String = "") -> bool:
 	hair_color = Color(0.3, 0.21, 0.0)
 	eye_color = Color(0.25, 0.15, 0.05)
 	standing = {}
+	endgame_upgrades = []
 	quest_data = {}
 	Achievements.stats = {}
 	Achievements.unlocked = {}

@@ -6,6 +6,7 @@ extends CharacterBody2D
 const AfterImage := preload("res://scripts/effects/after_image.gd")
 const AttackMarker := preload("res://scripts/enemies/attack_marker.gd")
 const CHASE_TIME := 3.0 ## Poursuite avant de pouvoir relancer la même attaque.
+const MELEE_PREFERRED_RANGE := 135.0
 const BOSS_SCENE := preload("res://scenes/enemies/boss.tscn")
 const PHASE_LIGHT := preload("res://assets/textures/utils/light.png")
 const EMPTY_PART := preload("res://assets/textures/utils/empty.png")
@@ -50,6 +51,7 @@ var _last_player_position := Vector2.INF
 var _reaction_player_position := Vector2.ZERO
 var _last_damage_source: Node2D
 var _last_damage_melee := false
+var dive_invulnerable := false
 
 
 func _ready() -> void:
@@ -59,7 +61,8 @@ func _ready() -> void:
 		add_to_group(&"Bosses") # Barre de vie et musique.
 	$Visual.scale *= bossRes.visualScale
 	reload_sprite()
-	current_health = bossRes.enemyHealth
+	current_health = bossRes.enemyHealth * _player_count()
+	await _play_spawn_animation()
 	if bossRes.isPaladin:
 		_create_shield()
 
@@ -129,11 +132,23 @@ func _pick_attack() -> int:
 	if count == 0:
 		return -1
 	if _forced >= 0:
-		if distance <= _reach(bossRes.bossPattern[_forced]):
-			return _forced
-		if _chase_time < CHASE_TIME:
-			return -1 # On se rapproche pour placer l'enchaînement.
-		_forced = -1
+		if _cooldowns.get(_forced, 0.0) > 0.0:
+			_forced = -1
+		else:
+			if distance <= _reach(bossRes.bossPattern[_forced]):
+				return _forced
+			if _chase_time < CHASE_TIME:
+				return -1 # On se rapproche pour placer l'enchaînement.
+			_forced = -1
+	var preferred_melee := _preferred_melee_index()
+	if preferred_melee >= 0 and distance <= _reach(bossRes.bossPattern[preferred_melee]):
+		for offset in count:
+			var idx := (current_attack + offset) % count
+			var attack := bossRes.bossPattern[idx]
+			if idx == preferred_melee and attack.attackMelee and attack.abilities.is_empty() and _cooldowns.get(idx, 0.0) <= 0.0:
+				if offset > 0 and idx == _last_attack and _chase_time < CHASE_TIME:
+					continue
+				return idx
 	for offset in count:
 		var idx := (current_attack + offset) % count
 		if _cooldowns.get(idx, 0.0) > 0.0 or distance > _reach(bossRes.bossPattern[idx]):
@@ -179,6 +194,19 @@ func navigation(): # Navigation AI
 		move_and_slide()
 		return
 	var is_melee: bool = next.attackMelee and next.abilities.is_empty()
+	var melee_idx := _preferred_melee_index()
+	var distance := global_position.distance_to(player.global_position)
+	if melee_idx >= 0:
+		if distance > _reach(bossRes.bossPattern[melee_idx]):
+			navAgent.target_position = player.global_position
+			var next_pos := navAgent.get_next_path_position()
+			var direction := global_position.direction_to(next_pos)
+			velocity = direction * bossRes.enemySpeed * speed_factor
+			move_and_slide()
+			return
+		if is_melee:
+			velocity = Vector2.ZERO
+			return
 	if not is_melee and global_position.distance_to(player.global_position) <= _reach(next) - 10.0:
 		velocity = Vector2.ZERO
 		return
@@ -199,6 +227,16 @@ func navigation(): # Navigation AI
 	var direction: Vector2 = global_position.direction_to(next_pos)
 	velocity = direction * bossRes.enemySpeed * speed_factor
 	move_and_slide()
+
+
+func _preferred_melee_index() -> int:
+	var count := bossRes.bossPattern.size()
+	for offset in count:
+		var idx := (current_attack + offset) % count
+		var attack := bossRes.bossPattern[idx]
+		if attack.attackMelee and attack.abilities.is_empty() and _cooldowns.get(idx, 0.0) <= 0.0:
+			return idx
+	return -1
 
 
 func attack():
@@ -325,13 +363,16 @@ func _melee_attack(c_attack: EnemyAttack, anim_name: String) -> void:
 	_shake(c_attack)
 	var body: CollisionShape2D = player.get_node("Collider")
 	if marker.touches(body.global_position, body.shape.radius):
-		if player.damage(c_attack.meleeDamage):
+		var damaged = player.damage(c_attack.meleeDamage)
+		if damaged:
 			if player.thorns > 0:
 				damage(player.thorns)
 			_play_random(c_attack.attackSoundHit)
 			player.apply_movement_hit(c_attack.playerMovementStun, global_position.direction_to(player.global_position), c_attack.playerKnockback)
-		elif player.last_damage_parried and c_attack.parryStunsBoss:
-			stun(c_attack.parryStunDuration)
+		elif player.last_damage_parried:
+			if c_attack.parryStunsBoss:
+				stun(c_attack.parryStunDuration)
+			player.apply_movement_hit(c_attack.playerMovementStun, global_position.direction_to(player.global_position), c_attack.playerKnockback)
 	marker.queue_free()
 	_winding_up = false
 
@@ -358,6 +399,7 @@ func _play_random(sounds: Array) -> void:
 
 func reload_sprite():
 	sprite.set_texture(bossRes.enemySprite)
+	_setup_glowmap()
 	var sprite_parts = parts.get_children()
 	for idx in sprite_parts.size():
 		var texture: Texture = EMPTY_PART
@@ -368,6 +410,133 @@ func reload_sprite():
 		if texture != EMPTY_PART and idx < bossRes.parts_pos.size():
 			position = bossRes.parts_pos[idx]
 		sprite_parts[idx].position = position
+		if idx < bossRes.parts_scale.size():
+			sprite_parts[idx].scale = bossRes.parts_scale[idx]
+		_setup_part_glowmap(sprite_parts[idx], idx)
+	_setup_part_particles()
+
+
+func _setup_glowmap() -> void:
+	var main_sprite := get_node_or_null("Visual/Sprite") as Sprite2D
+	if main_sprite == null:
+		return
+	var glow := main_sprite.get_node_or_null("GlowMap") as Sprite2D
+	if glow == null:
+		glow = Sprite2D.new()
+		glow.name = "GlowMap"
+		glow.z_index = 1
+		main_sprite.add_child(glow)
+	glow.position = Vector2.ZERO
+	glow.rotation = 0.0
+	glow.scale = Vector2.ONE
+	glow.texture = bossRes.glowmap
+	glow.visible = bossRes.glowmap != null
+	if bossRes.glowmap != null:
+		var material := CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = material
+		var intensity := bossRes.lightmap_intensity
+		var tint := bossRes.lightmap_tint
+		glow.modulate = tint * Color(1 * intensity, 1 * intensity, 1 * intensity, 1)
+		glow.self_modulate = tint * Color(1 * intensity, 1 * intensity, 1 * intensity, 1.0)
+
+
+func _setup_part_particles() -> void:
+	var sprite_parts := parts.get_children()
+	for index in bossRes.part_particles.size():
+		if index >= bossRes.part_particle_indices.size() or index >= bossRes.part_particle_positions.size():
+			break
+		var part_index := bossRes.part_particle_indices[index]
+		if part_index < 0 or part_index >= sprite_parts.size():
+			continue
+		var scene := bossRes.part_particles[index]
+		if scene == null:
+			continue
+		var particles := scene.instantiate()
+		if particles == null:
+			push_warning("Boss part particle scene could not be instantiated.")
+			continue
+		sprite_parts[part_index].add_child(particles)
+		if particles is Node2D:
+			particles.position = bossRes.part_particle_positions[index]
+		if particles is GPUParticles2D or particles is CPUParticles2D:
+			particles.emitting = true
+
+
+func _play_spawn_animation() -> void:
+	if bossRes.spawn_sound != null:
+		sfx.stream = bossRes.spawn_sound
+		sfx.play()
+	if bossRes.spawn_scene == null:
+		return
+	var entrance := bossRes.spawn_scene.instantiate()
+	if entrance == null:
+		push_warning("Boss spawn scene could not be instantiated.")
+		return
+	entrance.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_parent().get_parent().add_child(entrance)
+	if entrance is Node2D:
+		entrance.global_position = global_position
+	if entrance is CanvasItem:
+		entrance.z_index = 100
+	set_physics_process(false)
+	set_process(false)
+	if bossRes.spawn_hide_boss:
+		visible = false
+	var player := entrance as AnimationPlayer
+	if player == null:
+		player = entrance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var animation_name := String(bossRes.spawn_animation)
+	if player != null:
+		if animation_name.is_empty():
+			var animations := player.get_animation_list()
+			if not animations.is_empty():
+				animation_name = animations[0]
+		if not animation_name.is_empty() and player.has_animation(animation_name):
+			player.play(animation_name)
+			await player.animation_finished
+		else:
+			await get_tree().create_timer(bossRes.spawn_duration, false).timeout
+	else:
+		await get_tree().create_timer(bossRes.spawn_duration, false).timeout
+	if is_instance_valid(entrance):
+		entrance.queue_free()
+	set_physics_process(true)
+	set_process(true)
+	if bossRes.spawn_hide_boss:
+		visible = true
+
+
+func _player_count() -> int:
+	var multiplayer_api := get_tree().get_multiplayer()
+	if multiplayer_api == null or multiplayer_api.multiplayer_peer == null or multiplayer_api.multiplayer_peer is OfflineMultiplayerPeer:
+		return 1
+	return maxi(1, LANNetwork.peer_names.size())
+
+
+func _setup_part_glowmap(part: Sprite2D, index: int) -> void:
+	var glow := part.get_node_or_null("GlowMap") as Sprite2D
+	if glow == null:
+		glow = Sprite2D.new()
+		glow.name = "GlowMap"
+		glow.z_index = 1
+		part.add_child(glow)
+	glow.position = Vector2.ZERO
+	glow.rotation = 0.0
+	glow.scale = Vector2.ONE
+	var texture: Texture2D = null
+	if index < bossRes.parts_glowmaps.size():
+		texture = bossRes.parts_glowmaps[index]
+	glow.texture = texture
+	glow.visible = texture != null
+	if texture != null:
+		var material := CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = material
+		var intensity := bossRes.lightmap_intensity
+		var tint := bossRes.lightmap_tint
+		glow.modulate = tint * Color(intensity, intensity, intensity, 1.0)
+		glow.self_modulate = tint * Color(intensity, intensity, intensity, 1.0)
 
 
 func show_damage(amount, critical = false):
@@ -384,6 +553,8 @@ func show_damage(amount, critical = false):
 
 
 func damage(amount, element: StringName = &"physical", critical = false, source: Node2D = null, melee: bool = false):
+	if dive_invulnerable:
+		return
 	if multiplayer.multiplayer_peer != null and multiplayer.get_unique_id() != 1:
 		var source_position := source.global_position if source != null else Vector2.ZERO
 		_request_damage.rpc_id(1, amount, element, critical, source_position, melee)
@@ -392,6 +563,8 @@ func damage(amount, element: StringName = &"physical", critical = false, source:
 
 
 func _apply_damage(amount, element: StringName, critical, source: Node2D, melee: bool) -> void:
+	if dive_invulnerable:
+		return
 	_last_damage_source = source
 	_last_damage_melee = melee
 	var adjusted: int = amount
@@ -443,7 +616,11 @@ func _create_shield() -> void:
 
 
 func stun(duration: float) -> void:
-	stun_time = duration * 0.5 # Les boss résistent mieux.
+	var effect := StatusEffect.new()
+	effect.effect_name = "Stun"
+	effect.kind = StatusEffect.Kind.STUN
+	effect.tint = Color(1.0, 0.85, 0.2)
+	effect.apply(self, get_tree(), duration)
 	HitFlash.flash([sprite] + parts.get_children(), Color.YELLOW)
 
 
@@ -462,19 +639,24 @@ func die():
 	QuestManager.record_enemy_kill(bossRes.enemyName)
 	killer.add_xp(bossRes.enemyXp)
 	if bossRes.has_ragdoll:
-		create_ragdoll(bossRes)
+		var death_velocity := Vector2.ZERO
+		if is_instance_valid(killer):
+			death_velocity = killer.global_position.direction_to(global_position) * 900.0
+		create_ragdoll(bossRes, death_velocity)
 	killer.add_coins(randi_range(bossRes.enemyCoinMin, bossRes.enemyCoinMax))
+	killer.add_ichor(randi_range(bossRes.ichorMin, bossRes.ichorMax))
 	if not bossRes.isSubBoss:
 		killer.boss_reward(bossRes, global_position)
 	queue_free()
 
-func create_ragdoll(ress):
+func create_ragdoll(ress, death_velocity: Vector2 = Vector2.ZERO):
 	for corpse in ress.ragdollList: #randi_range((ress.ragdollAmount - ress.ragdollAmountVariation), (ress.ragdollAmount + ress.ragdollAmountVariation)):
 		for i in randi_range((corpse.ragdollAmount - corpse.ragdollAmountVariation), (corpse.ragdollAmount + corpse.ragdollAmountVariation)):
 			var ragdoll = ress.ragdollScene.instantiate()
 			ragdoll.currentRagdoll = corpse
+			ragdoll.death_velocity = death_velocity
+			ragdoll.delay_despawn = ress.ragdollDespawnTime
 			get_parent().get_parent().add_child(ragdoll)
-			ragdoll.despawnTimer.set_wait_time(ress.ragdollDespawnTime)
 			ragdoll.global_position = global_position
 			ragdoll.rotation = randi_range(-180, 180)
 

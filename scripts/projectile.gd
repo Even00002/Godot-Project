@@ -57,6 +57,7 @@ func _ready() -> void:
 		add_trail(Spell.trailParticles.instantiate())
 	
 	projSprite.texture = Spell.projectileSprite
+	projSprite.scale *= Spell.texture_scale
 	_damage = Spell.projectileDamage * damage_factor
 	if Spell.chainTargets > 0:
 		_chains = Spell.chainTargets + bonus_chain
@@ -118,6 +119,9 @@ func _on_body_hit(body: Node2D) -> void:
 			if body.last_damage_parried and parry_stuns_boss and is_instance_valid(shooter):
 				shooter.stun(parry_stun_duration)
 			if damaged:
+				var away := shooter.global_position.direction_to(body.global_position) if is_instance_valid(shooter) else global_position.direction_to(body.global_position)
+				body.apply_movement_hit(player_movement_stun, away, player_knockback)
+			elif body.last_damage_parried:
 				var away := shooter.global_position.direction_to(body.global_position) if is_instance_valid(shooter) else global_position.direction_to(body.global_position)
 				body.apply_movement_hit(player_movement_stun, away, player_knockback)
 			if reflected:

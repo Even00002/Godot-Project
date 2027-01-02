@@ -31,6 +31,7 @@ QuestManager="*res://scripts/autoload/quest_manager.gd"
 DiscordManager="*uid://dv7hhhjsbtk2c"
 SystemDate="*res://scripts/system_date.gd"
 Cinematic="*res://scripts/cinematic.gd"
+RagdollBatch="*res://scripts/effects/ragdoll_batch.gd"
 
 [display]
 

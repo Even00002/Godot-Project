@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://bqxk1xyy7t6pc"]
+
+[ext_resource type="Script" uid="uid://la4myrahypru" path="res://scripts/resources/achievement_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hyperconductivity_x3"
+title = "Supraconductor"
+description = "Acquire Hyperconductivity 3 times."
+trigger_upgrade_id = &"hyperconductivity"
+trigger_upgrade_count = 3

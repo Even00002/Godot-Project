@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EndgameUpgrade" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/endgame_upgrade_resource.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/upgrades/endgame/mana_blood_source.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/utils/blood_decal.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"mana_blood"
+upgrade_name = "Mana-Infused Blood"
+description = "+30 max mana and +3 mana regeneration."
+price_ichor = 35
+source_upgrade = ExtResource("2")
+visual_texture = ExtResource("3")
+render_height = 2

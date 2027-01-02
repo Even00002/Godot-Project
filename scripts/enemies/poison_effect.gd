@@ -12,14 +12,16 @@ var _elapsed: float = 0.0
 
 
 static func apply(enemy: Node, amount: int, duration: float) -> void:
-	var poison = enemy.get_node_or_null("Poison")
-	if poison == null:
-		poison = load("res://scripts/enemies/poison_effect.gd").new()
-		poison.name = "Poison"
-		enemy.add_child(poison)
-	poison.damage = amount
-	poison.ticks = maxi(1, ceili(duration))
-	poison._elapsed = 0.0
+	var effect := StatusEffect.new()
+	effect.effect_name = "Poison"
+	effect.kind = StatusEffect.Kind.POISON
+	effect.eff_duration = duration
+	effect.eff_value = amount
+	effect.tick_damage = amount
+	effect.tick_interval = TICK
+	effect.tick_count = maxi(1, ceili(duration))
+	effect.tint = Color(0.45, 0.85, 0.2)
+	effect.apply(enemy, enemy.get_tree(), duration, amount)
 
 
 func _physics_process(delta: float) -> void:

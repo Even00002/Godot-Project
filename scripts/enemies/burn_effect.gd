@@ -13,13 +13,16 @@ var _time: float = 0.0
 
 
 static func apply(enemy: Node, amount: int) -> void:
-	var burn = enemy.get_node_or_null("Burn")
-	if burn == null:
-		burn = load("res://scripts/enemies/burn_effect.gd").new()
-		burn.name = "Burn"
-		enemy.add_child(burn)
-	burn.damage = amount
-	burn._left = TICKS # Un nouveau coup relance la durée.
+	var effect := StatusEffect.new()
+	effect.effect_name = "Burn"
+	effect.kind = StatusEffect.Kind.BURN
+	effect.eff_duration = TICK * TICKS
+	effect.eff_value = amount
+	effect.tick_damage = amount
+	effect.tick_interval = TICK
+	effect.tick_count = TICKS
+	effect.tint = Color(1.0, 0.35, 0.1)
+	effect.apply(enemy, enemy.get_tree(), effect.eff_duration, amount)
 
 
 func _physics_process(delta: float) -> void:

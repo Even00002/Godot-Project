@@ -130,7 +130,7 @@ func _create_status_hud() -> void:
 	panel.offset_top = 20
 	panel.offset_bottom = 110
 	hud.add_child(panel)
-	for key in [&"coins", &"wandering_mage", &"inquisitor"]:
+	for key in [&"coins", &"ichor", &"wandering_mage", &"inquisitor"]:
 		var label := Label.new()
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -143,6 +143,7 @@ func _update_status_hud() -> void:
 	if _status_labels.is_empty():
 		return
 	_status_labels[&"coins"].text = "COINS: %d" % Profile.coins
+	_status_labels[&"ichor"].text = "ICHOR: %d" % Profile.ichor
 	_status_labels[&"wandering_mage"].text = "Wandering Mage: %d" % int(Profile.standing.get(&"wandering_mage", 0))
 	_status_labels[&"inquisitor"].text = "Inquisitor: %d" % int(Profile.standing.get(&"inquisitor", 0))
 

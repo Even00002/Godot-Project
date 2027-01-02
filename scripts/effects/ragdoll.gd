@@ -7,6 +7,7 @@ extends RigidBody2D
 @onready var ragdollCol = $CollisionShape2D
 
 @export var delay_despawn = 15
+@export var death_velocity: Vector2 = Vector2.ZERO
 
 var _decal_timer: Timer
 
@@ -16,6 +17,7 @@ func _ready() -> void:
 	collision_mask = 2
 	linear_damp = 6.0
 	angular_damp = 10.0
+	call_deferred("_scatter_spawn")
 	despawnTimer.connect("timeout", despawn)
 	ragdollSprite.texture = currentRagdoll.ragdollTextures[randi_range(0, (len(currentRagdoll.ragdollTextures) - 1))]
 	var ragdoll_scale = randf_range(currentRagdoll.ragdollMinScale, currentRagdoll.ragdollMaxScale)
@@ -24,12 +26,18 @@ func _ready() -> void:
 	ragdollCol.shape.radius = ragdollCol.shape.radius * ragdoll_scale
 	ragdollSprite.self_modulate = currentRagdoll.ragdollTint
 	mass = randf_range(currentRagdoll.ragdollMinWeight, currentRagdoll.ragdollMaxWeight)
-	var angle := randf() * TAU
-	var impulse := Vector2.RIGHT.rotated(angle) * randf_range(800.0, 1600.0)
+	var impulse := Vector2.ZERO
+	if death_velocity.length_squared() > 0.0:
+		var direction := death_velocity.normalized()
+		var tangent := Vector2(-direction.y, direction.x)
+		impulse = direction * death_velocity.length() * randf_range(1.7, 4.2)
+		impulse += tangent * randf_range(-180.0, 180.0)
+	else:
+		var angle := randf() * TAU
+		impulse = Vector2.RIGHT.rotated(angle) * randf_range(800.0, 1600.0)
 	apply_central_impulse(impulse)
 	apply_torque_impulse(randf_range(-450.0, 450.0))
 	linear_velocity = linear_velocity.limit_length(1500.0)
-	call_deferred("_scatter_spawn")
 	despawnTimer.start(delay_despawn)
 	_create_decal_timer()
 
@@ -41,6 +49,23 @@ func despawn():
 	var parent := get_parent()
 	if parent == null:
 		return
+	if ragdollSprite.region_enabled or ragdollSprite.flip_h or ragdollSprite.flip_v:
+		var sprite := _make_static_sprite()
+		sprite.global_transform = ragdollSprite.global_transform
+	else:
+		var batched := RagdollBatch.add_sprite(ragdollSprite.texture, ragdollSprite.global_transform, ragdollSprite.modulate, ragdollSprite.self_modulate)
+		if not batched:
+			var sprite := _make_static_sprite()
+			sprite.global_transform = ragdollSprite.global_transform
+	remove_from_group(&"Ragdolls")
+	collision_layer = 0
+	collision_mask = 0
+	if _decal_timer != null:
+		_decal_timer.stop()
+	queue_free()
+
+
+func _make_static_sprite() -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = ragdollSprite.texture
 	sprite.offset = ragdollSprite.offset
@@ -53,14 +78,8 @@ func despawn():
 	sprite.modulate = ragdollSprite.modulate
 	sprite.self_modulate = ragdollSprite.self_modulate
 	sprite.z_index = z_index
-	parent.add_child(sprite)
-	sprite.global_transform = ragdollSprite.global_transform
-	remove_from_group(&"Ragdolls")
-	collision_layer = 0
-	collision_mask = 0
-	if _decal_timer != null:
-		_decal_timer.stop()
-	queue_free()
+	get_parent().add_child(sprite)
+	return sprite
 
 
 func _scatter_spawn() -> void:
@@ -94,7 +113,7 @@ func _drop_decal() -> void:
 	var color := currentRagdoll.decalColor
 	if color == Color.WHITE:
 		color = currentRagdoll.ragdollTint
-		color[3] = randf_range(0.4, 0.8)
+		color[3] = randf_range(0.2, 0.5)
 	color.a = randf_range(0.25, 0.65)
 	var decal := Sprite2D.new()
 	decal.texture = currentRagdoll.decalTexture

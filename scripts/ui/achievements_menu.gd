@@ -1,5 +1,5 @@
 # Titre: Menu Achievements
-# Auteur: Kayros Steelhand (Louan Baconnier et ClaudeAI)
+# Auteur: Kayros Steelhand (Louan Baconnier), ClaudeAI
 
 extends Control
 

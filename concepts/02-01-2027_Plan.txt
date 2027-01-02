@@ -1,0 +1,152 @@
+1. Optimiser le batch. Actuellement, les ragdolls sont batch, mais pas les décals qu'ils laissent sur le sol. Il faudrait les batch également.
+2. Amélioration des NPCs: Modifier la classe dialogue pour y intégrer des scènes ou effets plus avancés: Par exemple, pour le Wandering Mage et l'Inquisitor du Shop, qui proposent des quêtes, au lieu de juste ouvrir le menu de quête à l'interaction, ils devraient commencer par dire [une phrase de salutation choisie en fonction du standing du joueur par rapport à eux], options de réponse: <Avez-vous du travail à me proposer?> -> Ouvre le menu des quête, <Au revoir.> -> Ferme le dialogue. Où dans le cas d'autres NPC, qu'ils puissent lancer une cutscene, proposer une quête secondaire, etc...
+3. Amélioration des achievements: Quand un achievement est débloqué, on affiche pendant quelques secondes une petite fenêtre dans un coin de l'écran avec le nom, l'icône, et les consignes d'un achievement. Éventuellement avec un son.
+4. Ajout d'un gamemode: Le mode "Story". Ce mode fonctionne différemment des autres. Rien n'est paramétrable (sauf éventuellement un scale de difficulté de rookies [dégâts des ennemis à -25%, joueurs ont + de vie, etc...] à Sancti-Paragon [Ennemis plus rapides, plus violents et résistants, etc... mode de difficulté le plus haut.])
+	Cependant, au lieu de proposer des maps, il propose des "Scénarios". Chaque scénario a:
+		Côté frontend / ui -> un nom, une difficulté affichée (avec de petites icônes crâne), une description (briefing, nombre de vague), débloque: (ce que le scénario débloque en cas de victoire)
+		Côté backend / script -> unlocked (booléenne pour savoir si le scénario a été débloqué ou pas), une liste de vague (comme en mode classique) [ajoute dans WaveEnemy une option "random", qui fait choisir entre plusieurs types d'ennemi défini dans la ressource* - afin d'ajouter un peu de variation], éventuellement une petite cinématique au début, une map, et une pool de musiques (calme, normale, intense; comme le système actuel, mais remplace la music_pool par défaut)
+	Exemples de scénarii:
+		"Harvest Season": "These fields and orchards once provided an abundance of juicy fruit and wood to those who lived there. They will have no further need for it. We will.", Starter [1 crâne / 5], 15 vagues, map: Fields, pool de musiques vide (prends auto celles par défaut), débloque un nouveau NPC, le "Charpentier" dans le Shop.
+		"Smells like Rain and Ruin": "Here lies the domain of a powerful mage. Or, at the very least, it once did.", Facile [2 crânes / 5], 15 vagues, map: Ruins, pool de musique: vide, débloque la salle d'entraînement dans le shop.
+		...
+		"Dead Gods know Pain": "The heavens didn't fall to a rival pantheon. They rotted from the inside out. Ascend to the ruined throne of a dying god and deliver the mercy of a final death to a being that was never meant to bleed.", Extreme [5 crânes / 5], map: Heavens (pas encore créée), musiques: vide, débloque l'Ichor Trader et sa salle dans le shop.
+	
+	Au départ, le seul scénario disponible est "Harvest Season". Quand on termine un scénario, on reçoit une récompense, et on débloque le scénario d'après.
+5. Salles Fermées: Au départ, la seule salle disponible dans le shop est celle de base. Crée des salles annexes (de la même manière que la salle d'entrainement actuelle), dont la porte est verrouillée.
+	Ces portes peuvent être déverrouillées grâce à des scénarios du mode histoire, ou certaines quêtes secondaires.
+	Pour l'instant les salles fermées sont: Training Room, Tavern (déplace le DicePlayer là-bas), Biomancer Lab (Déplace l'Ichor trader là-bas), Secret Sanctuary (Un lieu avec un NPC similaire à ceux qui donnent les quêtes, mais cette fois améliorent le standing avec le Voidspawn, contre des quêtes particulièrement difficiles), Forge
+	
+	Les salles déverrouillées par défauts sont: Shop, Hall / Rooms (Déplace des armoires de customisations dans chaque chambre, au nombre de 8) (Le Hall, lui, connecte toutes les chambres entre elles, est un grand espace vide (~4-5x la taille du shop).)
+	
+	La Tavern se débloque via une quête secondaire donnée par le Keeper. Le Secret Sanctuary se débloque en intéragissant avec le Voidspawn pour la première fois (il donnera un dialogue spécial)
+6. Patchs de bugs:
+	- S'assurer que les windups d'attaques d'ennemis disparaissent correctement quands les ennemis meurrent.
+	- Vérifier que les mini-boss peuvent apparaître correctement dans les pools de vagues prédéfinies (comme dans les scénarios)
+	- Faire que le windup de la DiveAttack des boss apparaissent avant que la texture du boss soit à nouveau visible (le windup se rempli à mesure que la followDuration se passe, et se termine à la fin du landWindup)
+	- Améliorer l'IA des boss en plusieurs presets:
+		- "Spellcaster": Ce boss essaiera de maintenir une certaine distance avec le joueur s'il prends trop de dégâts, et favorisera l'utilisation de ses attaques à distance / de ses sorts à longues portées. 
+		- "Heavy": Ce boss va juste essayer de charger le joueur, sans faire attention à sa vie, et prioriser ses attaques de mêlée. (Ex: Astérion dans Hades)
+		- "Hunter": Ce boss va favoriser son mouvement. Il fera tout pour se rapprocher le plus proche du joueur et le prendre dans des enchaînements d'attaques.
+		- "Balanced": Similaire à Hunter, mais tentera de battre en retraite et favorisera ses attaques à longue portée quand sa vie est trop basse.
+	- Améliore les combos des joueurs: Faire que ça ne soit plus seulement une variation dans l'animation. Chaque attaque à ses propres dégâts, zone d'effets, type de dégats, etc...
+	- Change les windups des BeamAbility: Faire en sorte qu'ils soient les mêmes que ceux des autres attaques.
+	- Améliore l'effet de Knockback des attaques de boss.
+	- Améliore le feeling de la prise de dégâts. Ajouter un petit effet de shader à l'écran lorsqu'on subit des dégâts, un léger knockback à tous les ennemis, etc...
+	- Améliore les StatusEffects: Modifie la ressource Projectile pour qu'on puisse définir une liste de StatusEffect à infliger à la cible.
+	- Vérifie que les upgrades permanents de l'IchorTrader (biomancien) ne REMPLACE PAS des textures du joueur, mais en ajoute bien de nouvelles (en instanciant de nouveaux enfants sprite.)
+	- Fait en sorte que la nuit dure aussi longtemps que le jour.
+	- Augmente l'intensité de la glowmap des ennemis non-boss durant la nuit.
+	- Fait en sorte que les marchands n'essaient pas de te vendre des objets non-applicables (pas de trinkets si les 3 slots sont déjà pleins, pas de sorts de poison si déjà un sort de poison, etc...)
+	- Change l'effet de "ThrowingKnives" pour que l'upgrade ne supprime pas les autres sorts, mais s'ajoute juste.
+	- J'ai eu un problème où la texture du poison dart se faisait remplacer par celle de l'IceCrystal, trouve un moyen de réparer ça.
+	- Ajoute des sorts non-projectile (ne seront pas copiés par l'Echo Core, qui utilisera juste le dernier projectile lancé): Exemple: Un sort qui crée une zone de soin autour du joueur, qui heal les autres joueurs - ou seulement soit-même en singleplayer.
+	- Crée quelques upgrades pour les spells poison dart, throwing knives, healing circle, etc...
+7. Construction: Le charpentier, une fois débloqué, propose d'entrer en "mode construction". Il permet au joueur d'aménager le "Hall" et les "Rooms". En multijoueur, seul l'host peut aménager, bien que tous les autres joueurs puissent accéder aux salles que l'host à débloquées
+	Mode Construction: Outil build = LMB place un prop, "e" ouvre le menu de props, RMB efface un prop, R: Fait tourner le prop de 1°, ctrl+R: Fait tourner le prop de 10°, shift+R: Fait tourner le prop de 45°, t: grandit le prop, shift+t: rétrécis le prop, z: toggle la grille de placement
+	Menu de prop (e): Un menu où l'ont peut sélectionner le prop à construire, sa couleur (si applicable), et en acheter de nouveaux (certains sont débloqués via des quêtes). Débloqués par défaut: Table ronde, comptoir, lit simple.
+	
+	Ressource prop:
+		nom du prop
+		courte description du prop
+		icône du prop
+		scène du prop (packedScene à instancier)
+		collision du prop à la preview (afin de vérifier qu'il ne clip pas à travers d'autres props)
+		scale du prop
+		tint du prop (pour les props qui peuvent avoir une couleur différente: e.g: un tapis)
+		is_quest_unlock
+		prix du prop (pour unlock, si is_quest_unlock = false)
+		autre valeur utiles si besoin
+
+8. Classes d'armes:
+	Sépare les armes en classes, ou en "type":
+		- Dagger (coutelas, dague, doubles couteaux, etc...)
+		- Light (rapière, épée courte, etc...)
+		- Swords (Sabre, épée, épée longue, épée et bouclier, etc...)
+		- Polearms (lances, hallebardes, piques, etc...)
+		- Axes (Hache, hache à deux mains, etc...)
+		- Blunt (masse, marteaux, ...)
+		- Fists (Poings de combats, lames de poings, choppe, fists, ...)
+		- Special (Bâton d'arcane, ...)
+		- Other (armes blagues)
+
+9. Dans le shop, ajoute un NPC qui propose de changer de Classe.
+	Une classe est un archétype de personnage jouable, et défini ses paramètres de base au début d'une partie.
+	Classes:
+		- Warlock (celle de base): Valeurs par défauts, poings, les trois sorts de base
+		- Barbarian: Mana très bas, poings, hauts dégâts de mêlée, vie élevée, sort: 1 seul, Kayou, lance un projectile avec la texture "boulder.png", fait une forte quantité de dégâts mais coûte beaucoup de mana (75% du max_mana de base du barbare)
+		- Cleric: Valeurs moyennes, vie un peu plus basse, poings, sorts: 3 sorts de base + healing circle
+		- Druid: Haute régénération de vie et de mana, gain d'xp légèrement plus rapide, vie assez basse, poings, sort: poison dart
+		- Rogue: Vie un peu plus basse, mana un peu plus bas, vitesse de déplacement plus élevée, + 1 dash, commence avec une arme de classe dagger ou light selon le niveau de classe du joueur, sort: throwing knife
+		- Knight: Vie un peu plus haute, résistance plus haute, mana extrêmement bas. Commence avec une arme de classe Sword à choix selon le lvl de classe du joueur. Sort: Cri de guerre (Augmente temporairement ses dégâts)
+	
+
+10. Ressources permanentes: La plupart des ennemis et boss droppent maintenant au moins un type de ressource permanente.
+	Ces ressources sont:
+		- Bones (presque tous les ennemis actuellement créés donnent ça)
+		- Ignistone
+		- Fulgurolithe (Electrolich)
+		- Cryovitrum
+		- Ichor (Avatar of the Blight / Rotting God)
+		- Soulstone
+		- Acid Pouch (Spitter)
+		- Rusty Metal (Infected Danselame)
+		- Mineral
+		- Darkness
+		- Aether
+
+	Plus on joue avec une classe, plus celle-ci gagne de l'expérience. Les niveaux de classes se conservent entre les parties.
+	Une classe avec un niveau plus hauts gagne des avantages (par exemple warlock et druid débloque l'accès à des armes de type special au niveau 2, cleric et barbarian gagne des armes de type blunt au deux, barbarians des axes au niveau 4, knight débloque des polearms au niveau 5, mais à accès aux swords dès le départ; rogue aux lights au niv. 4, mais peut déjà prendre des daggers dès le début, etc...)
+	À noter: Chaque arme à un niveau d'accès. Un rogue de niveau 1, même ayant accès aux armes de type dagger, ne pourra pas équiper dans son loadout de départ "dual daggers", si "dual daggers" a un niveau d'arme de 3. Le rogue devra attendre d'être rogue niveau 3 pour l'équiper.
+11. Forgeron: Un nouveau NPC du shop, dans la salle "Forge". Il devrait être débloquable via une quête secondaire, consistant à tuer un certain nombre de fois un boss spécifique (un golem ou quelque chose, faudra que je crée ça) (qui donnera une nouvelle ressource permanente le "mineral") donnée par un NPC de la salle Tavern.
+	Le forgeron permet aux joueurs de forger leur propres armes, (de manière similaire à Bladesong?).
+	Tout d'abord, on leur demande de choisir un type d'arme (parmis les classes définies précédemment, sauf Other).
+	Une fois le type d'arme choisi, un panneau de configuration, avec un preview sur la droite.
+	Le panneau de configuration à un tab pour chaque parties que l'arme accepte (beaucoup sont débloquées par défauts, certaines peuvent l'être via des "Blueprints", que l'ont a une petite chance de gagner en terminant une run après 5 vagues (+ de vagues passées = + de chances) et certains pouvant être achetés aux Merchants pendant une partie), on peut y choisir un paramètre dans chaque:
+		Subtype (tous débloqués, mais certains nécessites un certains niveau de classe pour être équipés): Dagger(Single, Dual), Lights(Rapier, Short Sword, Rapier + Dagger [dague en main secondaire]), Swords(One-Handed, Two-Handed, Cleaver, One-Handed+Shield), Polearms(Spear, Poleaxe, Scythe, Pike, Pike+Shield), Axes(Hatchet, Dual Hatchet, Battleaxe, Two-Handed Axe), Blunt(Club, Hammer, Two-Handed Hammer, Mace, Mace+Shield), Fists(Knuckles, Claws, Katar), Special(Wand, Staff)
+	Selon le subtype choisi, le nombre d'options change (par exemple, si on prends une arme à deux mains, comme le Cleaver, il n'y aura que les options du cleaver. Si on prends une armes dual (dual daggers, rapier+dagger, 1-h+shield, pike+shield, dual hatchet, n'importe quelle variante de fists, Mace+Shield), on aura les options de l'arme en main principales ET celles de l'arme en main secondaire.)
+	Toutes les armes (sauf les shields, les specials, les blunts et le subtype Knuckles) ont (le contenu varie pour chaque type, il n'y a pas de lame de hache dans les dagger, mais le tab à le même nom):
+		Blade shape (le tab ouvre une grande liste d'icônes de formes de lames)
+		Sauf Axes et Pikes / Pike+Shield:
+			Guard Shape (Icônes des gardes)
+	Les clubs et les Staff ont:
+		Stick Shape
+	Les Blunts et les Special ont:
+		Head
+	Toutes les armes ont:
+		Handle
+	Toutes les armes sauf Knuckles et Shield ont:
+		Knob
+	Les shields ont:
+		Shield Rim
+		Shield Shape
+	Les knuckles ont:
+		Knuckle Shape
+	
+	Les parties choisies, bien que surtout esthétiques, définissent les stats de l'arme: Une épée avec une lame très épaisse, aura des dégâts plus faible et une vitesse d'attaques plus lente en début de combo, mais une très bonne vitesse et des dégâts élevés sur un enchaînements d'attaques (ajouter un combo auto sur les armes de mêlée? Maintenir l'attaque de mêlée devrait attaquer en permanence.)
+	On doit également choisir le matériau de chaque pièce (les matériaux à choix sont les matériaux permanents abordés précédemment, à l'exception de l'Aether), qui changera ses bonus en jeu. (Exemple: une lame en Ignistone enflammera les ennemis; un bâton spécial avec une tête en Cryovitrum aura des sorts de glace plus puissants; Un bouclier en Fulgurolithe aura une chance d'électrocuter les ennemis au contacts lors d'une parade, etc...)
+	Le choix des matériaux influera aussi sur la couleur de la pièce (Par exemple l'Ignistone aura des choix de couleur dans les rouges, oranges, etc...)
+	
+	Aether: Ce matériaux End-Game peut être utilisé pour "Booster" une arme. On peut en ajouter jusqu'à 5 unités dans une arme, ce qui boostera ses stats.
+	
+	La preview affiche l'apparence de l'arme, ses stats, ainsi que le prix à payer pour la fabriquer (un prix de base, influencé par le type, sous-type, et les parties utilisées, et la quantité d'Aether ajoutée +75coût/unité d'Aether), on ajoute aussi au prix une certaines quantité de chaque matériau utilisé, selon la partie (une lame coûtera 15 à 30; manche 10 à 20; head 20 à 30; Knob 5-10, etc...)
+	On peut aussi "Sauvegarder un preset" / "Charger un preset", afin de pouvoir récupérer la création plus tard si l'argent actuel ne suffit pas.
+	Un bouton "Forger" se déverrouille quand toutes les conditions sont remplies.
+	Si pressé, on déduit le prix des possessions du joueur, et on ajoute l'arme dans le "coffre" du joueur (capacité théoriquement infinie)
+	Le "Coffre" permet d'équiper une arme localement au Shop (e.g.: Dans la salle d'entraînement.)
+	
+	Quand on édite un Loadout de Classe, les armes de notre "Coffre" personnel sont parmis les choix, à conditions qu'elles répondent soient dans les types autorisés par la classe.
+
+
+12. Ajoute une console de commande (activable dans les launch options de godot)
+	Appuyer sur "§" ouvre une petite entrée texte.
+	dans celle-ci,
+	"give x:int material_name:StringName" donnera x de l'unité définie au joueur.
+	"unlock all_shop" débloquera toutes les salles et NPC du shop
+
+*WaveEnemy.random -> Exemple d'utilisation:
+	var enemyType = walker.tres
+	var enemyAmount = 5
+	var choseRandom = true
+	var enemyPool = Array[walker.tres, spitter.tres, fatty.tres, runner.tres]
+	
+	ici, si choseRandom est "true", au lieu de faire apparaître 5 Walkers, on tirera 5 ennemis au hasard de la Pool (en fonction de leur spawnWeight).

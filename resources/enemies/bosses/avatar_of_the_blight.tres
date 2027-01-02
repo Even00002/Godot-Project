@@ -1,0 +1,210 @@
+[gd_resource type="Resource" script_class="Boss" format=3 uid="uid://dxr0d3k5xm6hc"]
+
+[ext_resource type="Texture2D" uid="uid://b5b3yhxhbi2j" path="res://assets/textures/utils/blood_decal.png" id="1_1ccfc"]
+[ext_resource type="Resource" uid="uid://ccpfct8gu4c1y" path="res://resources/weapons/spear_weapon.tres" id="2_bhoxf"]
+[ext_resource type="Script" uid="uid://bsbcujxt1fs12" path="res://scripts/resources/enemy_attack_resource.gd" id="3_axegi"]
+[ext_resource type="AudioStream" uid="uid://d036emcgc8b7o" path="res://assets/music/avatar-of-blight.ogg" id="3_sagsx"]
+[ext_resource type="Script" uid="uid://boqg6m8fvxhhi" path="res://scripts/resources/abilities/attack_ability.gd" id="4_i7stx"]
+[ext_resource type="Script" uid="uid://bcuubyduj6lsk" path="res://scripts/resources/abilities/lunge_ability.gd" id="6_sagsx"]
+[ext_resource type="Script" uid="uid://bt5i4g0mcl5v4" path="res://scripts/resources/projectile_resource.gd" id="7_kmi48"]
+[ext_resource type="Script" uid="uid://bx3uaxjf4tdrh" path="res://scripts/resources/abilities/meteor_ability.gd" id="8_5uhre"]
+[ext_resource type="Script" uid="uid://digh4ir7awioy" path="res://scripts/resources/abilities/volley_ability.gd" id="8_yc0ny"]
+[ext_resource type="Script" uid="uid://ytdkp1tapc0b" path="res://scripts/resources/abilities/dive_ability.gd" id="9_5uhre"]
+[ext_resource type="Texture2D" uid="uid://dnf1ip4atyc6p" path="res://assets/textures/utils/light.png" id="10_p0q0u"]
+[ext_resource type="Script" uid="uid://dda0m7qu7fka" path="res://scripts/resources/abilities/beam_ability.gd" id="11_p0q0u"]
+[ext_resource type="Texture2D" uid="uid://dae3mhjydr8ye" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_body.png" id="11_yc0ny"]
+[ext_resource type="Texture2D" uid="uid://du3mp6p6uxw1f" path="res://assets/textures/utils/empty.png" id="12_0j6if"]
+[ext_resource type="Texture2D" uid="uid://cgx60bboy1eo0" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_glow.png" id="12_5uhre"]
+[ext_resource type="Texture2D" uid="uid://bq31biefp8jwv" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_arm_ph2.png" id="13_sagsx"]
+[ext_resource type="Script" uid="uid://biodugjqq0skh" path="res://scripts/resources/ragdoll_resource.gd" id="13_utvse"]
+[ext_resource type="Texture2D" uid="uid://0eudvjmsi2ih" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_arm_l_ph2.png" id="14_47ly0"]
+[ext_resource type="Texture2D" uid="uid://byr4l46pk4g7u" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_wing_l.png" id="15_kmi48"]
+[ext_resource type="Texture2D" uid="uid://datjfnjm1f2n0" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_wing_r.png" id="16_yc0ny"]
+[ext_resource type="Texture2D" uid="uid://bnno1g0gws040" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_arm_l_ph2_glow.png" id="18_47ly0"]
+[ext_resource type="PackedScene" uid="uid://3dvyv8us40rd" path="res://scenes/enemies/ragdolls/zombie_meat_ragdoll.tscn" id="18_lmwgp"]
+[ext_resource type="Texture2D" uid="uid://dxysckqvkbhy5" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_arm_ph2_glow.png" id="19_kmi48"]
+[ext_resource type="Script" uid="uid://b5quhpc2k2e31" path="res://scripts/resources/subresources/boss_enemy.gd" id="19_omyph"]
+[ext_resource type="Texture2D" uid="uid://blxjurepudhb6" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_wing_l_glow.png" id="19_sagsx"]
+[ext_resource type="Script" uid="uid://drkpsk852cnoe" path="res://scripts/resources/weapon_resource.gd" id="20_4aaja"]
+[ext_resource type="Texture2D" uid="uid://dbct3g6taep00" path="res://assets/textures/enemies/Bosses/RottingGod/rotting_god_wing_r_glow.png" id="20_sagsx"]
+[ext_resource type="Resource" uid="uid://csqqbyi1gs6mm" path="res://resources/weapons/wooden_sword_weapon.tres" id="21_fwcqe"]
+[ext_resource type="Resource" uid="uid://ddruvcqtxa67a" path="res://resources/weapons/reinforced_sword_weapon.tres" id="22_xyu82"]
+[ext_resource type="AudioStream" uid="uid://deem4x2xd5x1v" path="res://assets/music/avatar-of-blight_spawn.ogg" id="24_47ly0"]
+[ext_resource type="PackedScene" uid="uid://dxg8o6idrp40w" path="res://scenes/effects/boss_spawning/avatar_of_blight_spawning.tscn" id="24_kmi48"]
+
+[sub_resource type="Resource" id="Resource_gnxc1"]
+script = ExtResource("6_sagsx")
+distance = 100.0
+windup = 0.3
+hitRadius = 70.0
+metadata/_custom_type_script = "uid://bcuubyduj6lsk"
+
+[sub_resource type="Resource" id="Resource_i7stx"]
+script = ExtResource("3_axegi")
+trailParts = 3
+trailColor = Color(4.287401, 4.287401, 4.287401, 0.6)
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_gnxc1")])
+cooldown = 2.0
+playerKnockback = 3.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_7dnpc"]
+script = ExtResource("3_axegi")
+attackMelee = true
+meleeDamage = 25
+meleeRange = 50
+meleeRadius = 50.0
+meleePos = Vector2(50, 0)
+trailParts = 2
+trailColor = Color(12.804324, 12.804324, 12.804324, 0.6784314)
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_sagsx"]
+script = ExtResource("3_axegi")
+attackMelee = true
+meleeDamage = 50
+meleeRange = 45
+meleeRadius = 45.0
+meleePos = Vector2(45, 0)
+trailParts = 3
+trailColor = Color(8.338813, 8.338813, 8.338813, 0.83137256)
+cooldown = 30.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_yc0ny"]
+script = ExtResource("7_kmi48")
+element = 6
+projectileSprite = ExtResource("1_1ccfc")
+texture_scale = 8.0
+traderLocked = true
+projectileSpeed = 75
+projectileCost = 0.0
+poisonDamagePerTick = 5
+poisonDuration = 10.0
+metadata/_custom_type_script = "uid://bt5i4g0mcl5v4"
+
+[sub_resource type="Resource" id="Resource_kmi48"]
+script = ExtResource("8_yc0ny")
+projectile = SubResource("Resource_yc0ny")
+count = 30
+aimAtPlayer = false
+metadata/_custom_type_script = "uid://digh4ir7awioy"
+
+[sub_resource type="Resource" id="Resource_47ly0"]
+script = ExtResource("3_axegi")
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_kmi48")])
+cooldown = 30.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_h1cus"]
+script = ExtResource("9_5uhre")
+rise_duration = 1.5
+follow_duration = 5.0
+land_windup = 0.35
+damage = 30
+player_movement_stun = 0.5
+metadata/_custom_type_script = "uid://ytdkp1tapc0b"
+
+[sub_resource type="Resource" id="Resource_aipl2"]
+script = ExtResource("3_axegi")
+shake_strength = 8.0
+shake_duration = 0.54
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_h1cus")])
+cooldown = 60.0
+followUp = 1
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_5uhre"]
+script = ExtResource("11_p0q0u")
+beamCount = 1
+spread = 0.0
+rotationSpeed = 0.1
+length = 750.0
+width = 15.0
+windup = 0.3
+color = Color(8.020171, 8.020171, 8.020171, 1)
+startDelay = 0.25
+repeat = 6
+repeatInterval = 0.25
+metadata/_custom_type_script = "uid://dda0m7qu7fka"
+
+[sub_resource type="Resource" id="Resource_0j6if"]
+script = ExtResource("3_axegi")
+shake_strength = 4.0
+shake_duration = 1.5
+trailParts = 3
+trailColor = Color(18.892157, 6.4403133, 4.5246444, 0.6)
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_5uhre")])
+cooldown = 30.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_p0q0u"]
+script = ExtResource("11_p0q0u")
+aimAtPlayer = false
+color = Color(3.9639714, 3.9639714, 3.9639714, 1)
+repeat = 2
+metadata/_custom_type_script = "uid://dda0m7qu7fka"
+
+[sub_resource type="Resource" id="Resource_utvse"]
+script = ExtResource("3_axegi")
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_p0q0u")])
+cooldown = 60.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="Resource" id="Resource_fki82"]
+script = ExtResource("8_5uhre")
+count = 16
+radius = 35.0
+startDelay = 0.25
+metadata/_custom_type_script = "uid://bx3uaxjf4tdrh"
+
+[sub_resource type="Resource" id="Resource_7vnl5"]
+script = ExtResource("3_axegi")
+meleeDamage = 0
+meleeRange = 0
+meleeRadius = 0.0
+windup = 0.37
+attackDelay = 0.5
+shake_strength = 7.0
+shake_duration = 0.4
+abilities = Array[ExtResource("4_i7stx")]([SubResource("Resource_fki82")])
+cooldown = 60.0
+metadata/_custom_type_script = "uid://bsbcujxt1fs12"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fd67e"]
+radius = 27.073973
+
+[resource]
+script = ExtResource("19_omyph")
+bossName = "Avatar of the Blight"
+visualScale = 1.1
+bossMusic = ExtResource("3_sagsx")
+bossDrop = ExtResource("2_bhoxf")
+weaponPool = Array[ExtResource("20_4aaja")]([ExtResource("21_fwcqe"), ExtResource("22_xyu82"), ExtResource("2_bhoxf")])
+bossPattern = Array[ExtResource("3_axegi")]([SubResource("Resource_i7stx"), SubResource("Resource_7dnpc"), SubResource("Resource_sagsx"), SubResource("Resource_47ly0"), SubResource("Resource_aipl2"), SubResource("Resource_0j6if"), SubResource("Resource_utvse")])
+patternAnims = Array[String](["attack_aob_0", "attack_aob_1", "attack_aob_2", "attack_aob_3", "attack_aob_4", "attack_aob_5"])
+parts = Array[Texture]([ExtResource("13_sagsx"), ExtResource("14_47ly0"), ExtResource("15_kmi48"), ExtResource("16_yc0ny"), ExtResource("12_0j6if"), ExtResource("12_0j6if")])
+parts_pos = Array[Vector2]([Vector2(-260, -199.99997), Vector2(260, -200), Vector2(140.00002, 240), Vector2(-219.99998, 230.00002), Vector2(0, 0), Vector2(0, 0)])
+parts_scale = Array[Vector2]([Vector2(0.75, 0.75), Vector2(0.75, 0.75), Vector2(4, 4), Vector2(4, 4)])
+parts_glowmaps = Array[Texture2D]([ExtResource("19_kmi48"), ExtResource("18_47ly0"), ExtResource("19_sagsx"), ExtResource("20_sagsx"), ExtResource("12_0j6if"), ExtResource("12_0j6if")])
+spawn_sound = ExtResource("24_47ly0")
+spawn_scene = ExtResource("24_kmi48")
+spawn_duration = 5.0
+enemyName = "Avatar of the Blight"
+enemyTier = 10
+enemyXp = 70
+enemyCoinMin = 15
+enemyCoinMax = 25
+ichorMin = 2
+ichorMax = 10
+spawnWeight = 0.0
+enemyHealth = 1200
+enemySpeed = 150
+enemyAttack = SubResource("Resource_7vnl5")
+enemySprite = ExtResource("11_yc0ny")
+glowmap = ExtResource("12_5uhre")
+lightmap_intensity = 2.0
+enemyCollider = SubResource("CircleShape2D_fd67e")
+bloodColor = Color(4.415934, 4.415934, 4.415934, 0.67058825)
+ragdollScene = ExtResource("18_lmwgp")
+metadata/_custom_type_script = "uid://b5quhpc2k2e31"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://diwb3cmvn076b"]
+
+[ext_resource type="Script" uid="uid://la4myrahypru" path="res://scripts/resources/achievement_resource.gd" id="1_ii47g"]
+
+[resource]
+script = ExtResource("1_ii47g")
+id = &"sandevistan"
+title = "Sandevistan"
+description = "Acquire the maximum dash upgrades."
+trigger_upgrade_id = &"dash_upgrade"
+trigger_upgrade_count = 7

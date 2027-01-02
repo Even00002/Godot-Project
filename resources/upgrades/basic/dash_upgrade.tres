@@ -9,10 +9,15 @@ script = ExtResource("2")
 targetStat = 14
 modValue = 1.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_lu5c6"]
+font_color = Color(0, 0, 0, 1)
+
 [resource]
 script = ExtResource("1")
 upgradeName = "Extra Dash"
 upgradeDescription = "+1 dash charge"
 upgradeRarity = 1
 upgradeIcon = ExtResource("3")
+upgradeStyle = SubResource("LabelSettings_lu5c6")
+maxStacks = 7
 upgradeEffects = Array[ExtResource("2")]([SubResource("Modifier")])

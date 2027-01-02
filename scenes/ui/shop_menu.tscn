@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dunb18q6jwkee" path="res://assets/textures/levels/tavern_tilesheet_v1.png" id="18_sah6i"]
 [ext_resource type="Resource" uid="uid://cqmy2ictqwd5b" path="res://resources/dialogues/dice_dealer_pool.tres" id="dice_pool"]
 [ext_resource type="Resource" path="res://resources/npcs/dice_dealer.tres" id="npc_dice"]
+[ext_resource type="Resource" path="res://resources/npcs/ichor_merchant.tres" id="npc_ichor"]
 [ext_resource type="Resource" path="res://resources/npcs/inquisitor.tres" id="npc_inquisitor"]
 [ext_resource type="Resource" path="res://resources/npcs/shop_keeper.tres" id="npc_keeper"]
 [ext_resource type="Resource" path="res://resources/npcs/wandering_mage.tres" id="npc_mage"]
@@ -309,6 +310,11 @@ npc_resource = ExtResource("npc_mage")
 [node name="Inquisitor" parent="." unique_id=536260108 instance=ExtResource("npc_scene")]
 position = Vector2(850, 300)
 npc_resource = ExtResource("npc_inquisitor")
+
+[node name="IchorMerchant" parent="." unique_id=590120011 instance=ExtResource("npc_scene")]
+position = Vector2(980, 420)
+npc_resource = ExtResource("npc_ichor")
+prompt = "Talk"
 
 [node name="Chest1" type="StaticBody2D" parent="." unique_id=2013433503]
 position = Vector2(490, 180)

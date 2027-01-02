@@ -1,5 +1,5 @@
 # Titre: Ressource de sequence de dialogue
-# Auteur: ClaudeAI
+# Auteur: ClaudeAI et Kayros Steelhand
 
 class_name Dialogue
 extends Resource

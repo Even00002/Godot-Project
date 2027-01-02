@@ -54,7 +54,7 @@ func _process(_delta: float) -> void:
 	if current == &"":
 		play(wanted)
 		return
-	if wanted != current:
+	if wanted != current or (wanted == &"boss" and current == &"boss" and _players[_active].stream != _boss_stream):
 		play(wanted)
 	if current in [&"calm", &"normal", &"base", &"intense"]:
 		_update_adaptive_volumes()

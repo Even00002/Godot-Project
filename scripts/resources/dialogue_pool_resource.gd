@@ -1,5 +1,5 @@
-# Titre: Pool de dialogues
-# Auteur: ClaudeAI
+# Titre: Dialogue Pool
+# Auteur: Kayros Steelhand
 
 class_name DialoguePool
 extends Resource

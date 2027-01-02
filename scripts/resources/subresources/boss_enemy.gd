@@ -22,3 +22,15 @@ extends Enemy
 @export_category("Body Parts")
 @export var parts: Array[Texture]
 @export var parts_pos: Array[Vector2]
+@export var parts_scale: Array[Vector2] ## One scale per body part, parallel to parts.
+@export var parts_glowmaps: Array[Texture2D] ## One emissive texture per body part, parallel to parts.
+@export var part_particles: Array[PackedScene] ## Particle scenes instantiated on body parts.
+@export var part_particle_indices: Array[int] ## Body part index for each particle scene.
+@export var part_particle_positions: Array[Vector2] ## Relative position on the target part.
+
+@export_category("Spawn Animation")
+@export var spawn_sound: AudioStream ## Played when the boss spawn begins.
+@export var spawn_scene: PackedScene ## Scene instantiated for the boss entrance.
+@export var spawn_animation: StringName ## AnimationPlayer animation name; empty uses the first.
+@export_range(0.0, 10.0, 0.1) var spawn_duration: float = 1.0 ## Used when no animation is available.
+@export var spawn_hide_boss: bool = false ## Hides the boss while the entrance plays.

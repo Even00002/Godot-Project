@@ -120,6 +120,7 @@ offset_transform_scale = Vector2(0.2, 0.2)
 [node name="ParryBar" type="TextureProgressBar" parent="SideContainer" unique_id=551830011]
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1300)
 max_value = 1.0
 fill_mode = 2
 texture_under = ExtResource("12_parry_empty")
@@ -130,4 +131,5 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
-offset_transform_scale = Vector2(5, 5)
+offset_transform_position = Vector2(-100, 800)
+offset_transform_scale = Vector2(10, 10)
